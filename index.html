@@ -482,8 +482,15 @@
     .envies-counter b { color:#e8c07a; }
     .envies-filters { display:flex; gap:6px; overflow-x:auto; padding-bottom:8px; margin-bottom:12px; scrollbar-width:none; }
     .envies-filters::-webkit-scrollbar{display:none;}
-    .envies-chip { padding:8px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); color:#f5f1ea; font-family:inherit; font-size:.8rem; font-weight:700; white-space:nowrap; cursor:pointer; }
-    .envies-chip.active { background:linear-gradient(135deg,#e8c07a,#d9a84e); color:#123a3a; border-color:transparent; }
+    .envies-chip { padding:10px 15px; min-height:42px; border-radius:999px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); color:#f5f1ea; font-family:inherit; font-size:.82rem; font-weight:700; white-space:nowrap; cursor:pointer; transition:transform .15s ease, background .15s ease; }
+    .envies-chip:active { transform:scale(.96); }
+    .envies-chip.active { background:linear-gradient(135deg,#e8c07a,#d9a84e); color:#123a3a; border-color:transparent; box-shadow:0 5px 14px rgba(217,168,78,.28); }
+    .envies-chip .chip-count { opacity:.72; font-weight:800; }
+    .envies-filter-label { font-size:.66rem; letter-spacing:.18em; text-transform:uppercase; color:rgba(232,192,122,.85); font-weight:800; margin:2px 0 7px; }
+    .envies-theme-filters { margin-bottom:14px; }
+    .envie-theme { font-size:.72rem; font-weight:800; background:rgba(232,192,122,.2); border:1px solid rgba(232,192,122,.35); color:#f3d9a4; border-radius:999px; padding:3px 10px; }
+    .envie-card { animation:panelIn .25s ease both; }
+    .envies-reset { margin-top:14px; padding:11px 18px; border-radius:999px; border:1px solid rgba(232,192,122,.5); background:rgba(232,192,122,.14); color:#f5f1ea; font-family:inherit; font-size:.84rem; font-weight:800; cursor:pointer; }
     .envie-card { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); border-radius:18px; overflow:hidden; margin-bottom:14px; }
     .envie-card.done { opacity:.62; }
     .envie-card.done .envie-photo img { filter:grayscale(.7); }
@@ -617,11 +624,14 @@
 
     <section id="tab-envies" class="tab-panel hidden">
       <div class="envies-wrap">
-        <div class="envies-kicker">Mes envies · Visites</div>
+        <div class="envies-kicker">Mes envies · Tout le séjour</div>
         <div class="envies-title">Qu’est-ce qui te fait envie ?</div>
-        <div class="envies-sub">Coche en vrac, sans ordre ni programme : l’appli organisera ensuite selon là où tu seras. Les malls comptent comme des visites.</div>
+        <div class="envies-sub">Choisis une destination, puis un thème pour ne pas tout scroller : visites, nature, temples, quartiers, shopping, manger, boire, spa &amp; repos ou pratique. Coche en vrac, sans ordre : l’appli organisera ensuite selon là où tu seras.</div>
         <div class="envies-counters" id="envies-counters"></div>
+        <div class="envies-filter-label">Destination</div>
         <div class="envies-filters" id="envies-filters"></div>
+        <div class="envies-filter-label">Thème</div>
+        <div class="envies-filters envies-theme-filters" id="envies-theme-filters"></div>
         <div id="envies-list"></div>
       </div>
     </section>
@@ -2691,16 +2701,109 @@
       { id: 'lipe', label: '🏝️ Koh Lipe' }
     ];
     let enviesDestFilter = 'all';
+    let enviesThemeFilter = 'all';
     let enviesOnlyWanted = false;
 
-    function getEnviesPlaces() {
-      const kl = [...KL_ATTRACTIONS, ...KL_SHOPPING].map(x => ({ ...x, dest: 'kl', quartier: x.quarter }));
-      const lgk = [...LANGKAWI_DATA.sunset.filter(x => x.id === 'lgk_cenang'), ...LANGKAWI_DATA.visites]
-        .map(x => ({ ...x, dest: 'langkawi', quartier: x.id === 'lgk_tengah' ? 'Pantai Tengah' : 'Pantai Cenang' }));
+    // Thèmes de l'onglet Envies : un seul actif à la fois, combiné à la
+    // destination et à « Mes envies seulement ».
+    const ENVIES_THEMES = [
+      { id: 'all', label: 'Tout', ico: '✨' },
+      { id: 'visites', label: 'Visites', ico: '🧭' },
+      { id: 'nature', label: 'Nature', ico: '🌿' },
+      { id: 'culture', label: 'Temples & culture', ico: '🛕' },
+      { id: 'quartiers', label: 'Quartiers', ico: '🏘️' },
+      { id: 'shopping', label: 'Shopping', ico: '🛍️' },
+      { id: 'manger', label: 'Manger', ico: '🍽️' },
+      { id: 'boire', label: 'Boire', ico: '🍹' },
+      { id: 'spa', label: 'Spa & repos', ico: '🧘' },
+      { id: 'pratique', label: 'Pratique', ico: '🏧' }
+    ];
+    const ENVIE_THEME_LABEL = Object.fromEntries(ENVIES_THEMES.map(t => [t.id, t.ico + ' ' + t.label]));
+
+    // Thème principal de chaque fiche (visites, adresses restos/bars/spas et
+    // pratique réunies, mêmes identifiants et même état envies/fait partout).
+    const ENVIE_THEME_BY_ID = {
+      // Kuala Lumpur, visites et shopping
+      kl_jalanalor:'manger', kl_kltower:'visites', kl_ecopark:'nature', kl_petronas:'visites',
+      kl_klccpark:'nature', kl_saloma:'visites', kl_aquaria:'visites', kl_petaling:'quartiers',
+      kl_srimaha:'culture', kl_central:'shopping', kl_merdeka:'culture', kl_riverlife:'nature',
+      kl_merdeka118:'visites', kl_islamic:'culture', kl_masjid:'culture', kl_birdpark:'nature',
+      kl_theanhou:'culture', kl_brickfields:'quartiers', kl_batu:'culture', kl_chinatown:'quartiers',
+      kl_kampungbaru:'quartiers', kl_chowkit:'quartiers', kl_muzium:'culture', kl_banknegara:'culture',
+      kl_ilham:'culture', kl_pasarmalam:'quartiers', kl_textile:'culture', kl_cooking:'visites',
+      mall_pavilion:'shopping', mall_trx:'shopping', mall_suria:'shopping', mall_berjaya:'shopping',
+      mall_bukit:'shopping', kl_kraf:'shopping', kl_mitsui:'shopping',
+      // Kuala Lumpur, adresses
+      kl_sabayon:'manger', kl_studio:'manger', kl_entier:'manger', kl_chim:'manger', kl_molina:'manger',
+      kl_bidou:'manger', kl_majestictea:'manger', kl_hammam:'spa', kl_wanjo:'manger', kl_hokow:'manger',
+      kl_iccpudu:'manger', kl_suraya:'manger', kl_vishal:'manger', kl_laifoong:'manger', kl_nzcurry:'manger',
+      kl_sekyuen:'manger', kl_penrose:'boire', kl_ps150:'boire', kl_coley:'boire', kl_vcr:'boire',
+      kl_chocha:'manger', kl_atm:'pratique', kl_laundry:'pratique', kl_pratique:'pratique',
+      // Langkawi
+      lgk_cenang:'nature', lgk_yellow:'boire', lgk_kalut:'boire', lgk_orkid:'manger', lgk_yasmin:'manger',
+      lgk_spice:'manger', lgk_buffalo:'manger', lgk_kfc:'manger', lgk_mcdo:'manger', lgk_alun:'spa',
+      lgk_yuan:'spa', lgk_pelangispa:'spa', lgk_underwater:'visites', lgk_tengah:'nature',
+      lgk_cenangmall:'shopping',
+      // Koh Lipe
+      lp_b1:'nature', lp_b2:'nature', lp_boat_inner:'nature', lp_northpoint:'nature', lp_kayak:'nature',
+      lp_sanom:'nature', lp_b3:'nature', lp_i1:'nature', lp_r1:'quartiers', lp_s1:'spa',
+      lp_boat_outer:'nature', lp_sunsetgrp:'nature', lp_galah:'nature', lp_village:'culture',
+      lp_i3:'nature', lp_i4:'nature', lp_i5:'nature', lp_tonkow:'manger', lp_nee:'manger',
+      lp_thaidurm:'manger', lp_cafelipe:'manger', lp_elephant:'manger', lp_bombay:'manger',
+      lp_tasneem:'manger', lp_kwyteiyw:'manger', lp_yoohoo:'manger', lp_maya:'boire', lp_r2:'manger',
+      lp_r3:'boire', lp_atm:'pratique', lp_laundry:'pratique'
+    };
+    function envieThemeOf(x) {
+      if (ENVIE_THEME_BY_ID[x.id]) return ENVIE_THEME_BY_ID[x.id];
+      const c = (x.cat || '').toLowerCase();
+      if (c.includes('pratique')) return 'pratique';
+      if (c.includes('spa')) return 'spa';
+      if (c.includes('boire')) return 'boire';
+      if (c.includes('resto') || c.includes('gamme') || c.includes('local')) return 'manger';
+      if (c.includes('plage') || c.includes('snorkeling') || c.includes('excursion')) return 'nature';
+      return 'visites';
+    }
+
+    // Catalogue unique de l'onglet Envies : fiches visites + adresses
+    // manger/boire/spa + pratique, dédupliqué par identifiant. Les écrans
+    // Manger & boire / Se reposer / Pratique lisent les mêmes données.
+    function getEnviesCatalog() {
+      const kl = [...KL_ATTRACTIONS, ...KL_SHOPPING, ...KL_ADDRESSES]
+        .map(x => ({ ...x, dest: 'kl', quartier: x.quarter || x.quartier || 'Kuala Lumpur' }));
+      const lgk = [...LANGKAWI_DATA.sunset, ...LANGKAWI_DATA.restos, ...LANGKAWI_DATA.spas, ...LANGKAWI_DATA.visites]
+        .map(x => ({ ...x, dest: 'langkawi',
+          quartier: (x.id === 'lgk_tengah' || x.id === 'lgk_orkid') ? 'Pantai Tengah' : 'Pantai Cenang' }));
       const lipe = LIPE_PLACES
-        .filter(x => ['Plage', 'Excursion', 'Snorkeling'].includes(x.cat) || x.id === 'lp_r1' || x.id === 'lp_s1')
-        .map(x => ({ ...x, dest: 'lipe', quartier: x.id === 'lp_r1' ? 'Centre de l’île' : x.cat }));
-      return [...kl, ...lgk, ...lipe];
+        .map(x => ({ ...x, dest: 'lipe', quartier: x.id === 'lp_r1' ? 'Centre de l’île' : (x.cat || 'Koh Lipe') }));
+      const byId = {};
+      [...kl, ...lgk, ...lipe].forEach(x => {
+        if (!byId[x.id]) byId[x.id] = { ...x, theme: envieThemeOf(x), selectable: envieThemeOf(x) !== 'pratique' };
+      });
+      return Object.values(byId);
+    }
+    // Fiches cochables (tout sauf Pratique, en lecture) : base des compteurs
+    // d'envies restantes et du statut fait, y compris restos, bars et spas.
+    function getEnviesPlaces() {
+      return getEnviesCatalog().filter(x => x.selectable);
+    }
+    // Méta d'affichage : fiche vérifiée si elle existe, sinon déduite du
+    // thème et de la catégorie, sans inventer de prix ni d'horaires.
+    function envieMetaOf(item) {
+      if (ENVIES_META[item.id]) return ENVIES_META[item.id];
+      const byTheme = {
+        manger: ['Selon le repas', 'Recommandé', 'Voir la fiche (réservation parfois conseillée)'],
+        boire: ['Soirée', 'Recommandé', 'Voir la fiche (réservation parfois conseillée)'],
+        spa: ['Après-midi / soirée', 'Recommandé', 'Réservation conseillée, voir la fiche'],
+        pratique: ['Quand tu en as besoin', 'Pratique', 'Sans réservation'],
+        shopping: ['Journée', 'Optionnel', 'Sans réservation'],
+        quartiers: ['Journée / soirée', 'Recommandé', 'Sans réservation'],
+        nature: ['Matin ou fin d’après-midi', 'Recommandé', 'Sans réservation'],
+        culture: ['Journée', 'Recommandé', 'Sans réservation'],
+        visites: ['Journée', 'Recommandé', 'Voir la fiche']
+      };
+      const m = byTheme[item.theme] || byTheme.visites;
+      const level = /Pépites|Haut de gamme/.test(item.cat || '') ? 'Recommandé' : m[1];
+      return [m[0], level, m[2], item.price || 'Infos pratiques : voir la fiche.'];
     }
 
     function syncEnvieWanted(id, wanted) {
@@ -2733,14 +2836,21 @@
     }
 
     function setEnviesFilter(dest) { enviesDestFilter = dest; renderEnvies(); }
+    function setEnviesTheme(theme) { enviesThemeFilter = theme; renderEnvies(); }
     function toggleEnviesOnlyWanted() { enviesOnlyWanted = !enviesOnlyWanted; renderEnvies(); }
+    function resetEnviesFilters() {
+      enviesDestFilter = 'all'; enviesThemeFilter = 'all'; enviesOnlyWanted = false;
+      renderEnvies();
+    }
 
     function renderEnvies() {
       const list = document.getElementById('envies-list');
       if (!list) return;
-      const places = getEnviesPlaces();
+      const catalog = getEnviesCatalog();
+      const places = catalog.filter(x => x.selectable);
       const wanted = id => appData.envies.wanted.includes(id);
       const done = id => appData.envies.done.includes(id);
+      const inDest = x => enviesDestFilter === 'all' || x.dest === enviesDestFilter;
 
       const totalEl = document.getElementById('envies-total-count');
       if (totalEl) totalEl.textContent = places.filter(x => wanted(x.id)).length;
@@ -2757,18 +2867,30 @@
         ENVIES_DESTS.map(d => `<button class="envies-chip ${enviesDestFilter === d.id ? 'active' : ''}" onclick="setEnviesFilter('${d.id}')">${d.label}</button>`).join('') +
         `<button class="envies-chip ${enviesOnlyWanted ? 'active' : ''}" onclick="toggleEnviesOnlyWanted()">✨ Mes envies seulement</button>`;
 
-      const shown = places.filter(x =>
-        (enviesDestFilter === 'all' || x.dest === enviesDestFilter) &&
-        (!enviesOnlyWanted || wanted(x.id)));
+      // Compteurs par thème selon la destination choisie.
+      const themeBox = document.getElementById('envies-theme-filters');
+      if (themeBox) themeBox.innerHTML = ENVIES_THEMES.map(t => {
+        const n = catalog.filter(x => inDest(x) && (t.id === 'all' || x.theme === t.id)).length;
+        return `<button class="envies-chip ${enviesThemeFilter === t.id ? 'active' : ''}" onclick="setEnviesTheme('${t.id}')">${t.ico} ${t.label} <span class="chip-count">(${n})</span></button>`;
+      }).join('');
+
+      const shown = catalog.filter(x =>
+        inDest(x) &&
+        (enviesThemeFilter === 'all' || x.theme === enviesThemeFilter) &&
+        (!enviesOnlyWanted || (x.selectable && wanted(x.id))));
 
       if (shown.length === 0) {
-        list.innerHTML = `<div class="envies-empty">Rien ici pour l’instant.<br>Décoche « Mes envies seulement » pour parcourir les visites et cocher ce qui te fait envie.</div>`;
+        const destLabel = enviesDestFilter === 'all' ? 'toutes les destinations'
+          : (ENVIES_DESTS.find(d => d.id === enviesDestFilter) || {}).label || enviesDestFilter;
+        const themeLabel = enviesThemeFilter === 'all' ? 'tous les thèmes'
+          : (ENVIE_THEME_LABEL[enviesThemeFilter] || enviesThemeFilter);
+        list.innerHTML = `<div class="envies-empty">Aucune fiche pour <b>${themeLabel}</b> à <b>${destLabel}</b>${enviesOnlyWanted ? ', avec « Mes envies seulement » activé' : ''}.<br>Essaie un autre thème ou une autre destination${enviesOnlyWanted ? ', ou décoche « Mes envies seulement » pour parcourir et cocher' : ''}.<br><button class="envies-reset" onclick="resetEnviesFilters()">Tout afficher</button></div>`;
         return;
       }
 
       list.innerHTML = shown.map(item => {
-        const meta = ENVIES_META[item.id] || ['À vérifier', 'Optionnel', 'À vérifier', 'Infos pratiques à vérifier.'];
-        const duration = item.duration || meta[4] || 'À vérifier';
+        const meta = envieMetaOf(item);
+        const duration = item.duration || meta[4] || ({ manger:'Le temps d’un repas', boire:'Le temps d’un verre', spa:'1h à 2h45', pratique:'Quelques minutes' })[item.theme] || 'À vérifier';
         const isW = wanted(item.id), isD = done(item.id);
         const photo = getPlacePhotoUrl(item.id);
         const googleUrl = 'https://www.google.com/search?q=' + encodeURIComponent(item.mapQuery || item.name);
@@ -2782,6 +2904,7 @@
           <div class="envie-body">
             <div class="envie-name">${item.name}</div>
             <div class="envie-badges">
+              <span class="envie-theme">${ENVIE_THEME_LABEL[item.theme] || item.theme}</span>
               <span class="envie-badge">⏱️ ${duration}</span>
               <span class="envie-badge">🕐 ${meta[0]}</span>
               <span class="envie-badge">🎟️ ${meta[2]}</span>
@@ -2793,10 +2916,10 @@
               <b>Tarif repère :</b> ${item.price || 'À vérifier'}<br>
               <b>Astuce :</b> ${item.tips || ''}
             </div>
-            <div class="envie-actions">
+            ${item.selectable ? `<div class="envie-actions">
               <button class="envie-btn ${isW ? 'on' : ''}" onclick="toggleEnvie('${item.id}')">${isW ? '✓ Envie cochée' : '＋ Ça me fait envie'}</button>
               <button class="envie-btn ${isD ? 'done-on' : ''}" onclick="toggleEnvieDone('${item.id}')">${isD ? '✓ Fait' : 'Marquer fait'}</button>
-            </div>
+            </div>` : `<p class="envie-desc" style="margin-bottom:10px;">🏧 Fiche pratique en lecture : repères DAB, laundry et transports, sans case à cocher.</p>`}
             <div class="envie-links">
               <a class="envie-link" href="${googleUrl}" target="_blank" rel="noopener">🔎 Avis Google</a>
               <a class="envie-link" href="${mapsUrl}" target="_blank" rel="noopener">🗺️ Google Maps</a>
@@ -2863,7 +2986,7 @@
     let nowTargetId = null;
 
     function nowAllPlaces() {
-      const envies = getEnviesPlaces();
+      const envies = getEnviesCatalog();
       const extra = [
         ...LANGKAWI_DATA.sunset, ...LANGKAWI_DATA.restos, ...LANGKAWI_DATA.spas, ...LANGKAWI_DATA.visites
       ].map(x => ({ ...x, dest: 'langkawi', quartier: x.id === 'lgk_tengah' || x.id === 'lgk_orkid' ? 'Pantai Tengah' : 'Pantai Cenang' }));
@@ -2941,7 +3064,8 @@
     }
     function nowVisitProposals() {
       const dest = nowDest(), cur = nowCurrent();
-      const places = getEnviesPlaces().filter(x => x.dest === dest && x.id !== cur.id && !appData.envies.done.includes(x.id));
+      const places = getEnviesPlaces().filter(x => x.dest === dest && x.id !== cur.id && !appData.envies.done.includes(x.id)
+        && ['visites','nature','culture','quartiers','shopping'].includes(x.theme));
       const score = x => {
         const km = nowDistanceKm(cur.id, x.id);
         const lvl = (ENVIES_META[x.id] || [])[1];
@@ -2958,9 +3082,18 @@
       if (dest === 'langkawi') list = [...LANGKAWI_DATA.restos, ...LANGKAWI_DATA.sunset.filter(x => x.id !== 'lgk_cenang')]
         .map(x => nowPlace(x.id));
       if (dest === 'lipe') list = LIPE_PLACES.filter(x => x.cat === 'Resto').map(x => nowPlace(x.id));
+      // Les envies manger/boire cochées dans l'onglet Envies remontent ici,
+      // même si l'adresse n'était pas dans la liste de base de l'écran.
+      const wantedFood = getEnviesPlaces()
+        .filter(x => x.dest === dest && ['manger','boire'].includes(x.theme) && appData.envies.wanted.includes(x.id))
+        .map(x => nowPlace(x.id));
+      const seen = new Set();
+      list = [...list, ...wantedFood].filter(x => x && !seen.has(x.id) && seen.add(x.id));
       const lateBonus = x => (x.lateNight && new Date().getHours() >= 19) ? 0.6 : 0;
+      const wantedFirst = x => appData.envies.wanted.includes(x.id) ? 0 : 1;
       return list.filter(Boolean).filter(x => x.id !== cur.id)
-        .sort((a, b) => ((nowDistanceKm(cur.id, a.id) ?? 9) - lateBonus(a)) - ((nowDistanceKm(cur.id, b.id) ?? 9) - lateBonus(b)));
+        .sort((a, b) => (wantedFirst(a) - wantedFirst(b)) ||
+          ((nowDistanceKm(cur.id, a.id) ?? 9) - lateBonus(a)) - ((nowDistanceKm(cur.id, b.id) ?? 9) - lateBonus(b)));
     }
     function nowRestPlaces() {
       const dest = nowDest(), cur = nowCurrent();
@@ -2968,8 +3101,18 @@
       if (dest === 'kl') ids = ['kl_klccpark', 'kl_ecopark', 'mall_suria', 'mall_trx', 'kl_birdpark', 'kl_hammam', 'kl_majestictea', 'kl_vcr'];
       if (dest === 'langkawi') ids = ['lgk_cenang', 'lgk_yellow', 'lgk_kalut', 'lgk_alun', 'lgk_pelangispa', 'lgk_buffalo', 'lgk_yuan'];
       if (dest === 'lipe') ids = ['lp_b1', 'lp_sanom', 'lp_b3', 'lp_cafelipe', 'lp_r3', 'lp_s1', 'lp_maya', 'lp_northpoint'];
-      return ids.map(nowPlace).filter(Boolean).filter(x => x.id !== cur.id)
-        .sort((a, b) => (nowDistanceKm(cur.id, a.id) ?? 9) - (nowDistanceKm(cur.id, b.id) ?? 9));
+      // Tous les spas de la destination, et les envies spa/repos cochées dans
+      // l'onglet Envies en premier : cocher un spa là-bas le fait remonter ici.
+      const spas = getEnviesPlaces().filter(x => x.dest === dest && x.theme === 'spa').map(x => x.id);
+      const wantedRest = getEnviesPlaces()
+        .filter(x => x.dest === dest && ['spa','boire'].includes(x.theme) && appData.envies.wanted.includes(x.id))
+        .map(x => x.id);
+      const seen = new Set();
+      const all = [...wantedRest, ...spas, ...ids].filter(id => !seen.has(id) && seen.add(id));
+      const wantedFirst = x => appData.envies.wanted.includes(x.id) ? 0 : 1;
+      return all.map(nowPlace).filter(Boolean).filter(x => x.id !== cur.id)
+        .sort((a, b) => (wantedFirst(a) - wantedFirst(b)) ||
+          (nowDistanceKm(cur.id, a.id) ?? 9) - (nowDistanceKm(cur.id, b.id) ?? 9));
     }
 
     function nowTransportPlan(from, to) {
@@ -3043,12 +3186,14 @@
         const meta = ENVIES_META[x.id] || [];
         const photo = getPlacePhotoUrl(x.id);
         const lateBadge = (x.lateNight && new Date().getHours() >= 19) ? `<span class="now-badge">🌙 Ouvert tard</span>` : '';
-        const badges = `<span class="now-badge">${nowDistLabel(km)}</span>${lateBadge}${meta[0] ? `<span class="now-badge">🕐 ${meta[0]}</span>` : ''}${x.duration ? `<span class="now-badge">⏱️ ${x.duration}</span>` : ''}`;
+        const themeBadge = x.theme ? `<span class="now-badge">${ENVIE_THEME_LABEL[x.theme] || x.theme}</span>` : '';
+        const wantedBadge = appData.envies.wanted.includes(x.id) ? `<span class="now-badge">✨ Envie cochée</span>` : '';
+        const badges = `<span class="now-badge">${nowDistLabel(km)}</span>${themeBadge}${wantedBadge}${lateBadge}${meta[0] ? `<span class="now-badge">🕐 ${meta[0]}</span>` : ''}${x.duration ? `<span class="now-badge">⏱️ ${x.duration}</span>` : ''}`;
         if (hero) return `<div class="now-hero" onclick="nowGo('transport','${x.id}')">
           ${photo ? `<img src="${photo}" alt="${x.name}" loading="lazy" onerror="this.style.display='none'">` : ''}
           <div class="cap"><b>${x.name}</b><span>${x.quartier || ''}</span><br>${badges}</div></div>`;
         return `<div class="now-card" onclick="nowGo('transport','${x.id}')"><b>${x.name}</b>
-          <span>${x.quartier || ''} · ${nowDistLabel(km)}${lateBadge ? ' · 🌙 ouvert tard' : ''}${meta[0] ? ' · 🕐 ' + meta[0] : ''}</span></div>`;
+          <span>${x.quartier || ''} · ${nowDistLabel(km)}${x.theme ? ' · ' + (ENVIE_THEME_LABEL[x.theme] || x.theme) : ''}${appData.envies.wanted.includes(x.id) ? ' · ✨ envie cochée' : ''}${lateBadge ? ' · 🌙 ouvert tard' : ''}${meta[0] ? ' · 🕐 ' + meta[0] : ''}</span></div>`;
       };
 
       if (nowScreen === 'home') {
@@ -3365,7 +3510,7 @@
         const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
         await navigator.serviceWorker.ready;
         if ('caches' in window) {
-          const cache = await caches.open('voyage-2027-offline-v10');
+          const cache = await caches.open('voyage-2027-offline-v11');
           const resp = await fetch(location.href, { cache: 'no-store' });
           if (resp.ok) {
             await cache.put(location.href, resp.clone());
