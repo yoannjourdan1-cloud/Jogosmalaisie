@@ -615,6 +615,14 @@
     .info-block-title{color:#e8c07a}
     details.manual-rates{margin-top:6px}details.manual-rates summary{cursor:pointer;font-weight:800;color:#e8c07a;font-size:.82rem}
     .hidden { display: none !important; }
+  
+    .booking-notif{background:linear-gradient(135deg,rgba(232,192,122,.22),rgba(255,255,255,.06));border:1px solid rgba(232,192,122,.55);border-radius:16px;padding:14px;margin:12px 0;color:#f5f1ea}
+    .booking-notif b{display:block;font-size:15px;margin-bottom:4px}
+    .booking-notif p{margin:0 0 10px;font-size:13px;color:rgba(245,241,234,.8)}
+    .booking-notif .bn-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .booking-notif button,.booking-notif a{border-radius:99px;padding:8px 14px;font-size:13px;font-weight:650;cursor:pointer;text-decoration:none}
+    .booking-notif a{background:linear-gradient(135deg,#e8c07a,#d9a84e);color:#123a3a}
+    .booking-notif button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#f5f1ea}
   </style>
 </head>
 <body>
@@ -635,6 +643,7 @@
         <div class="page-title">Malaisie &amp; Thaïlande</div>
         <div class="page-sub">14 → 27 janvier 2027 · Yoann &amp; Fabien. Trois destinations, puis toute la logistique en un coup d’œil.</div>
         <section id="dashboard-section" class="dashboard-card"></section>
+        <section id="booking-notifs"></section>
         <div id="dest-cards"></div>
         <div class="kicker" style="margin-top:22px;">Logistique</div>
         <div class="page-title" style="font-size:1.25rem;">Transports &amp; hôtels</div>
@@ -1038,6 +1047,7 @@
       lgkFavorites: [],
       lipeFavorites: [],
       envies: { wanted: [], done: [] },
+      bookingNotifs: {},
       now: { dest: null, currentId: null },
       rates: { myr: 4.75, thb: 37.0, updatedAt: null, rateDate: null, source: null }
     };
@@ -2217,6 +2227,7 @@
             appData.envies = parsed.envies;
           }
           if (parsed.now && typeof parsed.now === 'object') appData.now = parsed.now;
+          if (parsed.bookingNotifs && typeof parsed.bookingNotifs === 'object') appData.bookingNotifs = parsed.bookingNotifs;
         }
       } catch (e) {}
       migrateLegacyFavoritesToEnvies();
@@ -2240,6 +2251,7 @@
           lipeFavorites: appData.lipeFavorites,
           envies: appData.envies,
           now: appData.now,
+          bookingNotifs: appData.bookingNotifs || {},
           rates: appData.rates
         }));
       } catch (e) {}
@@ -2540,12 +2552,64 @@
     }
     function onSimDateChange() {
       appData.now.dest = nowDestByDate(); appData.now.currentId = null; saveAppState();
-      renderDashboard(); renderSejour(); renderVisitesHome(); renderNow();
+      renderDashboard(); renderBookingNotifs(); renderSejour(); renderVisitesHome(); renderNow();
     }
 
     // =========================================================================
     // 5. TABLEAU DE BORD LOGISTIQUE (ACCUEIL UNIQUEMENT)
     // =========================================================================
+
+    // Notifications internes de réservation (optionnelles) : affichées à
+    // l'ouverture seulement dans la fenêtre de décision, 3-4 jours avant.
+    const BOOKING_NOTIFS = [
+      { id: 'penrose', from: '2027-01-19', to: '2027-01-23', title: '🍸 Penrose, samedi 23 janvier ?',
+        text: 'Meilleur bar du pays, petit comptoir à Chinatown, fermé lundi et mardi. Si vous voulez y aller samedi, c’est le moment de réserver.',
+        url: 'https://letsumai.com/widget/penrose' },
+      { id: 'petronas', from: '2027-01-21', to: '2027-01-25', title: '🏙️ Tours Petronas, lundi 25 janvier ?',
+        text: 'Créneau fin d’après-midi conseillé, 127 RM par personne en semaine. Les créneaux coucher de soleil partent vite.',
+        url: 'https://www.petronastwintowers.com.my/' },
+      { id: 'majestic', from: '2027-01-21', to: '2027-01-25', title: '🫖 Afternoon tea au Majestic, lundi 25 janvier ?',
+        text: 'Orchid Conservatory, environ 57 € pour deux. Peu de tables, réservation conseillée.',
+        url: 'https://www.majestickl.com/dining.html' }
+    ];
+    function currentAppDateStr() {
+      const sel = document.getElementById('sim-date-select');
+      if (sel && sel.value && sel.value !== 'auto') return sel.value;
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function renderBookingNotifs() {
+      const box = document.getElementById('booking-notifs');
+      if (!box) return;
+      const today = currentAppDateStr();
+      const state = appData.bookingNotifs || {};
+      const visible = BOOKING_NOTIFS.filter(n =>
+        today >= n.from && today <= n.to &&
+        !(state[n.id] && (state[n.id].dismissed || (state[n.id].snoozeUntil && today < state[n.id].snoozeUntil))));
+      box.innerHTML = visible.map(n => `
+        <div class="booking-notif">
+          <b>${n.title}</b><p>${n.text}</p>
+          <div class="bn-actions">
+            <a href="${n.url}" target="_blank" rel="noopener">Réserver</a>
+            <button onclick="snoozeBookingNotif('${n.id}')">Plus tard</button>
+            <button onclick="dismissBookingNotif('${n.id}')">Non merci</button>
+          </div>
+        </div>`).join('');
+    }
+    function snoozeBookingNotif(id) {
+      const d = new Date(currentAppDateStr() + 'T12:00:00');
+      d.setDate(d.getDate() + 1);
+      const until = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      appData.bookingNotifs = appData.bookingNotifs || {};
+      appData.bookingNotifs[id] = { snoozeUntil: until };
+      saveAppState(); renderBookingNotifs();
+    }
+    function dismissBookingNotif(id) {
+      appData.bookingNotifs = appData.bookingNotifs || {};
+      appData.bookingNotifs[id] = { dismissed: true };
+      saveAppState(); renderBookingNotifs();
+    }
+
     function renderDashboard() {
       const box = document.getElementById('dashboard-section');
       if (!box) return;
@@ -2574,7 +2638,7 @@
           ctaAction: "jumpFromDashboard('transports', 't2')",
           alerts: [
             { type: 'warn', text: '🧳 Escale KUL (3h50) : récupérer les valises après l’immigration Malaisie puis ré-enregistrer chez Malaysia Airlines (vol séparé).' },
-            { type: 'ok', text: '🚕 À Langkawi (19:35) : commander un Grab (~15-20 RM / 15 min) vers Pelangi Beach Resort.' }
+            { type: 'ok', text: '🚗 Transfert privé réservé et payé (CT-000071) : chauffeur à l’aéroport de Langkawi à 20:00 vers Pelangi Beach Resort. Rien à commander.' }
           ]
         },
         '2027-01-16': {
@@ -2608,7 +2672,7 @@
           ctaLabel: 'Voir le billet ferry ➔',
           ctaAction: "jumpFromDashboard('transports', 't4')",
           alerts: [
-            { type: 'danger', text: '⏰ Départ hôtel vers 11:30 en Grab (25 min) pour le check-in entre 12:00 et 12:30 au guichet immigration de Kuah Jetty. Matinée libre à Langkawi.' },
+            { type: 'danger', text: '⏰ Transfert privé réservé et payé (CT-000072) : départ du Pelangi à 11:30 vers Kuah Jetty, check-in ferry entre 12:00 et 12:30. Être prêt à 11:00.' },
             { type: 'warn', text: '🎟️ Prévoir 200 THB/pers en espèces à l’arrivée sur Pattaya Beach pour le ticket du Parc Marin Tarutao.' }
           ]
         },
@@ -2671,30 +2735,31 @@
         '2027-01-24': {
           step: 3,
           badge: 'Jour 11 • Kuala Lumpur',
-          title: 'Chinatown, Merdeka & Batu Caves',
+          title: 'Chinatown & Merdeka (pas Batu Caves aujourd’hui)',
           sub: 'PARKROYAL COLLECTION • Simulateur de trajets MRT/LRT disponible',
           ctaLabel: 'Et maintenant ? ➔',
           ctaAction: "jumpFromDashboard('visites', 'kl-trajets')",
           alerts: [
+            { type: 'warn', text: '🪜 Dimanche de Thaipusam : éviter Batu Caves aujourd’hui (foule), les viser demain lundi 25 avant 8h30.' },
             { type: 'ok', text: '🚇 Ligne MRT Verte directe depuis Bukit Bintang vers Merdeka 118 (1 arrêt) et Pasar Seni / Chinatown (2 arrêts).' }
           ]
         },
         '2027-01-25': {
           step: 3,
           badge: 'Jour 12 • Kuala Lumpur',
-          title: 'Shopping & Dernières Visites',
-          sub: 'Dernière soirée à Kuala Lumpur • Vol retour demain 19:55',
+          title: 'Batu Caves tôt & Tours Petronas',
+          sub: 'Batu Caves avant 8h30 • Petronas en fin d’après-midi • Vol retour demain 19:55',
           ctaLabel: 'Voir le vol retour ➔',
           ctaAction: "jumpFromDashboard('transports', 't7')",
           alerts: [
-            { type: 'ok', text: '🌙 Nuit au PARKROYAL : le vol retour part demain, mardi 26 janvier à 19:55.' }
+            { type: 'ok', text: '🪜 Batu Caves tôt ce matin, puis tours Petronas en fin d’après-midi (créneau réservé). Vol retour demain 19:55.' }
           ]
         },
         '2027-01-26': {
           step: 4,
           badge: 'Jour 13 • Dernier jour KL & Vol Retour',
           title: 'Kuala Lumpur ➔ Doha 19:55 ➔ Genève (27 Jan 06:15)',
-          sub: 'Vols QR853 & QR101 • Départ hôtel vers 16:30 • Arrivée Genève le 27 à 06:15',
+          sub: 'Vols QR853 & QR101 • Départ hôtel à 15:45 en Grab • Arrivée Genève le 27 à 06:15',
           ctaLabel: 'Voir les billets retour ➔',
           ctaAction: "jumpFromDashboard('transports', 't7')",
           alerts: [
@@ -2705,14 +2770,14 @@
 
       const plan = dayPlans[todayStr] || {
         step: 0,
-        badge: 'Itinéraire Confirmé • 14 – 26 Janvier 2027',
+        badge: 'Itinéraire Confirmé • 14 – 27 Janvier 2027',
         title: 'Genève ➔ Langkawi ➔ Koh Lipe ➔ Kuala Lumpur',
         sub: '8 trajets (vols & ferries) • 3 hôtels • Guide complet hors-ligne',
         ctaLabel: 'Voir le détail ➔',
         ctaAction: "jumpFromDashboard('transports', 't1')",
         alerts: [
           { type: 'warn', text: '🛂 Pensez aux formulaires numériques gratuits dans les 3 jours avant chaque entrée : MDAC (Malaisie le 15/01 et le 22/01) et TDAC (Thaïlande le 18/01).' },
-          { type: 'ok', text: '📲 Utilisez le menu déroulant en haut à droite pour simuler chaque journée du voyage.' }
+          { type: 'ok', text: '📲 Dans Réglages, la date simulée permet de prévisualiser chaque journée du voyage.' }
         ]
       };
 
@@ -3741,7 +3806,7 @@
         const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
         await navigator.serviceWorker.ready;
         if ('caches' in window) {
-          const cache = await caches.open('voyage-2027-offline-v15');
+          const cache = await caches.open('voyage-2027-offline-v16');
           const resp = await fetch(location.href, { cache: 'no-store' });
           if (resp.ok) {
             await cache.put(location.href, resp.clone());
@@ -3765,6 +3830,7 @@
 
     function renderAllViews() {
       renderDashboard();
+      renderBookingNotifs();
       renderSejour();
       renderVisitesHome();
       renderEnvies();
