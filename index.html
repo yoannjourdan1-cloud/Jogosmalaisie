@@ -853,9 +853,9 @@
         { id: 't1', type: 'flight', date: 'Jeu 14 Jan 2027', route: 'Genève (GVA) ➔ Doha (DOH)', dep: '15:25', arr: '23:25', company: 'Qatar Airways', ref: 'QR0100', notes: 'Escale Doha : 2h40. Bagages enregistrés jusqu’à KUL.' },
         { id: 't2', type: 'flight', date: 'Ven 15 Jan 2027', route: 'Doha (DOH) ➔ Kuala Lumpur (KUL)', dep: '02:20', arr: '14:40', company: 'Qatar Airways', ref: 'QR852', notes: 'Escale Doha : 2h55. Récupérer les bagages à KUL et passer l’immigration Malaisie (MDAC).' },
         { id: 't3', type: 'flight', date: 'Ven 15 Jan 2027', route: 'Kuala Lumpur (KUL) ➔ Langkawi (LGK)', dep: '18:25', arr: '19:30', company: 'Malaysia Airlines', ref: 'MH1450', notes: 'Billet séparé : 3h45 de marge à KUL. Horaire modifié par Malaysia Airlines en septembre 2026, accepté. Puis Grab (15 min) vers l’hôtel, arrivée vers 20:15.' },
-        { id: 't4', type: 'ferry', date: 'Lun 18 Jan 2027', route: 'Langkawi (Kuah Jetty) ➔ Koh Lipe', dep: '09:30', arr: '10:00 (TH)', company: 'Bundhaya Speed Boat (12GO)', ref: 'AAUA1480', notes: 'Présence impérative à 07:30 au guichet immigration de Kuah Jetty. Décalage horaire -1h à Koh Lipe.' },
-        { id: 't5', type: 'ferry', date: 'Ven 22 Jan 2027', route: 'Koh Lipe (Pattaya Beach) ➔ Langkawi', dep: '10:30 (TH)', arr: '13:00 (MY)', company: 'Bundhaya Speed Boat (12GO)', ref: 'AAUA1481', notes: 'Check-in immigration Thaïlande à 08:30 sur Pattaya Beach. Décalage +1h au retour.' },
-        { id: 't6', type: 'flight', date: 'Ven 22 Jan 2027', route: 'Langkawi (LGK) ➔ Kuala Lumpur (KUL)', dep: '18:25', arr: '19:45', company: 'Malaysia Airlines', ref: 'MH1455', notes: 'Large marge après le ferry (arrivée Kuah Jetty 13:00). Grab vers aéroport LGK (25 min), puis Grab vers Bukit Bintang (50 min), arrivée hôtel vers 21:00.' },
+        { id: 't4', type: 'ferry', date: 'Lun 18 Jan 2027', route: 'Langkawi (Kuah Jetty) ➔ Koh Lipe', dep: '14:00', arr: '14:30 (TH)', company: 'Bundhaya Speed Boat (12GO)', ref: 'AAUA1480', notes: 'Check-in impératif 1h30 à 2h avant, soit entre 12:00 et 12:30 au guichet immigration de Kuah Jetty (entrée à côté du Starbucks, 2e étage). Décalage horaire -1h à Koh Lipe.' },
+        { id: 't5', type: 'ferry', date: 'Ven 22 Jan 2027', route: 'Koh Lipe (Pattaya Beach) ➔ Langkawi', dep: '10:45 (TH)', arr: '13:15 (MY)', company: 'Bundhaya Speed Boat (12GO)', ref: 'AAUA1481', notes: 'Check-in immigration Thaïlande 2h avant, soit à 08:45 sur Pattaya Beach. Décalage +1h au retour.' },
+        { id: 't6', type: 'flight', date: 'Ven 22 Jan 2027', route: 'Langkawi (LGK) ➔ Kuala Lumpur (KUL)', dep: '18:25', arr: '19:45', company: 'Malaysia Airlines', ref: 'MH1455', notes: 'Large marge après le ferry (arrivée Kuah Jetty 13:15). Grab vers aéroport LGK (25 min), puis Grab vers Bukit Bintang (50 min), arrivée hôtel vers 21:00.' },
         { id: 't7', type: 'flight', date: 'Mar 26 Jan 2027', route: 'Kuala Lumpur (KUL) ➔ Doha (DOH)', dep: '19:55', arr: '22:40', company: 'Qatar Airways', ref: 'QR853', notes: 'Journée libre à Kuala Lumpur, check-out 12:00, valises à la conciergerie. Départ de l’hôtel PARKROYAL vers 16:30.' },
         { id: 't8', type: 'flight', date: 'Mer 27 Jan 2027', route: 'Doha (DOH) ➔ Genève (GVA)', dep: '01:30', arr: '06:15', company: 'Qatar Airways', ref: 'QR101', notes: 'Escale Doha : 2h50. Arrivée finale à Genève le 27 janvier à 06:15.' }
       ],
@@ -880,7 +880,7 @@
           ref: 'Confirmé • Pattaya Beach',
           address: 'Pattaya Beach, Koh Lipe, Satun 91000, Thaïlande',
           checkIn: '14:00',
-          checkOut: '11:00 (Check-in ferry 08:30 le 22/01)',
+          checkOut: '11:00 (Check-in ferry 08:45 le 22/01)',
           notes: 'Directement sur Pattaya Beach à 2 min à pied du ponton d’immigration Bundhaya.',
           mapQuery: 'Ananya Lipe Resort'
         },
@@ -1812,7 +1812,7 @@
           step: 1,
           badge: 'Jour 4 • Langkawi (Veille Ferry)',
           title: 'Dernière journée à Langkawi & Préparation Koh Lipe',
-          sub: 'Départ matinal demain pour le ferry vers la Thaïlande',
+          sub: 'Ferry demain à 14:00 vers la Thaïlande, check-in dès 12:00 à Kuah Jetty',
           ctaLabel: 'Vérifier le ferry de demain ➔',
           ctaAction: "jumpFromDashboard('transports', 't4')",
           alerts: [
@@ -1824,11 +1824,11 @@
           step: 2,
           badge: 'Jour 5 • Traversée Thaïlande',
           title: 'Ferry Kuah Jetty ➔ Koh Lipe (Ananya Lipe Resort)',
-          sub: 'Speedboat Bundhaya 09:30 (MY) ➔ 10:00 (TH) • Réf. AAUA1480',
+          sub: 'Speedboat Bundhaya 14:00 (MY) ➔ 14:30 (TH) • Réf. AAUA1480',
           ctaLabel: 'Voir le billet ferry ➔',
           ctaAction: "jumpFromDashboard('transports', 't4')",
           alerts: [
-            { type: 'danger', text: '⏰ Départ hôtel 07:00 en Grab (25 min) pour être impérativement à 07:30 au guichet immigration de Kuah Jetty.' },
+            { type: 'danger', text: '⏰ Départ hôtel vers 11:30 en Grab (25 min) pour le check-in entre 12:00 et 12:30 au guichet immigration de Kuah Jetty. Matinée libre à Langkawi.' },
             { type: 'warn', text: '🎟️ Prévoir 200 THB/pers en espèces à l’arrivée sur Pattaya Beach pour le ticket du Parc Marin Tarutao.' }
           ]
         },
@@ -1858,7 +1858,7 @@
           step: 2,
           badge: 'Jour 8 • Koh Lipe (Veille Retour Malaisie)',
           title: 'Dernier jour sur l’île & Formalités Retour Malaisie',
-          sub: 'Ferry retour demain matin à 10:30 (heure thaïlandaise)',
+          sub: 'Ferry retour demain à 10:45 (heure thaïlandaise), check-in 08:45',
           ctaLabel: 'Vérifier le ferry retour ➔',
           ctaAction: "jumpFromDashboard('transports', 't5')",
           alerts: [
@@ -1868,12 +1868,12 @@
         '2027-01-22': {
           step: 3,
           badge: 'Jour 9 • Koh Lipe ➔ Kuala Lumpur',
-          title: 'Ferry 10:30 ➔ Langkawi ➔ Vol KUL 18:25',
+          title: 'Ferry 10:45 ➔ Langkawi ➔ Vol KUL 18:25',
           sub: 'Installation au PARKROYAL COLLECTION Kuala Lumpur (Bukit Bintang)',
           ctaLabel: 'Voir les horaires du jour ➔',
           ctaAction: "jumpFromDashboard('transports', 't5')",
           alerts: [
-            { type: 'danger', text: '⏰ Présence à 08:30 au ponton Bundhaya (Pattaya Beach) pour le tampon sortie Thaïlande.' },
+            { type: 'danger', text: '⏰ Présence à 08:45 au ponton Bundhaya (Pattaya Beach) pour le tampon sortie Thaïlande.' },
             { type: 'ok', text: '🍜 Premier dîner street-food à Jalan Alor (à 5 min à pied de l’hôtel).' }
           ]
         },
