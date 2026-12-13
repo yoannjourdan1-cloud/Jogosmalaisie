@@ -1,4 +1,4 @@
-const CACHE_NAME = 'voyage-2027-offline-v9';
+const CACHE_NAME = 'voyage-2027-offline-v10';
 
 // Installation : mise en cache immédiate de toutes les variantes de l'accueil
 self.addEventListener('install', event => {
@@ -28,6 +28,8 @@ self.addEventListener('activate', event => {
 // Interception réseau : priorité au cache en mode avion (ignore les paramètres d'URL)
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
+  // Taux de change : toujours réseau, jamais de taux périmé servi depuis le cache.
+  if (/open\.er-api\.com|frankfurter\.app/.test(event.request.url)) return;
 
   if (event.request.mode === 'navigate') {
     event.respondWith(
