@@ -1,0 +1,2681 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Voyage 2027">
+  <link rel="manifest" href="./manifest.json">
+  <title>Carnet de Voyage — Malaisie &amp; Thaïlande 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #f4f6f8;
+      --bg-card: #ffffff;
+      --bg-subtle: #eef2f6;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-light: #ccfbf1;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --success: #15803d;
+      --success-light: #dcfce7;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+    }
+
+    .app-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .app-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+    .app-subtitle {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      z-index: 50;
+    }
+    .nav-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 4px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .nav-btn .nav-ico { font-size: 1.2rem; }
+    .nav-btn.active {
+      color: var(--primary);
+      font-weight: 700;
+      background: var(--primary-light);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .dashboard-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .dash-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .dash-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .dash-title { font-size: 1.05rem; font-weight: 800; }
+    .dash-sub { font-size: 0.8rem; color: var(--text-muted); }
+
+    .route-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 0;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .route-strip::-webkit-scrollbar { display: none; }
+    .route-node {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .route-node.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .route-arrow { color: #94a3b8; font-size: 0.75rem; }
+
+    .log-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+    .log-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .log-item.warn { background: var(--accent-light); color: #78350f; }
+    .log-item.danger { background: var(--danger-light); color: #7f1d1d; }
+    .log-item.ok { background: var(--success-light); color: #14532d; }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 6px 0 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .place-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-box {
+      position: relative;
+      width: 100%;
+      height: 165px;
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.05) 55%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 12px;
+    }
+    .photo-badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-glass {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .photo-btn {
+      background: rgba(255, 255, 255, 0.92);
+      color: #0f172a;
+      border: none;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      cursor: pointer;
+    }
+    .place-body {
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .place-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 3px;
+      cursor: pointer;
+    }
+    .place-meta {
+      font-size: 0.74rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .place-desc {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .btn-accent { background: var(--accent-light); color: #92400e; border-color: #fde68a; }
+    .btn-sm { padding: 6px 10px; font-size: 0.75rem; border-radius: 10px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+    .sub-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .sub-tabs::-webkit-scrollbar { display: none; }
+    .sub-tab {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .sub-tab.active {
+      background: var(--text-main);
+      color: #ffffff;
+      border-color: var(--text-main);
+    }
+
+    .select-box, .input-box {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .badge-flight { background: #e0f2fe; color: #0369a1; }
+    .badge-ferry { background: #ccfbf1; color: #0f766e; }
+    .badge-hotel { background: #fef3c7; color: #b45309; }
+
+    .lipe-map-wrapper {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      background: #cffafe;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      touch-action: none;
+      cursor: grab;
+    }
+    .lipe-map-wrapper:active { cursor: grabbing; }
+    .map-controls {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .map-ctrl-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.95);
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 640px) { .modal-backdrop { align-items: center; } }
+    .modal-sheet {
+      background: #ffffff;
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      border-radius: 20px;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal-hero {
+      position: relative;
+      height: 210px;
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+    }
+    .modal-hero img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(15, 23, 42, 0.75);
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-content { padding: 18px; }
+    .info-block {
+      background: var(--bg-subtle);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      font-size: 0.83rem;
+    }
+    .info-block-title {
+      font-weight: 800;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      z-index: 200;
+      transition: transform 0.25s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <div class="app-title">Malaisie &amp; Thaïlande 2027</div>
+        <div class="app-subtitle">Yoann &amp; Fabien • 14 – 26 Janvier 2027</div>
+      </div>
+      <select id="sim-date-select" class="select-box" style="width:auto; padding:6px 10px; font-size:0.75rem;" onchange="renderDashboard()">
+        <option value="auto">📅 Date réelle</option>
+        <option value="2027-01-14">14 Jan — Départ GVA</option>
+        <option value="2027-01-15">15 Jan — Arrivée LGK</option>
+        <option value="2027-01-16">16 Jan — Langkawi</option>
+        <option value="2027-01-17">17 Jan — Langkawi</option>
+        <option value="2027-01-18">18 Jan — Ferry ➔ Lipe</option>
+        <option value="2027-01-19">19 Jan — Koh Lipe</option>
+        <option value="2027-01-20">20 Jan — Koh Lipe</option>
+        <option value="2027-01-21">21 Jan — Koh Lipe</option>
+        <option value="2027-01-22">22 Jan — Lipe ➔ KUL</option>
+        <option value="2027-01-23">23 Jan — Kuala Lumpur</option>
+        <option value="2027-01-24">24 Jan — Kuala Lumpur</option>
+        <option value="2027-01-25">25 Jan — Kuala Lumpur</option>
+        <option value="2027-01-26">26 Jan — Retour GVA</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="dashboard-section" class="dashboard-card"></section>
+
+    <section id="tab-transports">
+      <div class="section-title">
+        <span>✈️ Vols &amp; Traversées Maritime</span>
+        <span style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">8 trajets confirmés</span>
+      </div>
+      <div id="transports-list"></div>
+    </section>
+
+    <section id="tab-hebergements" class="hidden">
+      <div class="section-title">
+        <span>🏨 Nos 3 Hébergements</span>
+        <span style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">11 nuits</span>
+      </div>
+      <div id="hotels-list"></div>
+    </section>
+
+    <section id="tab-visites" class="hidden">
+      <div class="sub-tabs">
+        <button class="sub-tab active" id="dest-btn-kl" onclick="switchDest('kl')">🏙️ Kuala Lumpur (22–26 Jan)</button>
+        <button class="sub-tab" id="dest-btn-langkawi" onclick="switchDest('langkawi')">🌴 Langkawi (15–18 Jan)</button>
+        <button class="sub-tab" id="dest-btn-lipe" onclick="switchDest('lipe')">🏝️ Koh Lipe (18–22 Jan)</button>
+      </div>
+
+      <div id="dest-view-kl">
+        <div class="sub-tabs">
+          <button class="sub-tab active" id="kl-sub-quartiers" onclick="switchKLSub('quartiers')">🗺️ Lieux par Quartier</button>
+          <button class="sub-tab" id="kl-sub-trajets" onclick="switchKLSub('trajets')">🚇 Trajet « Je suis à ➔ Je vais à »</button>
+          <button class="sub-tab" id="kl-sub-shopping" onclick="switchKLSub('shopping')">🛍️ 5 Malls</button>
+          <button class="sub-tab" id="kl-sub-selection" onclick="switchKLSub('selection')">⭐ Ma Sélection (<span id="kl-sel-count">0</span>)</button>
+        </div>
+
+        <div id="kl-view-quartiers">
+          <div class="sub-tabs" id="kl-quartier-pills"></div>
+          <div style="margin-bottom:12px;">
+            <input type="search" id="kl-search-input" class="input-box" placeholder="🔍 Rechercher un monument, temple, rue..." oninput="currentKLSearch=this.value; renderKLQuartiers();">
+          </div>
+          <div id="kl-quartiers-grid" class="visual-grid"></div>
+        </div>
+
+        <div id="kl-view-trajets" class="hidden">
+          <div class="card">
+            <h3 style="font-size:0.98rem; font-weight:800; margin-bottom:10px;">🚇 Simulateur d'itinéraire Kuala Lumpur</h3>
+            <div style="display:grid; grid-template-columns:1fr; gap:10px;">
+              <div>
+                <label style="font-size:0.75rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">📍 JE SUIS À :</label>
+                <select id="kl-route-from" class="select-box" onchange="renderKLRouteOptions()"></select>
+                <div id="kl-from-quarter" style="font-size:0.73rem; color:var(--primary); font-weight:700; margin-top:3px;"></div>
+              </div>
+              <div style="text-align:center;">
+                <button class="btn btn-sm" onclick="swapKLRoute()">⇅ Inverser départ et arrivée</button>
+              </div>
+              <div>
+                <label style="font-size:0.75rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">🏁 JE VAIS À :</label>
+                <select id="kl-route-to" class="select-box" onchange="renderKLRouteOptions()"></select>
+                <div id="kl-to-quarter" style="font-size:0.73rem; color:var(--primary); font-weight:700; margin-top:3px;"></div>
+              </div>
+            </div>
+          </div>
+          <div id="kl-route-results"></div>
+        </div>
+
+        <div id="kl-view-shopping" class="hidden">
+          <div id="kl-shopping-grid" class="visual-grid"></div>
+        </div>
+
+        <div id="kl-view-selection" class="hidden">
+          <div id="kl-selection-list"></div>
+        </div>
+      </div>
+
+      <div id="dest-view-langkawi" class="hidden">
+        <div class="sub-tabs">
+          <button class="sub-tab active" id="lgk-sub-sunset" onclick="switchLGKSub('sunset')">🌅 Plage &amp; Sunset</button>
+          <button class="sub-tab" id="lgk-sub-restos" onclick="switchLGKSub('restos')">🍽️ Restaurants</button>
+          <button class="sub-tab" id="lgk-sub-spas" onclick="switchLGKSub('spas')">💆‍♀️ Spas &amp; Massages</button>
+          <button class="sub-tab" id="lgk-sub-favs" onclick="switchLGKSub('favs')">⭐ Mes Favoris</button>
+        </div>
+        <div id="lgk-view-sunset"></div>
+        <div id="lgk-view-restos" class="hidden"></div>
+        <div id="lgk-view-spas" class="hidden"></div>
+        <div id="lgk-view-favs" class="hidden"></div>
+      </div>
+
+      <div id="dest-view-lipe" class="hidden">
+        <div class="sub-tabs">
+          <button class="sub-tab active" id="lipe-sub-carte" onclick="switchLipeSub('carte')">🗺️ Carte Interactive</button>
+          <button class="sub-tab" id="lipe-sub-fiches" onclick="switchLipeSub('fiches')">📋 Tous les Spots &amp; Adresses</button>
+          <button class="sub-tab" id="lipe-sub-favs" onclick="switchLipeSub('favs')">⭐ Mes Favoris</button>
+        </div>
+        <div id="lipe-view-carte"></div>
+        <div id="lipe-view-fiches" class="hidden"></div>
+        <div id="lipe-view-favs" class="hidden"></div>
+      </div>
+    </section>
+
+    <section id="tab-outils" class="hidden">
+      <div class="card">
+        <h3 style="font-size:1rem; font-weight:800; margin-bottom:6px;">📲 Mode Hors-Ligne Xiaomi 17</h3>
+        <div id="sw-diagnostic-badge" style="padding:9px 11px; border-radius:10px; font-size:0.78rem; font-weight:700; margin-bottom:10px; background:var(--bg-subtle); color:var(--text-main);">
+          ⏳ Vérification du moteur hors-ligne (sw.js)...
+        </div>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">
+          Téléchargez toutes les photographies dans la mémoire permanente de votre téléphone pour les consulter en mode avion sur Koh Lipe.
+        </p>
+        <button class="btn btn-primary" style="width:100%;" onclick="downloadAllPhotosOffline()">📥 Télécharger les photos hors-ligne</button>
+        <div id="offline-cache-status" style="font-size:0.78rem; font-weight:700; color:var(--primary); margin-top:8px;"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1rem; font-weight:800; margin-bottom:10px;">💱 Convertisseur Rapide (€ / MYR / THB)</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:12px;">
+          <div>
+            <label style="font-size:0.72rem; font-weight:700; color:var(--text-muted);">EUROS (€)</label>
+            <input type="number" id="conv-eur" class="input-box" value="20" oninput="convertCurrency('eur')">
+          </div>
+          <div>
+            <label style="font-size:0.72rem; font-weight:700; color:var(--text-muted);">MALAISIE (RM)</label>
+            <input type="number" id="conv-myr" class="input-box" oninput="convertCurrency('myr')">
+          </div>
+          <div>
+            <label style="font-size:0.72rem; font-weight:700; color:var(--text-muted);">THAÏLANDE (THB)</label>
+            <input type="number" id="conv-thb" class="input-box" oninput="convertCurrency('thb')">
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); padding:10px 12px; border-radius:12px;">
+          <div style="font-size:0.74rem; font-weight:800; color:var(--primary); margin-bottom:6px;">⚙️ RÉGLAGE DES TAUX DE CHANGE (SAUVEGARDÉ)</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div>
+              <label style="font-size:0.7rem; font-weight:700; color:var(--text-muted);">1 € = ? RM (MYR)</label>
+              <input type="number" step="0.01" id="rate-myr" class="input-box" style="padding:7px 10px; font-size:0.82rem;" value="4.75" oninput="updateExchangeRates()">
+            </div>
+            <div>
+              <label style="font-size:0.7rem; font-weight:700; color:var(--text-muted);">1 € = ? THB</label>
+              <input type="number" step="0.1" id="rate-thb" class="input-box" style="padding:7px 10px; font-size:0.82rem;" value="37.0" oninput="updateExchangeRates()">
+            </div>
+          </div>
+        </div>
+
+        <div style="font-size:0.72rem; color:var(--text-muted); margin-top:8px;">
+          💡 Modifiez les taux ci-dessus selon le cours constaté sur place (refusez toujours la conversion dynamique sur les distributeurs ATM).
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1rem; font-weight:800; margin-bottom:6px;">💾 Sauvegarde de vos favoris</h3>
+        <div class="btn-group">
+          <button class="btn btn-sm" onclick="exportBackupJSON()">⬇️ Exporter JSON</button>
+          <button class="btn btn-sm" onclick="document.getElementById('import-json-input').click()">⬆️ Importer JSON</button>
+          <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importBackupJSON(event)">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-transports" onclick="switchTab('transports')">
+      <span class="nav-ico">✈️</span>
+      <span>Transports</span>
+    </button>
+    <button class="nav-btn" id="nav-hebergements" onclick="switchTab('hebergements')">
+      <span class="nav-ico">🏨</span>
+      <span>Hôtels</span>
+    </button>
+    <button class="nav-btn" id="nav-visites" onclick="switchTab('visites')">
+      <span class="nav-ico">🧭</span>
+      <span>Visites</span>
+    </button>
+    <button class="nav-btn" id="nav-outils" onclick="switchTab('outils')">
+      <span class="nav-ico">🧳</span>
+      <span>Outils</span>
+    </button>
+  </nav>
+
+  <div id="detail-modal" class="modal-backdrop" onclick="if(event.target===this) closeDetailModal()">
+    <div class="modal-sheet">
+      <div class="modal-hero">
+        <img id="modal-img" src="" alt="" onerror="this.style.display='none'">
+        <button class="modal-close" onclick="closeDetailModal()">✕</button>
+      </div>
+      <div class="modal-content" id="modal-body"></div>
+    </div>
+  </div>
+
+  <input type="file" id="custom-photo-input" accept="image/*" class="hidden" onchange="handleCustomPhotoSelected(event)">
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. BANQUE D'IMAGES & STOCKAGE PERSISTANT INDEXEDDB (XIAOMI 17)
+    // =========================================================================
+    const PLACE_IMAGES = {
+      h1: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80',
+      h2: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=800&q=80',
+      h3: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80',
+      kl_petronas: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=800&q=80',
+      kl_klccpark: 'https://images.unsplash.com/photo-1508062878650-88b52897f298?auto=format&fit=crop&w=800&q=80',
+      kl_saloma: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
+      kl_aquaria: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80',
+      kl_batu: 'https://images.unsplash.com/photo-1565967511849-76a60a516170?auto=format&fit=crop&w=800&q=80',
+      kl_petaling: 'https://images.unsplash.com/photo-1555992336-03a23c7b20ee?auto=format&fit=crop&w=800&q=80',
+      kl_srimaha: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=800&q=80',
+      kl_central: 'https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?auto=format&fit=crop&w=800&q=80',
+      kl_merdeka: 'https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?auto=format&fit=crop&w=800&q=80',
+      kl_riverlife: 'https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=800&q=80',
+      kl_merdeka118: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
+      kl_islamic: 'https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=800&q=80',
+      kl_masjid: 'https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=800&q=80',
+      kl_birdpark: 'https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=800&q=80',
+      kl_kltower: 'https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=800&q=80',
+      kl_ecopark: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80',
+      kl_jalanalor: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80',
+      kl_theanhou: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80',
+      kl_brickfields: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=80',
+      mall_pavilion: 'https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=800&q=80',
+      mall_trx: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
+      mall_suria: 'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=800&q=80',
+      mall_berjaya: 'https://images.unsplash.com/photo-1567449303078-57ad995bd329?auto=format&fit=crop&w=800&q=80',
+      mall_bukit: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80',
+      lgk_cenang: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
+      lgk_yellow: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
+      lgk_kalut: 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=800&q=80',
+      lgk_orkid: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80',
+      lgk_yasmin: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+      lgk_spice: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+      lgk_alun: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80',
+      lgk_yuan: 'https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=80',
+      lp_b1: 'https://images.unsplash.com/photo-1537956965359-7573183d1f57?auto=format&fit=crop&w=800&q=80',
+      lp_b2: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80',
+      lp_b3: 'https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&w=800&q=80',
+      lp_i1: 'https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=800&q=80',
+      lp_i2: 'https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=800&q=80',
+      lp_i3: 'https://images.unsplash.com/photo-1582967788606-a171c1080cb0?auto=format&fit=crop&w=800&q=80',
+      lp_i4: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80',
+      lp_i5: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
+      lp_r1: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80',
+      lp_r2: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+      lp_r3: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
+      lp_s1: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80'
+    };
+
+    const cachedBlobs = {};
+    let pendingPhotoTargetId = null;
+
+    function openPhotoDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open('Voyage2027PhotosDB', 1);
+        req.onupgradeneeded = e => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('photos')) db.createObjectStore('photos');
+        };
+        req.onsuccess = e => resolve(e.target.result);
+        req.onerror = e => reject(e.target.error);
+      });
+    }
+
+    async function saveBlobToIndexedDB(id, blob) {
+      try {
+        const db = await openPhotoDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction('photos', 'readwrite');
+          tx.objectStore('photos').put(blob, id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {}
+    }
+
+    async function loadCachedPhotosFromIndexedDB() {
+      try {
+        const db = await openPhotoDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction('photos', 'readonly');
+          const store = tx.objectStore('photos');
+          const reqKeys = store.getAllKeys();
+          reqKeys.onsuccess = () => {
+            const keys = reqKeys.result || [];
+            if (keys.length === 0) return resolve(0);
+            let loaded = 0;
+            keys.forEach(k => {
+              const g = store.get(k);
+              g.onsuccess = () => {
+                if (g.result) cachedBlobs[k] = URL.createObjectURL(g.result);
+                loaded++;
+                if (loaded === keys.length) resolve(loaded);
+              };
+            });
+          };
+          reqKeys.onerror = () => resolve(0);
+        });
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function openCustomPhotoPicker(itemId) {
+      pendingPhotoTargetId = itemId;
+      document.getElementById('custom-photo-input').click();
+    }
+
+    async function handleCustomPhotoSelected(event) {
+      const file = event.target.files[0];
+      if (!file || !pendingPhotoTargetId) return;
+      const targetId = pendingPhotoTargetId;
+      cachedBlobs[targetId] = URL.createObjectURL(file);
+      await saveBlobToIndexedDB(targetId, file);
+      event.target.value = '';
+      renderAllViews();
+      const modal = document.getElementById('detail-modal');
+      if (modal && modal.classList.contains('open')) {
+        const modalImg = document.getElementById('modal-img');
+        if (modalImg) {
+          modalImg.src = cachedBlobs[targetId];
+          modalImg.style.display = 'block';
+        }
+      }
+      showToast('📷 Photo personnelle enregistrée hors-ligne');
+    }
+
+    function getPlacePhotoUrl(id) {
+      return cachedBlobs[id] || PLACE_IMAGES[id] || '';
+    }
+
+    function renderVisualBanner(id, badgeLeft, badgeRight) {
+      const src = getPlacePhotoUrl(id);
+      return `
+        <div class="photo-box">
+          ${src ? `<img src="${src}" alt="" loading="lazy" onerror="this.style.display='none'">` : ''}
+          <div class="photo-overlay">
+            <div class="photo-badges">
+              <span class="pill-glass">${badgeLeft}</span>
+              <button class="photo-btn" onclick="event.stopPropagation(); openCustomPhotoPicker('${id}')">📷 Ma photo</button>
+            </div>
+            <div>
+              <span class="pill-glass" style="background:rgba(15,118,110,0.85);">${badgeRight}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 2. DONNÉES DE VOYAGE (TRANSPORTS, HÔTELS, VISITES)
+    // =========================================================================
+    const DEFAULT_DATA = {
+      transports: [
+        { id: 't1', type: 'flight', date: 'Jeu 14 Jan 2027', route: 'Genève (GVA) ➔ Doha (DOH)', dep: '15:25', arr: '23:25', company: 'Qatar Airways', ref: 'QR0100', notes: 'Escale Doha : 2h40. Bagages enregistrés jusqu’à KUL.' },
+        { id: 't2', type: 'flight', date: 'Ven 15 Jan 2027', route: 'Doha (DOH) ➔ Kuala Lumpur (KUL)', dep: '02:05', arr: '14:40', company: 'Qatar Airways', ref: 'QR0844', notes: 'Récupérer les bagages à KUL et passer l’immigration Malaisie (MDAC).' },
+        { id: 't3', type: 'flight', date: 'Ven 15 Jan 2027', route: 'Kuala Lumpur (KUL) ➔ Langkawi (LGK)', dep: '18:30', arr: '19:35', company: 'Malaysia Airlines', ref: 'MH1448', notes: 'Billet séparé : prévoir 3h50 de marge à KUL. Puis Grab (15 min) vers l’hôtel.' },
+        { id: 't4', type: 'ferry', date: 'Lun 18 Jan 2027', route: 'Langkawi (Kuah Jetty) ➔ Koh Lipe', dep: '09:30', arr: '10:00 (TH)', company: 'Bundhaya Speed Boat (12GO)', ref: 'AAUA1480', notes: 'Présence impérative à 07:30 au guichet immigration de Kuah Jetty. Décalage horaire -1h à Koh Lipe.' },
+        { id: 't5', type: 'ferry', date: 'Ven 22 Jan 2027', route: 'Koh Lipe (Pattaya Beach) ➔ Langkawi', dep: '10:30 (TH)', arr: '13:00 (MY)', company: 'Bundhaya Speed Boat (12GO)', ref: 'AAUA1481', notes: 'Check-in immigration Thaïlande à 08:30 sur Pattaya Beach. Décalage +1h au retour.' },
+        { id: 't6', type: 'flight', date: 'Ven 22 Jan 2027', route: 'Langkawi (LGK) ➔ Kuala Lumpur (KUL)', dep: '17:45', arr: '18:55', company: 'Malaysia Airlines', ref: 'MH1451', notes: 'Grab depuis Kuah Jetty vers aéroport LGK (25 min). Puis Grab vers Bukit Bintang (50 min).' },
+        { id: 't7', type: 'flight', date: 'Mar 26 Jan 2027', route: 'Kuala Lumpur (KUL) ➔ Doha (DOH)', dep: '02:55', arr: '05:55', company: 'Qatar Airways', ref: 'QR0845', notes: 'Départ de l’hôtel PARKROYAL vers 23:15 le lundi 25 au soir.' },
+        { id: 't8', type: 'flight', date: 'Mar 26 Jan 2027', route: 'Doha (DOH) ➔ Genève (GVA)', dep: '08:15', arr: '12:55', company: 'Qatar Airways', ref: 'QR0099', notes: 'Arrivée finale à Genève à 12:55.' }
+      ],
+      hebergements: [
+        {
+          id: 'h1',
+          name: 'Pelangi Beach Resort & Spa, Langkawi',
+          dates: 'Ven 15 Jan ➔ Lun 18 Jan 2027 (3 nuits)',
+          board: 'Petit-déjeuner inclus',
+          ref: 'Expedia #72074455419149',
+          address: 'Pantai Cenang, 07000 Langkawi, Kedah, Malaisie',
+          checkIn: '15:00',
+          checkOut: '12:00 (Départ 07:00 le 18/01)',
+          notes: 'Chalets en bois sur la plus belle plage de Pantai Cenang. Taxe locale Langkawi (~10 RM/nuit) à régler sur place.',
+          mapQuery: 'Pelangi Beach Resort & Spa Langkawi'
+        },
+        {
+          id: 'h2',
+          name: 'Ananya Lipe Resort',
+          dates: 'Lun 18 Jan ➔ Ven 22 Jan 2027 (4 nuits)',
+          board: 'Petit-déjeuner inclus',
+          ref: 'Confirmé • Pattaya Beach',
+          address: 'Pattaya Beach, Koh Lipe, Satun 91000, Thaïlande',
+          checkIn: '14:00',
+          checkOut: '11:00 (Check-in ferry 08:30 le 22/01)',
+          notes: 'Directement sur Pattaya Beach à 2 min à pied du ponton d’immigration Bundhaya.',
+          mapQuery: 'Ananya Lipe Resort'
+        },
+        {
+          id: 'h3',
+          name: 'PARKROYAL COLLECTION Kuala Lumpur',
+          dates: 'Ven 22 Jan ➔ Mar 26 Jan 2027 (4 nuits)',
+          board: 'Petit-déjeuner inclus',
+          ref: 'Confirmé • Bukit Bintang',
+          address: 'Jalan Sultan Ismail, Bukit Bintang, 50250 Kuala Lumpur',
+          checkIn: '15:00',
+          checkOut: '12:00 (Départ aéroport 23:15 le 25/01)',
+          notes: 'Emplacement central idéal à 4 min à pied du métro MRT Bukit Bintang et de Pavilion KL.',
+          mapQuery: 'PARKROYAL COLLECTION Kuala Lumpur'
+        }
+      ],
+      klSelection: [],
+      lgkFavorites: [],
+      lipeFavorites: [],
+      rates: { myr: 4.75, thb: 37.0 }
+    };
+
+    const KL_QUARTERS = [
+      { id: 'all', label: 'Tous les quartiers' },
+      { id: 'Bukit Bintang', label: 'Bukit Bintang' },
+      { id: 'KLCC', label: 'KLCC' },
+      { id: 'TRX', label: 'Tun Razak Exchange (TRX)' },
+      { id: 'Chinatown & Merdeka', label: 'Chinatown & Merdeka' },
+      { id: 'Lake Gardens', label: 'Lake Gardens (Perdana)' },
+      { id: 'Brickfields', label: 'Brickfields & Colline' },
+      { id: 'Gombak', label: 'Gombak (Nord)' }
+    ];
+
+    const KL_ATTRACTIONS = [
+      {
+        id: 'kl_jalanalor',
+        quarter: 'Bukit Bintang',
+        name: 'Jalan Alor (Rue Gastronomique Nocturne)',
+        duration: '1h30',
+        price: 'Gratuit • Plats street-food : 10 à 35 RM (~2 à 7,50 €)',
+        desc: 'L’artère street-food la plus célèbre de Kuala Lumpur, transformée chaque soir en immense restaurant à ciel ouvert.',
+        secrets: 'Goûtez les ailes de poulet grillées chez "Wong Ah Wah" (tout au bout de la rue), les brochettes Satay et le Char Kway Teow sauté au wok.',
+        tips: 'À 5 min à pied de l’hôtel PARKROYAL. Idéal dès 19h30.',
+        mapQuery: 'Jalan Alor Kuala Lumpur'
+      },
+      {
+        id: 'kl_kltower',
+        quarter: 'Bukit Bintang',
+        name: 'Menara KL Tower (Observation & Sky Deck)',
+        duration: '1h30',
+        price: 'Observation Deck : ~60 RM (12,50 €) • Sky Deck : ~110 RM (23 €)',
+        desc: 'Tour de télécommunication perchée sur la colline de Bukit Nanas offrant une vue à 360° incluant les Tours Petronas.',
+        secrets: 'Contrairement aux Tours Petronas, la Menara KL permet de photographier les Petronas dans le panorama !',
+        tips: 'Y monter 45 min avant le coucher du soleil (vers 18h30) pour voir la ville de jour puis illuminée.',
+        mapQuery: 'Menara Kuala Lumpur'
+      },
+      {
+        id: 'kl_ecopark',
+        quarter: 'Bukit Bintang',
+        name: 'KL Forest Eco Park (Passerelles Canopée)',
+        duration: '1h00',
+        price: 'Entrée : 40 RM (~8,50 €) • Ouvert 08h00 – 17h30',
+        desc: 'Une véritable forêt tropicale primaire préservée en plein centre-ville, traversée par des ponts suspendus dans la cime des arbres.',
+        secrets: 'Contraste saisissant entre la jungle dense et les gratte-ciels en arrière-plan juste au pied de la Menara KL.',
+        tips: 'À combiner directement avec la visite de la Menara KL Tower.',
+        mapQuery: 'KL Forest Eco Park'
+      },
+      {
+        id: 'kl_petronas',
+        quarter: 'KLCC',
+        name: 'Tours Jumelles Petronas (Skybridge & Pont 86e)',
+        duration: '1h30',
+        price: 'Billet adulte : ~98 RM (~20,50 €) • Réservation en ligne conseillée',
+        desc: 'Les tours jumelles emblématiques de 452 mètres de haut, reliées par le célèbre pont suspendu au 41e étage.',
+        secrets: 'L’entrée de la visite se fait au sous-sol (Concourse Level) de Suria KLCC. Le soir, l’esplanade extérieure offre le meilleur angle grand-angle.',
+        tips: 'Créneau recommandé à 17h30 ou 18h00 pour la lumière dorée.',
+        mapQuery: 'Petronas Twin Towers Kuala Lumpur'
+      },
+      {
+        id: 'kl_klccpark',
+        quarter: 'KLCC',
+        name: 'KLCC Park & Spectacle Lake Symphony',
+        duration: '1h00',
+        price: 'Gratuit • Spectacles son & lumière à 20h00, 21h00 et 22h00',
+        desc: 'Grand parc paysager au pied des Tours Petronas avec bassin musical, fontaines illuminées et vues spectaculaires.',
+        secrets: 'Placez-vous sur le pont central du parc à 20h00 pour voir les fontaines danser devant les tours illuminées.',
+        tips: 'Relié à Bukit Bintang par une passerelle piétonne climatisée de 12 min.',
+        mapQuery: 'KLCC Park Kuala Lumpur'
+      },
+      {
+        id: 'kl_saloma',
+        quarter: 'KLCC',
+        name: 'Pont Piéton Saloma Link (Illuminé)',
+        duration: '30 min',
+        price: 'Gratuit • Illuminations de 19h00 à minuit',
+        desc: 'Passerelle architecturale futuriste inspirée des feuilles de bétel, reliant KLCC au quartier historique malais de Kampung Baru.',
+        secrets: 'Ses milliers de LED changent de couleur et offrent un cadre photo spectaculaire avec les Tours Petronas juste derrière.',
+        tips: 'À 8 min à pied de Suria KLCC.',
+        mapQuery: 'Saloma Link Kuala Lumpur'
+      },
+      {
+        id: 'kl_aquaria',
+        quarter: 'KLCC',
+        name: 'Aquaria KLCC (Tunnel Sous-Marin)',
+        duration: '1h30',
+        price: 'Billet adulte : ~75 RM (~15,80 €)',
+        desc: 'Grand aquarium moderne situé sous le centre de congrès KLCC, doté d’un tunnel vitré de 90 mètres avec tapis roulant.',
+        secrets: 'Requins-taureaux, raies géantes et tortues vertes nagent juste au-dessus de votre tête.',
+        tips: 'Idéal en cas de forte pluie tropicale l’après-midi.',
+        mapQuery: 'Aquaria KLCC'
+      },
+      {
+        id: 'kl_petaling',
+        quarter: 'Chinatown & Merdeka',
+        name: 'Petaling Street & Ruelle Kwai Chai Hong',
+        duration: '1h30',
+        price: 'Gratuit • Street-food & cafés : 10–30 RM',
+        desc: 'Le cœur historique de Chinatown avec son marché couvert animé et ses ruelles restaurées ornées de fresques murales.',
+        secrets: 'Ne manquez pas la ruelle cachée "Kwai Chai Hong" (entrée par un petit pont rouge) : fresques interactives et cafés cachés dans d’anciennes shophouses.',
+        tips: 'Très photogénique en fin d’après-midi.',
+        mapQuery: 'Kwai Chai Hong Kuala Lumpur'
+      },
+      {
+        id: 'kl_srimaha',
+        quarter: 'Chinatown & Merdeka',
+        name: 'Temple Hindou Sri Mahamariamman',
+        duration: '30 min',
+        price: 'Gratuit (0,20 RM pour la consigne chaussures à l’entrée)',
+        desc: 'Le plus ancien et le plus richement décoré des temples hindous de Kuala Lumpur, situé à deux pas de Petaling Street.',
+        secrets: 'Sa tour d’entrée (Gopuram) de 22 mètres est sculptée de 228 divinités colorées.',
+        tips: 'Retirer ses chaussures à l’entrée et couvrir épaules et genoux.',
+        mapQuery: 'Sri Mahamariamman Temple Kuala Lumpur'
+      },
+      {
+        id: 'kl_central',
+        quarter: 'Chinatown & Merdeka',
+        name: 'Central Market (Pasar Seni) & Kasturi Walk',
+        duration: '1h00',
+        price: 'Gratuit',
+        desc: 'Halle Art Déco climatisée de 1888 dédiée à l’artisanat malaisien (batik, étain, épices, souvenirs de qualité).',
+        secrets: 'À l’étage, plusieurs petites galeries d’art et un food-court local très abordable.',
+        tips: 'Juste devant la station MRT/LRT Pasar Seni.',
+        mapQuery: 'Central Market Kuala Lumpur'
+      },
+      {
+        id: 'kl_merdeka',
+        quarter: 'Chinatown & Merdeka',
+        name: 'Merdeka Square & Palais Sultan Abdul Samad',
+        duration: '45 min',
+        price: 'Gratuit',
+        desc: 'L’esplanade historique où fut proclamée l’indépendance de la Malaisie en 1957, bordée par l’architecture mauresque du palais.',
+        secrets: 'Le contraste entre les coupoles en cuivre du XIXe siècle et la tour géante Merdeka 118 juste derrière est saisissant.',
+        tips: 'À 6 min à pied de Central Market.',
+        mapQuery: 'Merdeka Square Kuala Lumpur'
+      },
+      {
+        id: 'kl_riverlife',
+        quarter: 'Chinatown & Merdeka',
+        name: 'River of Life & Mosquée Masjid Jamek',
+        duration: '30 min',
+        price: 'Gratuit • Brume bleue allumée dès 19h30',
+        desc: 'Confluence historique des deux rivières qui ont donné son nom à Kuala Lumpur, mise en scène par des jeux de brume et lumières bleues.',
+        secrets: 'La mosquée Masjid Jamek (1909) s’illumine élégamment au bord de l’eau à la tombée de la nuit.',
+        tips: 'Parfait pour conclure une balade à Chinatown vers 19h30.',
+        mapQuery: 'River of Life Kuala Lumpur'
+      },
+      {
+        id: 'kl_merdeka118',
+        quarter: 'Chinatown & Merdeka',
+        name: 'Tour Merdeka 118 (2e plus haute tour du monde)',
+        duration: '45 min',
+        price: 'Gratuit depuis l’extérieur • Station directe MRT Merdeka',
+        desc: 'Gratte-ciel vertigineux de 678,9 mètres dominant toute la skyline de Kuala Lumpur avec sa flèche facettée.',
+        secrets: 'Visible depuis presque toute la ville, elle s’admire particulièrement bien depuis le Stadium Merdeka ou Chinatown.',
+        tips: 'Accès direct en 1 arrêt de métro MRT depuis Bukit Bintang.',
+        mapQuery: 'Merdeka 118 Kuala Lumpur'
+      },
+      {
+        id: 'kl_islamic',
+        quarter: 'Lake Gardens',
+        name: 'Musée des Arts Islamiques de Malaisie',
+        duration: '1h30',
+        price: 'Billet adulte : 20 RM (~4,20 €) • Ouvert 09h30 – 18h00',
+        desc: 'L’un des plus beaux musées d’Asie du Sud-Est, célèbre pour ses coupoles turquoise ajourées et ses maquettes de mosquées du monde entier.',
+        secrets: 'Sa boutique est réputée pour ses objets d’art et foulards en soie, et son restaurant libanais/malais est excellent.',
+        tips: 'À 10 min à pied de la station Pasar Seni via le passage couvert.',
+        mapQuery: 'Islamic Arts Museum Malaysia'
+      },
+      {
+        id: 'kl_masjid',
+        quarter: 'Lake Gardens',
+        name: 'Masjid Negara (Mosquée Nationale)',
+        duration: '45 min',
+        price: 'Gratuit (prêt gratuit de robes violettes à l’entrée)',
+        desc: 'Chef-d’œuvre d’architecture moderne de 1965 avec son toit plissé en étoile à 16 branches et ses bassins réfléchissants.',
+        secrets: 'Située juste en face du Musée des Arts Islamiques, l’accueil des visiteurs est très chaleureux.',
+        tips: 'Vérifier les créneaux visiteurs en dehors des heures de prière.',
+        mapQuery: 'Masjid Negara Kuala Lumpur'
+      },
+      {
+        id: 'kl_birdpark',
+        quarter: 'Lake Gardens',
+        name: 'Perdana Botanical Gardens & KL Bird Park',
+        duration: '2h00',
+        price: 'Jardin Botanique : Gratuit • KL Bird Park : ~85 RM (~18 €)',
+        desc: 'Immense poumon vert au cœur de Kuala Lumpur abritant des jardins d’hibiscus et d’orchidées ainsi que la plus grande volière en liberté au monde.',
+        secrets: 'Dans la zone 1 et 2 du Bird Park, paons, ibis et calaos évoluent en totale liberté autour des visiteurs.',
+        tips: 'Préférer le matin avant la chaleur de midi.',
+        mapQuery: 'Perdana Botanical Garden Kuala Lumpur'
+      },
+      {
+        id: 'kl_theanhou',
+        quarter: 'Brickfields',
+        name: 'Temple Chinois Thean Hou',
+        duration: '1h00',
+        price: 'Gratuit • Ouvert 08h00 – 22h00',
+        desc: 'Majestueux temple bouddhiste et taoïste à 6 niveaux perché sur une colline, orné de centaines de lanternes rouges.',
+        secrets: 'Superbe vue dégagée sur toute la skyline de Kuala Lumpur depuis la terrasse supérieure, surtout quand les lanternes s’allument vers 19h00.',
+        tips: 'S’y rendre en Grab (10–12 RM depuis Bukit Bintang ou KL Sentral).',
+        mapQuery: 'Thean Hou Temple Kuala Lumpur'
+      },
+      {
+        id: 'kl_brickfields',
+        quarter: 'Brickfields',
+        name: 'Little India Brickfields',
+        duration: '1h00',
+        price: 'Gratuit • Repas feuille de bananier : 12–20 RM (~3 €)',
+        desc: 'Le quartier indien historique de KL avec ses arches colorées, ses guirlandes de jasmin frais et ses restaurants traditionnels.',
+        secrets: 'Testez un "Banana Leaf Rice" servi sur une vraie feuille de bananier accompagnée de currys variés.',
+        tips: 'Accès direct au terminus du Monorail (KL Sentral) depuis Bukit Bintang.',
+        mapQuery: 'Little India Brickfields Kuala Lumpur'
+      },
+      {
+        id: 'kl_batu',
+        quarter: 'Gombak',
+        name: 'Batu Caves (Escaliers Arc-en-Ciel & Grottes)',
+        duration: '2h30',
+        price: 'Grotte Principale : Gratuit • Ramayana Cave : 5 RM (~1 €)',
+        desc: 'Sanctuaire hindou spectaculaire dans une falaise calcaire dominé par une statue dorée de 42,7 m et 272 marches multicolores.',
+        secrets: 'Juste à gauche de l’entrée principale, ne manquez pas "Ramayana Cave" illuminée de scènes mythologiques colorées.',
+        tips: 'Y aller dès 08h30 pour éviter la foule et la chaleur. Épaules et genoux couverts obligatoires (sarong louable sur place 15 RM).',
+        mapQuery: 'Batu Caves Selangor'
+      }
+    ];
+
+    const KL_SHOPPING = [
+      {
+        id: 'mall_pavilion',
+        quarter: 'Bukit Bintang',
+        name: 'Pavilion Kuala Lumpur',
+        duration: '2h00',
+        price: 'Accès libre • À 4 min à pied de l’hôtel',
+        desc: 'Le temple du shopping chic de Bukit Bintang avec sa célèbre fontaine en cristal à l’entrée et ses 700 boutiques.',
+        secrets: 'Au niveau 6, "Tokyo Street" reconstitue une rue japonaise traditionnelle avec lanternes et restaurants ramen/sushi.',
+        tips: 'Point de départ direct de la passerelle climatisée vers KLCC.',
+        mapQuery: 'Pavilion Kuala Lumpur'
+      },
+      {
+        id: 'mall_trx',
+        quarter: 'TRX',
+        name: 'The Exchange TRX & Parc Panoramique',
+        duration: '2h00',
+        price: 'Accès libre • 1 arrêt de métro MRT depuis Bukit Bintang',
+        desc: 'Le nouveau centre commercial ultra-moderne de Kuala Lumpur surmonté d’un immense parc botanique sur le toit.',
+        secrets: 'Montez au niveau 3 pour accéder au "TRX City Park" : jardins suspendus gratuits avec vue directe sur les gratte-ciels.',
+        tips: 'Superbe promenade en fin d’après-midi sur le rooftop.',
+        mapQuery: 'The Exchange TRX Kuala Lumpur'
+      },
+      {
+        id: 'mall_suria',
+        quarter: 'KLCC',
+        name: 'Suria KLCC (Au pied des Tours Petronas)',
+        duration: '1h30',
+        price: 'Accès libre',
+        desc: 'Centre commercial haut de gamme situé directement à la base des Tours Jumelles Petronas et ouvert sur KLCC Park.',
+        secrets: 'Le food-court "Signatures" au niveau 2 offre une vue sur le parc et propose toutes les cuisines asiatiques à prix doux.',
+        tips: 'C’est ici que se trouve la billetterie officielle des Tours Petronas.',
+        mapQuery: 'Suria KLCC'
+      },
+      {
+        id: 'mall_berjaya',
+        quarter: 'Bukit Bintang',
+        name: 'Berjaya Times Square',
+        duration: '1h30',
+        price: 'Accès libre • À 7 min à pied de l’hôtel',
+        desc: 'Gigantesque complexe abritant plus de 1 000 boutiques abordables et un parc d’attractions intérieur avec grand huit !',
+        secrets: 'Les étages supérieurs regorgent de petites boutiques indépendantes à prix très compétitifs.',
+        tips: 'Relié directement à la station Monorail Imbi.',
+        mapQuery: 'Berjaya Times Square Kuala Lumpur'
+      },
+      {
+        id: 'mall_bukit',
+        quarter: 'Bukit Bintang',
+        name: 'Lot 10 & Fahrenheit88 (Bukit Bintang)',
+        duration: '1h30',
+        price: 'Accès libre • À 4 min à pied de l’hôtel',
+        desc: 'Deux centres commerciaux emblématiques situés juste au carrefour animé de Bukit Bintang en face de Pavilion.',
+        secrets: 'Au sous-sol de Lot 10, le "Lot 10 Hutong" rassemble les meilleurs stands historiques de street-food chinoise de Malaisie sous climatisation.',
+        tips: 'Incontournable pour goûter le Hokkien Mee ou le Beef Noodles sans chaleur.',
+        mapQuery: 'Lot 10 Kuala Lumpur'
+      }
+    ];
+
+    const LANGKAWI_DATA = {
+      sunset: [
+        {
+          id: 'lgk_cenang',
+          distance: '0 min (Devant l’hôtel)',
+          name: 'Plage de Pantai Cenang & Couchers de Soleil',
+          price: 'Gratuit • Transats & sports nautiques en option',
+          desc: 'Longue plage de sable fin bordée de cocotiers juste devant le Pelangi Beach Resort, orientée plein ouest.',
+          secrets: 'À marée basse en fin d’après-midi, le sable humide agit comme un miroir géant reflétant les couleurs orange et rose du ciel.',
+          tips: 'Restez sur la plage jusqu’à 19h30 pour profiter des meilleures couleurs après le passage du soleil sous l’horizon.',
+          mapQuery: 'Pantai Cenang Beach Langkawi'
+        },
+        {
+          id: 'lgk_yellow',
+          distance: '6 min à pied sur la plage',
+          name: 'Yellow Beach Cafe (Apéro Pieds dans le Sable)',
+          price: 'Cocktails & bières : 18–35 RM (~3,80–7,40 €) • Plats : 30–55 RM',
+          desc: 'Bar-restaurant de plage décontracté aux touches jaunes vives, posé directement sur le sable de Pantai Cenang.',
+          secrets: 'Poufs et tables basses installés directement sur la plage face au coucher du soleil, ambiance musicale chill.',
+          tips: 'Arrivez vers 18h15 pour avoir une table au premier rang face à la mer.',
+          mapQuery: 'Yellow Beach Cafe Langkawi'
+        },
+        {
+          id: 'lgk_kalut',
+          distance: '10 min à pied sur la plage',
+          name: 'Kalut Cafe and Bar (Poufs & Spectacle de Feu)',
+          price: 'Boissons : 15–30 RM (~3,20–6,30 €) • Spectacle gratuit',
+          desc: 'Spot très populaire en bout de plage avec coussins géants sur le sable et jongleurs de feu en soirée.',
+          secrets: 'Les spectacles de feu commencent généralement vers 20h30–21h00 directement sur le sable.',
+          tips: 'Idéal pour prolonger la soirée en marchant le long de l’eau depuis l’hôtel.',
+          mapQuery: 'Kalut Cafe and Bar Langkawi'
+        }
+      ],
+      restos: [
+        {
+          id: 'lgk_orkid',
+          distance: '5 min à pied de l’hôtel',
+          name: 'Orkid Ria Seafood Restaurant',
+          price: 'Plats : 25–55 RM • Poissons & fruits de mer au poids (env. 15–25 €/pers)',
+          desc: 'Institution historique de Pantai Cenang réputée pour ses fruits de mer ultra-frais préparés à la minute.',
+          secrets: 'Demandez les crevettes tigrées au beurre et à l’ail ("Butter Prawns") ou le bar vapeur citron-gingembre.',
+          tips: 'Faites toujours peser et confirmer le prix total du poisson ou homard avant cuisson.',
+          mapQuery: 'Orkid Ria Seafood Restaurant Langkawi'
+        },
+        {
+          id: 'lgk_yasmin',
+          distance: '7 min à pied de l’hôtel',
+          name: 'Yasmin Syrian Restaurant',
+          price: 'Mezzés & grillades : 20–45 RM (~4,20–9,50 €)',
+          desc: 'Excellent restaurant syrien et libanais très apprécié sur l’avenue principale de Pantai Cenang.',
+          secrets: 'Pain pita gonflé sorti du four à bois minute, houmous crémeux et brochettes d’agneau marinées.',
+          tips: 'Portions généreuses et service rapide.',
+          mapQuery: 'Yasmin Syrian Restaurant Langkawi'
+        },
+        {
+          id: 'lgk_spice',
+          distance: '12 min à pied (ou 3 min Grab)',
+          name: 'The Cliff Restaurant & Bar',
+          price: 'Plats : 55–110 RM (~11,50–23 €)',
+          desc: 'Restaurant élégant perché sur un promontoire rocheux à l’extrémité sud de Pantai Cenang avec vue panoramique sur la baie.',
+          secrets: 'Tables en terrasse au-dessus des vagues avec vue spectaculaire au coucher du soleil.',
+          tips: 'Réservation conseillée le jour même pour une table en bordure de terrasse.',
+          mapQuery: 'The Cliff Restaurant Langkawi'
+        }
+      ],
+      spas: [
+        {
+          id: 'lgk_alun',
+          distance: '6 min à pied de l’hôtel',
+          name: 'Alun-Alun Spa (Pantai Cenang)',
+          price: 'Massage traditionnel 60 min : ~110–140 RM (~23–29 €)',
+          desc: 'Spa balinais et malaisien réputé pour le sérieux de ses praticiennes et son atmosphère zen apaisante.',
+          secrets: 'Le massage traditionnel malaisien ("Urut Melayu") est idéal pour récupérer du long vol depuis Genève.',
+          tips: 'Passer réserver son créneau en fin de matinée pour la fin d’après-midi.',
+          mapQuery: 'Alun Alun Spa Pantai Cenang Langkawi'
+        },
+        {
+          id: 'lgk_yuan',
+          distance: '8 min à pied de l’hôtel',
+          name: 'Yuan Spa (Massages & Réflexologie)',
+          price: 'Massage pieds/dos 60 min : ~75–110 RM (~16–23 €)',
+          desc: 'Salon moderne et propre au cœur de Pantai Cenang, parfait pour un massage des pieds ou du dos après la plage.',
+          secrets: 'Excellent rapport qualité-prix et accueil sans rendez-vous la plupart du temps.',
+          tips: 'Privilégiez le créneau 15h00–17h00 pendant les heures les plus chaudes.',
+          mapQuery: 'Yuan Spa Langkawi'
+        }
+      ]
+    };
+
+    const LIPE_PLACES = [
+      {
+        id: 'lp_b1',
+        cat: 'Plage',
+        x: 165,
+        y: 255,
+        name: 'Pattaya Beach (Votre Hôtel Ananya Lipe)',
+        price: 'Gratuit • Transats inclus pour les clients de l’hôtel',
+        desc: 'La grande baie principale en croissant au sud de Koh Lipe, bordée de sable blanc poudré et d’eau calme cristalline.',
+        secrets: 'C’est ici qu’arrivent et repartent les speedboats Bundhaya (à 2 min à pied d’Ananya Lipe) et où partent les longtails.',
+        tips: 'Très calme et abritée du vent en janvier.',
+        mapQuery: 'Pattaya Beach Koh Lipe'
+      },
+      {
+        id: 'lp_b2',
+        cat: 'Plage',
+        x: 262,
+        y: 150,
+        name: 'Sunrise Beach (Hat Chao Ley)',
+        price: 'Gratuit • Snorkeling libre depuis le bord',
+        desc: 'Longue plage spectaculaire orientée à l’est face à l’île sauvage de Koh Adang, baignée d’une eau turquoise lumineuse.',
+        secrets: 'À 50 mètres du rivage face à l’îlot de Koh Usen, beaux massifs coralliens accessibles directement en palmes-masque-tuba.',
+        tips: 'Superbe lumière le matin dès 08h30 et jusqu’en début d’après-midi.',
+        mapQuery: 'Sunrise Beach Koh Lipe'
+      },
+      {
+        id: 'lp_b3',
+        cat: 'Plage',
+        x: 120,
+        y: 175,
+        name: 'Sunset Beach (Hat Pramong)',
+        price: 'Gratuit • À 15 min à pied d’Ananya Lipe',
+        desc: 'Petite crique intime et bohème au nord-ouest de l’île, entourée de rochers granitiques et de végétation.',
+        secrets: 'Le spot le plus sauvage de Koh Lipe pour admirer le soleil plonger directement dans la mer d’Andaman.',
+        tips: 'Apportez une lampe torche ou votre téléphone pour le chemin du retour après la tombée de la nuit.',
+        mapQuery: 'Sunset Beach Koh Lipe'
+      },
+      {
+        id: 'lp_i1',
+        cat: 'Excursion',
+        x: 215,
+        y: 62,
+        name: 'Koh Adang & Chado Cliff Viewpoint',
+        price: 'Taxi-boat : 100 THB/pers (~2,70 €) l’aller (5 min de traversée)',
+        desc: 'L’île montagneuse sauvage juste en face de Sunrise Beach, offrant le panorama le plus célèbre sur tout Koh Lipe.',
+        secrets: 'Trois points de vue successifs (15, 25 et 40 min de montée un peu raide) dominent le banc de sable blanc de Koh Lipe.',
+        tips: 'Partir à 08h30 avec de vraies baskets et 1,5L d’eau avant la chaleur.',
+        mapQuery: 'Chado Cliff Viewpoint Koh Adang'
+      },
+      {
+        id: 'lp_i2',
+        cat: 'Snorkeling',
+        x: 145,
+        y: 72,
+        name: 'Pirate Beach & Récif Sud Koh Adang',
+        price: 'Taxi-boat : 100–150 THB/pers • Masque & tuba libre',
+        desc: 'Plage sauvage de sable blanc au pied de la jungle de Koh Adang, bordée d’un récif corallien très préservé.',
+        secrets: 'Poissons-clowns (Némo), bénitiers géants et poissons-perroquets à quelques mètres seulement du bord.',
+        tips: 'Convenir d’une heure de retour avec le capitaine du taxi-boat.',
+        mapQuery: 'Koh Adang Beach Satun'
+      },
+      {
+        id: 'lp_i3',
+        cat: 'Excursion',
+        x: 65,
+        y: 70,
+        name: 'Koh Hin Ngam (Île aux Galets Noirs)',
+        price: 'Tour longtail privé (Programme A, journée) : ~2 200–2 600 THB/bateau (~60–70 €)',
+        desc: 'Île mythique dépourvue de sable, entièrement recouverte de millions de galets volcaniques noirs et brillants.',
+        secrets: 'Selon la légende locale, quiconque emporte un galet de l’île s’attire la malédiction du dieu Tarutao.',
+        tips: 'Réservez votre longtail privé directement auprès des capitaines sur Pattaya Beach la veille pour partir à 09h00.',
+        mapQuery: 'Koh Hin Ngam Satun'
+      },
+      {
+        id: 'lp_i4',
+        cat: 'Snorkeling',
+        x: 52,
+        y: 105,
+        name: 'Récif de Jabang & Coraux Mous Fluo',
+        price: 'Inclus dans le Tour Longtail Programme A (~2 200–2 600 THB/bateau)',
+        desc: 'Le spot de snorkeling le plus spectaculaire de l’archipel de Tarutao, situé à 15 min de bateau à l’ouest de Koh Lipe.',
+        secrets: 'Entre trois pitons rocheux immergés à faible profondeur (5 à 12 m), d’immenses bouquets de coraux mous rose vif, violets et orange fluo abritent des bancs de poissons tropicaux.',
+        tips: 'À faire à marée étale (votre capitaine longtail choisit l’heure idéale). Gilet de sauvetage fourni à bord.',
+        mapQuery: 'Jabang Koh Lipe'
+      },
+      {
+        id: 'lp_i5',
+        cat: 'Excursion',
+        x: 42,
+        y: 42,
+        name: 'Koh Rawi (Plage Déserte & Déjeuner Jungle)',
+        price: 'Inclus dans le Tour Longtail Programme A (Accès inclus avec billet Parc Marin 200 THB)',
+        desc: 'Grande île sauvage inhabitée juste à côté de Koh Hin Ngam, bordée d’une longue plage de sable blanc ombragée.',
+        secrets: 'Escale déjeuner idéale lors d’une sortie longtail : eau calme limpide pour nager au bord et singes curieux dans la forêt.',
+        tips: 'Gardez toujours sur vous votre ticket du Parc Marin Tarutao (payé 200 THB à l’arrivée) car les rangers le contrôlent sur Koh Rawi.',
+        mapQuery: 'Koh Rawi Satun'
+      },
+      {
+        id: 'lp_r1',
+        cat: 'Resto',
+        x: 205,
+        y: 230,
+        name: 'Walking Street (Restaurants & Marché)',
+        price: 'Plats thaïs : 80–180 THB (2 à 5 €) • Poissons grillés : 250–500 THB (7 à 13,50 €)',
+        desc: 'L’artère piétonne centrale qui traverse l’île de Pattaya Beach vers Sunrise Beach, animée chaque soir dès 18h00.',
+        secrets: 'Pêche du jour exposée sur glace grillée minute au barbecue, Mango Sticky Rice et crêpes thaïes (Roti). Adresses phares : "Nee Papaya", "King Crab" et "Elephant Beach Bar".',
+        tips: 'À 3 min à pied de l’hôtel Ananya Lipe.',
+        mapQuery: 'Walking Street Koh Lipe'
+      },
+      {
+        id: 'lp_r2',
+        cat: 'Resto',
+        x: 250,
+        y: 185,
+        name: 'On The Rocks (Serendipity)',
+        price: 'Plats & cocktails : 250 à 550 THB (~7 à 15 €)',
+        desc: 'Restaurant panoramique perché sur les rochers granitiques à l’extrémité sud-est de Sunrise Beach.',
+        secrets: 'Tables en terrasse suspendues directement au-dessus des eaux cristallines avec vue carte postale sur le récif et Koh Usen.',
+        tips: 'Parfait pour un déjeuner raffiné face au lagon bleu turquoise.',
+        mapQuery: 'On The Rocks Restaurant Koh Lipe'
+      },
+      {
+        id: 'lp_r3',
+        cat: 'Resto',
+        x: 268,
+        y: 108,
+        name: 'Zodiac See Sun Beach Bar (Apéro Sunset)',
+        price: 'Cocktails & bières : 120–240 THB (3,20 à 6,50 €) • Tapas : 150–280 THB',
+        desc: 'Le bar de plage le plus emblématique de Koh Lipe, posé sur le sable blanc de North Point / Sunrise Beach.',
+        secrets: 'Poufs géants colorés alignés face à la mer, musique chill-out, vue dégagée sur le coucher de soleil et spectacle de feu vers 20h30.',
+        tips: 'Arrivez vers 17h45 pour avoir les meilleurs poufs au premier rang face à l’horizon.',
+        mapQuery: 'Zodiac See Sun Beach Bar Koh Lipe'
+      },
+      {
+        id: 'lp_s1',
+        cat: 'Spa',
+        x: 185,
+        y: 235,
+        name: 'Massages Thaïs sur la Plage & Walking Street',
+        price: 'Massage thaï / huile 60 min : 300–450 THB (~8 à 12 €)',
+        desc: 'Nombreux pavillons de massage ouverts sur la brise marine le long de Pattaya Beach et dans Walking Street.',
+        secrets: 'Le massage après-soleil à l’Aloe Vera frais est parfait après une journée de bateau.',
+        tips: 'Paiement uniquement en espèces (THB).',
+        mapQuery: 'Thai Massage Koh Lipe'
+      }
+    ];
+
+    // =========================================================================
+    // 3. MOTEUR DE TRAJETS KUALA LUMPUR (PAR QUARTIER, LIGNES, TERMINUS)
+    // =========================================================================
+    const KL_ROUTE_NODES = [
+      { id: 'hotel_parkroyal', quarter: 'Bukit Bintang', label: '🏨 Hôtel PARKROYAL COLLECTION', zone: 'bb', stationName: 'MRT Bukit Bintang (Exit A)' },
+      { id: 'mall_pavilion', quarter: 'Bukit Bintang', label: '🛍️ Pavilion Kuala Lumpur', zone: 'bb', stationName: 'MRT Bukit Bintang (Exit D)' },
+      { id: 'mall_bukit', quarter: 'Bukit Bintang', label: '🛍️ Lot 10 & Fahrenheit88', zone: 'bb', stationName: 'MRT Bukit Bintang (Exit C)' },
+      { id: 'mall_berjaya', quarter: 'Bukit Bintang', label: '🛍️ Berjaya Times Square', zone: 'bb', stationName: 'Monorail Imbi' },
+      { id: 'kl_jalanalor', quarter: 'Bukit Bintang', label: '🍜 Jalan Alor (Street-Food)', zone: 'bb', stationName: 'MRT Bukit Bintang' },
+      { id: 'kl_kltower', quarter: 'Bukit Bintang', label: '🗼 Menara KL Tower', zone: 'kltower', stationName: 'Monorail Bukit Nanas' },
+      { id: 'kl_ecopark', quarter: 'Bukit Bintang', label: '🌿 KL Forest Eco Park', zone: 'kltower', stationName: 'Monorail Bukit Nanas' },
+      { id: 'kl_petronas', quarter: 'KLCC', label: '🏙️ Tours Jumelles Petronas', zone: 'klcc', stationName: 'LRT KLCC' },
+      { id: 'mall_suria', quarter: 'KLCC', label: '🛍️ Suria KLCC', zone: 'klcc', stationName: 'LRT KLCC' },
+      { id: 'kl_klccpark', quarter: 'KLCC', label: '⛲ KLCC Park & Lake Symphony', zone: 'klcc', stationName: 'LRT KLCC' },
+      { id: 'kl_saloma', quarter: 'KLCC', label: '🌉 Pont Piéton Saloma Link', zone: 'klcc', stationName: 'LRT Kampung Baru / KLCC' },
+      { id: 'kl_aquaria', quarter: 'KLCC', label: '🦈 Aquaria KLCC', zone: 'klcc', stationName: 'LRT KLCC' },
+      { id: 'mall_trx', quarter: 'TRX', label: '🛍️ The Exchange TRX & Rooftop Park', zone: 'trx', stationName: 'MRT Tun Razak Exchange (TRX)' },
+      { id: 'kl_petaling', quarter: 'Chinatown & Merdeka', label: '🏮 Petaling Street & Kwai Chai Hong', zone: 'chinatown', stationName: 'MRT/LRT Pasar Seni' },
+      { id: 'kl_srimaha', quarter: 'Chinatown & Merdeka', label: '🛕 Temple Sri Mahamariamman', zone: 'chinatown', stationName: 'MRT/LRT Pasar Seni' },
+      { id: 'kl_central', quarter: 'Chinatown & Merdeka', label: '🏛️ Central Market (Pasar Seni)', zone: 'chinatown', stationName: 'MRT/LRT Pasar Seni' },
+      { id: 'kl_merdeka', quarter: 'Chinatown & Merdeka', label: '🇲🇾 Merdeka Square & Sultan Abdul Samad', zone: 'chinatown', stationName: 'LRT Masjid Jamek / Pasar Seni' },
+      { id: 'kl_riverlife', quarter: 'Chinatown & Merdeka', label: '🌊 River of Life & Masjid Jamek', zone: 'chinatown', stationName: 'LRT Masjid Jamek' },
+      { id: 'kl_merdeka118', quarter: 'Chinatown & Merdeka', label: '🏢 Tour Merdeka 118', zone: 'm118', stationName: 'MRT Merdeka' },
+      { id: 'kl_islamic', quarter: 'Lake Gardens', label: '🕌 Musée des Arts Islamiques', zone: 'lake', stationName: 'MRT/LRT Pasar Seni (passage couvert)' },
+      { id: 'kl_masjid', quarter: 'Lake Gardens', label: '🕌 Masjid Negara (Mosquée Nationale)', zone: 'lake', stationName: 'MRT/LRT Pasar Seni (passage couvert)' },
+      { id: 'kl_birdpark', quarter: 'Lake Gardens', label: '🦜 Perdana Botanical Gardens & Bird Park', zone: 'lake', stationName: 'MRT Muzium Negara / Pasar Seni' },
+      { id: 'kl_theanhou', quarter: 'Brickfields', label: '🏮 Temple Chinois Thean Hou', zone: 'theanhou', stationName: 'Grab recommandé (colline)' },
+      { id: 'kl_brickfields', quarter: 'Brickfields', label: '🇮🇳 Little India Brickfields', zone: 'brickfields', stationName: 'KL Sentral (Terminus Monorail)' },
+      { id: 'kl_batu', quarter: 'Gombak', label: '🪜 Batu Caves', zone: 'batu', stationName: 'KTM Komuter Batu Caves' }
+    ];
+
+    function computeKLTransitPlan(fromId, toId) {
+      const a = KL_ROUTE_NODES.find(n => n.id === fromId);
+      const b = KL_ROUTE_NODES.find(n => n.id === toId);
+      if (!a || !b) return null;
+
+      if (fromId === toId) {
+        return {
+          mode: '📍 Vous êtes déjà sur place',
+          duration: '0 min',
+          cost: 'Gratuit',
+          summary: 'Point de départ et d’arrivée identiques.',
+          steps: ['Profitez de la visite !']
+        };
+      }
+
+      if (a.zone === b.zone) {
+        return {
+          mode: '🚶 À pied (Même quartier)',
+          duration: '4 à 10 min',
+          cost: 'Gratuit',
+          summary: `Déplacement direct à pied dans le quartier ${a.quarter}.`,
+          steps: [
+            `Quitter ${a.label.replace(/^[^\s]+\s/, '')}.`,
+            `Suivre l’itinéraire piéton (4 à 10 min) jusqu’à ${b.label.replace(/^[^\s]+\s/, '')}.`
+          ]
+        };
+      }
+
+      if ((a.zone === 'bb' && b.zone === 'klcc') || (a.zone === 'klcc' && b.zone === 'bb')) {
+        const toKlcc = b.zone === 'klcc';
+        return {
+          mode: '🚶 Passerelle Piétonne Climatisée (Bukit Bintang ⇄ KLCC)',
+          duration: '12 à 15 min',
+          cost: 'Gratuit',
+          summary: 'Couloir couvert et climatisé au-dessus de la circulation, sans aucune correspondance.',
+          steps: toKlcc ? [
+            `Rejoindre Pavilion Kuala Lumpur (niveau 2/3, suivre les panneaux bleus "KLCC Pedestrian Walkway").`,
+            `Emprunter la passerelle couverte et climatisée pendant 12 min jusqu’au Kuala Lumpur Convention Centre.`,
+            `Traverser le couloir souterrain pour déboucher directement dans Suria KLCC et devant les Tours Petronas.`
+          ] : [
+            `Depuis Suria KLCC (niveau Concourse), suivre les panneaux "Bukit Bintang Pedestrian Walkway".`,
+            `Traverser le couloir climatisé pendant 12 min jusqu’à Pavilion Kuala Lumpur (à 4 min à pied de l’hôtel PARKROYAL).`
+          ]
+        };
+      }
+
+      if ((a.zone === 'bb' && b.zone === 'trx') || (a.zone === 'trx' && b.zone === 'bb')) {
+        const toTrx = b.zone === 'trx';
+        return {
+          mode: '🚇 Métro MRT Kajang Line (Ligne Verte)',
+          duration: '6 min (1 arrêt)',
+          cost: '1,20 RM (~0,25 €)',
+          summary: 'Trajet direct sans changement sur la ligne verte MRT.',
+          steps: toTrx ? [
+            `Entrer à la station MRT Bukit Bintang (Exit A, à 4 min de l’hôtel PARKROYAL).`,
+            `Prendre la MRT Kajang Line (Ligne Verte) — Direction Kajang.`,
+            `Descendre au bout de 1 arrêt (2 min) à la station Tun Razak Exchange (TRX) — sortie directe dans The Exchange TRX.`
+          ] : [
+            `Prendre le métro depuis The Exchange TRX sur la MRT Kajang Line (Ligne Verte) — Direction Kwasa Damansara.`,
+            `Descendre au bout de 1 arrêt (2 min) à Bukit Bintang (Exit A pour l’hôtel PARKROYAL).`
+          ]
+        };
+      }
+
+      if ((a.zone === 'bb' && b.zone === 'm118') || (a.zone === 'm118' && b.zone === 'bb')) {
+        const toM118 = b.zone === 'm118';
+        return {
+          mode: '🚇 Métro MRT Kajang Line (Ligne Verte)',
+          duration: '8 min (1 arrêt)',
+          cost: '1,20 RM (~0,25 €)',
+          summary: 'Trajet direct sans changement sur la ligne verte MRT.',
+          steps: toM118 ? [
+            `Entrer à la station MRT Bukit Bintang (Exit A).`,
+            `Prendre la MRT Kajang Line (Ligne Verte) — Direction Kwasa Damansara.`,
+            `Descendre au bout de 1 arrêt (2 min) à la station Merdeka — sortie directe au pied de Merdeka 118.`
+          ] : [
+            `À la station MRT Merdeka, prendre la MRT Kajang Line (Ligne Verte) — Direction Kajang.`,
+            `Descendre au bout de 1 arrêt (2 min) à Bukit Bintang.`
+          ]
+        };
+      }
+
+      if ((a.zone === 'bb' && b.zone === 'chinatown') || (a.zone === 'chinatown' && b.zone === 'bb')) {
+        const toChina = b.zone === 'chinatown';
+        return {
+          mode: '🚇 Métro MRT Kajang Line (Ligne Verte)',
+          duration: '10 min (2 arrêts)',
+          cost: '1,60 RM (~0,35 €)',
+          summary: 'Ligne directe sans correspondance : Bukit Bintang ➔ Merdeka ➔ Pasar Seni.',
+          steps: toChina ? [
+            `Entrer à la station MRT Bukit Bintang (Exit A).`,
+            `Prendre la MRT Kajang Line (Ligne Verte) — Direction Kwasa Damansara.`,
+            `Passer l’arrêt Merdeka et descendre au 2e arrêt : Pasar Seni (Exit A pour Central Market, Exit B pour Petaling Street).`
+          ] : [
+            `À la station MRT Pasar Seni, prendre la MRT Kajang Line (Ligne Verte) — Direction Kajang.`,
+            `Descendre au bout de 2 arrêts (4 min) à Bukit Bintang.`
+          ]
+        };
+      }
+
+      if ((a.zone === 'klcc' && b.zone === 'chinatown') || (a.zone === 'chinatown' && b.zone === 'klcc')) {
+        const toChina = b.zone === 'chinatown';
+        return {
+          mode: '🚆 Métro LRT Kelana Jaya Line (Ligne Rouge)',
+          duration: '12 min (4 arrêts)',
+          cost: '2,00 RM (~0,42 €)',
+          summary: 'Ligne directe souterraine : KLCC ➔ Kampung Baru ➔ Dang Wangi ➔ Masjid Jamek ➔ Pasar Seni.',
+          steps: toChina ? [
+            `Descendre au sous-sol de Suria KLCC pour rejoindre la station LRT KLCC.`,
+            `Prendre la LRT Kelana Jaya Line (Ligne Rouge) — Direction Putra Heights.`,
+            `Descendre au 3e arrêt (Masjid Jamek) pour Merdeka Square / River of Life, ou au 4e arrêt (Pasar Seni) pour Central Market & Petaling Street.`
+          ] : [
+            `Depuis Pasar Seni ou Masjid Jamek, prendre la LRT Kelana Jaya Line (Ligne Rouge) — Direction Gombak.`,
+            `Descendre à la station KLCC (sortie directe dans Suria KLCC).`
+          ]
+        };
+      }
+
+      if ((a.zone === 'chinatown' && b.zone === 'lake') || (a.zone === 'lake' && b.zone === 'chinatown')) {
+        const toLake = b.zone === 'lake';
+        return {
+          mode: '🚶 Passage Piéton Couvert (Pasar Seni ⇄ Lake Gardens)',
+          duration: '10 à 12 min',
+          cost: 'Gratuit',
+          summary: 'Passerelle piétonne dédiée passant au-dessus de la voie rapide vers Masjid Negara et le Musée des Arts Islamiques.',
+          steps: toLake ? [
+            `Rejoindre la station LRT/MRT Pasar Seni (niveau passerelle).`,
+            `Suivre les panneaux piétons "Masjid Negara / Muzium Kesenian Islam" pendant 10 min.`,
+            `Vous arrivez directement devant la Mosquée Nationale et le Musée des Arts Islamiques.`
+          ] : [
+            `Rejoindre l’entrée de Masjid Negara puis emprunter la passerelle piétonne couverte vers Pasar Seni (10 min).`,
+            `Déboucher directement devant Central Market et Petaling Street.`
+          ]
+        };
+      }
+
+      if (a.zone === 'batu' || b.zone === 'batu') {
+        const toBatu = b.zone === 'batu';
+        return {
+          mode: '🚆 Train KTM Komuter (Ligne Bleue) + Métro',
+          duration: '45 à 55 min',
+          cost: '3,80 RM (~0,80 €)',
+          summary: toBatu ? 'Via KL Sentral (⚠️ fréquences KTM parfois espacées : Grab ~22 RM recommandé à l’aller)' : 'Train direct Batu Caves ➔ KL Sentral puis métro',
+          steps: toBatu ? [
+            `⚠️ Conseil terrain : les trains KTM Komuter passent parfois toutes les 30-45 min. Pour partir tôt le matin sans attente, Grab (~22 RM / 20 min) est souvent plus pratique à l’aller.`,
+            `En train : rejoindre d’abord KL Sentral (via MRT jusqu’à Muzium Negara ou LRT jusqu’à KL Sentral).`,
+            `Suivre les panneaux KTM Komuter et prendre la Ligne Bleue — Direction Batu Caves (terminus, 28 min / 8 arrêts).`,
+            `Descendre au terminus Batu Caves : l’entrée du temple est à 2 min à pied.`
+          ] : [
+            `Prendre le train KTM Komuter à la gare de Batu Caves — Direction Pulau Sebang / Tampin.`,
+            `Descendre après 8 arrêts (28 min) à KL Sentral.`,
+            `Prendre ensuite le LRT (Ligne Rouge) ou le MRT (Muzium Negara) vers ${b.stationName}.`
+          ]
+        };
+      }
+
+      if (toId === 'kl_kltower' || fromId === 'kl_kltower' || toId === 'kl_ecopark' || fromId === 'kl_ecopark') {
+        const toTower = (toId === 'kl_kltower' || toId === 'kl_ecopark');
+        return {
+          mode: '🚝 KL Monorail (Ligne Vert Clair) + Navette/Marche',
+          duration: '15 à 20 min',
+          cost: '1,60 RM (~0,35 €)',
+          summary: 'Monorail direct depuis Bukit Bintang jusqu’à Bukit Nanas.',
+          steps: toTower ? [
+            `Prendre le KL Monorail à la station Bukit Bintang (devant Lot 10) — Direction Titiwangsa.`,
+            `Descendre au bout de 2 arrêts à Bukit Nanas.`,
+            `Marcher 8 min en montée (ou prendre la navette gratuite au pied de la colline) jusqu’à l’entrée.`
+          ] : [
+            `Redescendre vers la station Monorail Bukit Nanas.`,
+            `Prendre le KL Monorail — Direction KL Sentral et descendre à ${b.stationName}.`
+          ]
+        };
+      }
+
+      if (a.zone === 'brickfields' || b.zone === 'brickfields') {
+        const toBrick = b.zone === 'brickfields';
+        return {
+          mode: '🚝 KL Monorail (Ligne Vert Clair — Terminus KL Sentral)',
+          duration: '15 min (5 arrêts)',
+          cost: '2,50 RM (~0,52 €)',
+          summary: 'Ligne directe aérienne entre Bukit Bintang et KL Sentral (Little India).',
+          steps: toBrick ? [
+            `Monter à la station KL Monorail Bukit Bintang (en face de Lot 10).`,
+            `Prendre le Monorail — Direction KL Sentral (terminus, 5 arrêts).`,
+            `Sortir vers Jalan Tun Sambanthan : vous êtes au cœur de Little India Brickfields.`
+          ] : [
+            `Rejoindre le terminus KL Monorail KL Sentral.`,
+            `Prendre le Monorail — Direction Titiwangsa et descendre à Bukit Bintang (5 arrêts).`
+          ]
+        };
+      }
+
+      return {
+        mode: '🚕 Grab (VTC Local) ou Correspondance Métro via Pasar Seni',
+        duration: '12 à 20 min',
+        cost: '8 à 16 RM (~1,70 à 3,40 €)',
+        summary: `Trajet recommandé porte-à-porte depuis ${a.quarter} vers ${b.quarter}.`,
+        steps: [
+          `Option rapide (Grab) : commander un véhicule sur l’app Grab depuis ${a.label.replace(/^[^\s]+\s/, '')} vers ${b.label.replace(/^[^\s]+\s/, '')} (~10-15 min).`,
+          `Option Métro : rejoindre ${a.stationName}, effectuer la correspondance à Pasar Seni ou TRX selon la ligne, et sortir à ${b.stationName}.`
+        ]
+      };
+    }
+
+    // =========================================================================
+    // 4. ÉTAT DE L'APPLICATION & NAVIGATION
+    // =========================================================================
+    let appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    let currentTab = 'transports';
+    let currentDest = 'kl';
+    let currentKLSub = 'quartiers';
+    let currentKLQuarter = 'all';
+    let currentKLSearch = '';
+    let currentLGKSub = 'sunset';
+    let currentLipeSub = 'carte';
+    let selectedLipePinId = 'lp_b1';
+    let lipeMapScale = 1;
+    let lipeMapX = 0;
+    let lipeMapY = 0;
+
+    function loadAppState() {
+      try {
+        const saved = localStorage.getItem('voyage2027_state_v2');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed.klSelection)) appData.klSelection = parsed.klSelection;
+          if (Array.isArray(parsed.lgkFavorites)) appData.lgkFavorites = parsed.lgkFavorites;
+          if (Array.isArray(parsed.lipeFavorites)) appData.lipeFavorites = parsed.lipeFavorites;
+          if (parsed.rates && typeof parsed.rates.myr === 'number' && typeof parsed.rates.thb === 'number') {
+            appData.rates = parsed.rates;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem('voyage2027_state_v2', JSON.stringify({
+          klSelection: appData.klSelection,
+          lgkFavorites: appData.lgkFavorites,
+          lipeFavorites: appData.lipeFavorites,
+          rates: appData.rates
+        }));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function copyText(txt, label) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(`📋 ${label || 'Référence'} copiée : ${txt}`);
+    }
+
+    function openMapsLink(query) {
+      window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query), '_blank');
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      ['transports', 'hebergements', 'visites', 'outils'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('nav-' + t).classList.toggle('active', t === tab);
+      });
+      document.getElementById('dashboard-section').classList.toggle('hidden', tab !== 'transports');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchDest(dest) {
+      currentDest = dest;
+      ['kl', 'langkawi', 'lipe'].forEach(d => {
+        document.getElementById('dest-view-' + d).classList.toggle('hidden', d !== dest);
+        document.getElementById('dest-btn-' + d).classList.toggle('active', d === dest);
+      });
+    }
+
+    function switchKLSub(sub) {
+      currentKLSub = sub;
+      ['quartiers', 'trajets', 'shopping', 'selection'].forEach(s => {
+        document.getElementById('kl-view-' + s).classList.toggle('hidden', s !== sub);
+        document.getElementById('kl-sub-' + s).classList.toggle('active', s === sub);
+      });
+      if (sub === 'selection') renderKLSelection();
+    }
+
+    function switchLGKSub(sub) {
+      currentLGKSub = sub;
+      ['sunset', 'restos', 'spas', 'favs'].forEach(s => {
+        document.getElementById('lgk-view-' + s).classList.toggle('hidden', s !== sub);
+        document.getElementById('lgk-sub-' + s).classList.toggle('active', s === sub);
+      });
+      renderLangkawi();
+    }
+
+    function switchLipeSub(sub) {
+      currentLipeSub = sub;
+      ['carte', 'fiches', 'favs'].forEach(s => {
+        document.getElementById('lipe-view-' + s).classList.toggle('hidden', s !== sub);
+        document.getElementById('lipe-sub-' + s).classList.toggle('active', s === sub);
+      });
+      renderKohLipe();
+    }
+
+    // =========================================================================
+    // 5. TABLEAU DE BORD LOGISTIQUE (ACCUEIL UNIQUEMENT)
+    // =========================================================================
+    function renderDashboard() {
+      const box = document.getElementById('dashboard-section');
+      const sel = document.getElementById('sim-date-select').value;
+      const todayStr = sel === 'auto' ? new Date().toISOString().slice(0, 10) : sel;
+
+      const dayPlans = {
+        '2027-01-14': {
+          step: 0,
+          badge: 'Jour 1 • Départ Genève',
+          title: 'Genève (GVA) ➔ Doha (DOH)',
+          sub: 'Vol Qatar Airways QR0100 à 15:25 • Escale nuit à Doha',
+          ctaLabel: 'Consulter les vols ➔',
+          ctaAction: "jumpFromDashboard('transports', 't1')",
+          alerts: [
+            { type: 'warn', text: '🛂 MDAC Malaisie : vérifier que le formulaire numérique Malaysia Digital Arrival Card est bien rempli (valable 3 jours avant arrivée le 15/01).' },
+            { type: 'ok', text: '🧳 Bagages enregistrés directement de Genève jusqu’à Kuala Lumpur (KUL).' }
+          ]
+        },
+        '2027-01-15': {
+          step: 1,
+          badge: 'Jour 2 • Arrivée Malaisie',
+          title: 'Doha ➔ Kuala Lumpur ➔ Langkawi',
+          sub: 'Arrivée KUL 14:40 • Vol MH1448 à 18:30 • Pelangi Beach Resort',
+          ctaLabel: 'Voir les horaires vols ➔',
+          ctaAction: "jumpFromDashboard('transports', 't2')",
+          alerts: [
+            { type: 'warn', text: '🧳 Escale KUL (3h50) : récupérer les valises après l’immigration Malaisie puis ré-enregistrer chez Malaysia Airlines (vol séparé).' },
+            { type: 'ok', text: '🚕 À Langkawi (19:35) : commander un Grab (~15-20 RM / 15 min) vers Pelangi Beach Resort.' }
+          ]
+        },
+        '2027-01-16': {
+          step: 1,
+          badge: 'Jour 3 • Langkawi',
+          title: 'Détente à Pantai Cenang & Couchers de Soleil',
+          sub: 'Pelangi Beach Resort & Spa • Plage, Spas & Restaurants à pied',
+          ctaLabel: 'Explorer Pantai Cenang ➔',
+          ctaAction: "jumpFromDashboard('visites', 'langkawi')",
+          alerts: [
+            { type: 'ok', text: '🌅 Coucher de soleil vers 19:20 devant l’hôtel ou au Yellow Beach Cafe (6 min à pied sur le sable).' }
+          ]
+        },
+        '2027-01-17': {
+          step: 1,
+          badge: 'Jour 4 • Langkawi (Veille Ferry)',
+          title: 'Dernière journée à Langkawi & Préparation Koh Lipe',
+          sub: 'Départ matinal demain pour le ferry vers la Thaïlande',
+          ctaLabel: 'Vérifier le ferry de demain ➔',
+          ctaAction: "jumpFromDashboard('transports', 't4')",
+          alerts: [
+            { type: 'danger', text: '📱 TDAC Thaïlande : remplir obligatoirement le Thailand Digital Arrival Card en ligne aujourd’hui avant le passage frontière de demain !' },
+            { type: 'warn', text: '💵 Retirer des Bahts thaïlandais (THB) à Pantai Cenang avant demain matin (taxe Parc Marin 200 THB + longtail + dépenses).' }
+          ]
+        },
+        '2027-01-18': {
+          step: 2,
+          badge: 'Jour 5 • Traversée Thaïlande',
+          title: 'Ferry Kuah Jetty ➔ Koh Lipe (Ananya Lipe Resort)',
+          sub: 'Speedboat Bundhaya 09:30 (MY) ➔ 10:00 (TH) • Réf. AAUA1480',
+          ctaLabel: 'Voir le billet ferry ➔',
+          ctaAction: "jumpFromDashboard('transports', 't4')",
+          alerts: [
+            { type: 'danger', text: '⏰ Départ hôtel 07:00 en Grab (25 min) pour être impérativement à 07:30 au guichet immigration de Kuah Jetty.' },
+            { type: 'warn', text: '🎟️ Prévoir 200 THB/pers en espèces à l’arrivée sur Pattaya Beach pour le ticket du Parc Marin Tarutao.' }
+          ]
+        },
+        '2027-01-19': {
+          step: 2,
+          badge: 'Jour 6 • Koh Lipe',
+          title: 'Lagon Turquoise & Snorkeling à Koh Lipe',
+          sub: 'Ananya Lipe Resort • Pattaya Beach, Sunrise Beach & Walking Street',
+          ctaLabel: 'Ouvrir la carte Koh Lipe ➔',
+          ctaAction: "jumpFromDashboard('visites', 'lipe')",
+          alerts: [
+            { type: 'ok', text: '🤿 Réserver un longtail privé sur Pattaya Beach (Programme A : Jabang + Koh Hin Ngam + Koh Rawi) pour demain matin.' }
+          ]
+        },
+        '2027-01-20': {
+          step: 2,
+          badge: 'Jour 7 • Koh Lipe',
+          title: 'Excursion Îles & Récifs (Jabang / Koh Adang)',
+          sub: 'Koh Lipe • Archipel de Tarutao',
+          ctaLabel: 'Voir les spots snorkeling ➔',
+          ctaAction: "jumpFromDashboard('visites', 'lipe')",
+          alerts: [
+            { type: 'ok', text: '🍹 Apéro coucher de soleil recommandé au Zodiac See Sun Beach Bar vers 17:45.' }
+          ]
+        },
+        '2027-01-21': {
+          step: 2,
+          badge: 'Jour 8 • Koh Lipe (Veille Retour Malaisie)',
+          title: 'Dernier jour sur l’île & Formalités Retour Malaisie',
+          sub: 'Ferry retour demain matin à 10:30 (heure thaïlandaise)',
+          ctaLabel: 'Vérifier le ferry retour ➔',
+          ctaAction: "jumpFromDashboard('transports', 't5')",
+          alerts: [
+            { type: 'danger', text: '🛂 MDAC Malaisie (2e entrée) : remplir à nouveau le formulaire numérique Malaysia Digital Arrival Card aujourd’hui pour votre retour en Malaisie demain !' }
+          ]
+        },
+        '2027-01-22': {
+          step: 3,
+          badge: 'Jour 9 • Koh Lipe ➔ Kuala Lumpur',
+          title: 'Ferry 10:30 ➔ Langkawi ➔ Vol KUL 17:45',
+          sub: 'Installation au PARKROYAL COLLECTION Kuala Lumpur (Bukit Bintang)',
+          ctaLabel: 'Voir les horaires du jour ➔',
+          ctaAction: "jumpFromDashboard('transports', 't5')",
+          alerts: [
+            { type: 'danger', text: '⏰ Présence à 08:30 au ponton Bundhaya (Pattaya Beach) pour le tampon sortie Thaïlande.' },
+            { type: 'ok', text: '🍜 Premier dîner street-food à Jalan Alor (à 5 min à pied de l’hôtel).' }
+          ]
+        },
+        '2027-01-23': {
+          step: 3,
+          badge: 'Jour 10 • Kuala Lumpur',
+          title: 'Découverte de Kuala Lumpur (Quartiers & Métro)',
+          sub: 'PARKROYAL COLLECTION • Bukit Bintang, KLCC & Tours Petronas',
+          ctaLabel: 'Ouvrir le guide Kuala Lumpur ➔',
+          ctaAction: "jumpFromDashboard('visites', 'kl')",
+          alerts: [
+            { type: 'ok', text: '🚶 Passerelle climatisée directe entre Pavilion KL et Suria KLCC / Tours Petronas (12 min).' }
+          ]
+        },
+        '2027-01-24': {
+          step: 3,
+          badge: 'Jour 11 • Kuala Lumpur',
+          title: 'Chinatown, Merdeka & Batu Caves',
+          sub: 'PARKROYAL COLLECTION • Simulateur de trajets MRT/LRT disponible',
+          ctaLabel: 'Calculer un trajet métro ➔',
+          ctaAction: "jumpFromDashboard('visites', 'kl-trajets')",
+          alerts: [
+            { type: 'ok', text: '🚇 Ligne MRT Verte directe depuis Bukit Bintang vers Merdeka 118 (1 arrêt) et Pasar Seni / Chinatown (2 arrêts).' }
+          ]
+        },
+        '2027-01-25': {
+          step: 3,
+          badge: 'Jour 12 • Dernier jour KL & Départ Nuit',
+          title: 'Shopping & Dernières Visites • Départ Aéroport 23:15',
+          sub: 'Vol retour QR0845 dans la nuit à 02:55 (26 Jan)',
+          ctaLabel: 'Voir le vol retour ➔',
+          ctaAction: "jumpFromDashboard('transports', 't7')",
+          alerts: [
+            { type: 'warn', text: '🧳 Check-out chambre à 12:00 : laisser les valises à la conciergerie du PARKROYAL jusqu’au départ Grab à 23:15.' }
+          ]
+        },
+        '2027-01-26': {
+          step: 4,
+          badge: 'Jour 13 • Retour Genève',
+          title: 'Kuala Lumpur ➔ Doha ➔ Genève (12:55)',
+          sub: 'Vols QR0845 & QR0099 • Arrivée à Genève à 12:55',
+          ctaLabel: 'Voir les billets retour ➔',
+          ctaAction: "jumpFromDashboard('transports', 't7')",
+          alerts: [
+            { type: 'ok', text: '✈️ Bon retour à Genève !' }
+          ]
+        }
+      };
+
+      const plan = dayPlans[todayStr] || {
+        step: 0,
+        badge: 'Itinéraire Confirmé • 14 – 26 Janvier 2027',
+        title: 'Genève ➔ Langkawi ➔ Koh Lipe ➔ Kuala Lumpur',
+        sub: '8 trajets (vols & ferries) • 3 hôtels • Guide complet hors-ligne',
+        ctaLabel: 'Consulter les vols ➔',
+        ctaAction: "jumpFromDashboard('transports', 't1')",
+        alerts: [
+          { type: 'warn', text: '🛂 Pensez aux formulaires numériques gratuits dans les 3 jours avant chaque entrée : MDAC (Malaisie le 15/01 et le 22/01) et TDAC (Thaïlande le 18/01).' },
+          { type: 'ok', text: '📲 Utilisez le menu déroulant en haut à droite pour simuler chaque journée du voyage.' }
+        ]
+      };
+
+      const nodes = ['Genève', 'Langkawi (3n)', 'Koh Lipe (4n)', 'Kuala Lumpur (4n)', 'Genève'];
+      const stripHTML = nodes.map((label, idx) => `
+        <span class="route-node ${idx === plan.step ? 'active' : ''}">${label}</span>
+        ${idx < nodes.length - 1 ? '<span class="route-arrow">➔</span>' : ''}
+      `).join('');
+
+      box.innerHTML = `
+        <div class="dash-top">
+          <div>
+            <span class="dash-badge">${plan.badge}</span>
+            <div class="dash-title">${plan.title}</div>
+            <div class="dash-sub">${plan.sub}</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="${plan.ctaAction}">${plan.ctaLabel}</button>
+        </div>
+        <div class="route-strip">${stripHTML}</div>
+        <div class="log-list">
+          ${plan.alerts.map(a => `<div class="log-item ${a.type}">${a.text}</div>`).join('')}
+        </div>
+      `;
+    }
+
+    function jumpFromDashboard(target, subId) {
+      if (target === 'transports') {
+        const el = document.getElementById('transport-' + subId) || document.getElementById('transports-list');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (target === 'visites') {
+        switchTab('visites');
+        if (subId === 'kl-trajets') {
+          switchDest('kl');
+          switchKLSub('trajets');
+        } else {
+          switchDest(subId);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 6. RENDU TRANSPORTS & HÔTELS
+    // =========================================================================
+    function renderTransports() {
+      const box = document.getElementById('transports-list');
+      box.innerHTML = appData.transports.map(t => `
+        <div class="card" id="transport-${t.id}">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+            <span class="badge ${t.type === 'flight' ? 'badge-flight' : 'badge-ferry'}">
+              ${t.type === 'flight' ? '✈️ Vol' : '🚤 Speedboat'} • ${t.date}
+            </span>
+            <button class="btn btn-sm" onclick="copyText('${t.ref}', 'Référence')">📋 ${t.ref}</button>
+          </div>
+          <div style="font-size:1rem; font-weight:800; margin-bottom:4px;">${t.route}</div>
+          <div style="font-size:0.85rem; font-weight:700; color:var(--primary); margin-bottom:6px;">
+            🕒 Départ ${t.dep} ➔ Arrivée ${t.arr} • ${t.company}
+          </div>
+          <div style="font-size:0.8rem; color:var(--text-muted); background:var(--bg-subtle); padding:8px 10px; border-radius:10px;">
+            ${t.notes}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderHebergements() {
+      const box = document.getElementById('hotels-list');
+      box.innerHTML = appData.hebergements.map(h => `
+        <div class="place-card" style="margin-bottom:14px;">
+          ${renderVisualBanner(h.id, h.board, h.dates)}
+          <div class="place-body">
+            <div>
+              <div class="place-title">${h.name}</div>
+              <div class="place-meta">📍 ${h.address}</div>
+              <div style="font-size:0.8rem; font-weight:700; color:var(--text-main); margin:6px 0;">
+                🔑 Check-in : ${h.checkIn} • Check-out : ${h.checkOut}
+              </div>
+              <div style="font-size:0.81rem; color:var(--text-muted);">${h.notes}</div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-sm btn-primary" onclick="openMapsLink('${h.mapQuery.replace(/'/g, "\\'")}')">🗺️ Google Maps</button>
+              <button class="btn btn-sm" onclick="copyText('${h.ref}', 'Dossier')">📋 ${h.ref}</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 7. RENDU KUALA LUMPUR (QUARTIERS, TRAJETS, SHOPPING, SÉLECTION)
+    // =========================================================================
+    function renderKLQuartiers() {
+      const pillsBox = document.getElementById('kl-quartier-pills');
+      pillsBox.innerHTML = KL_QUARTERS.map(q => `
+        <button class="sub-tab ${currentKLQuarter === q.id ? 'active' : ''}" onclick="currentKLQuarter='${q.id}'; renderKLQuartiers();">
+          ${q.label}
+        </button>
+      `).join('');
+
+      const grid = document.getElementById('kl-quartiers-grid');
+      const term = currentKLSearch.trim().toLowerCase();
+      const filtered = KL_ATTRACTIONS.filter(a => {
+        const matchQ = currentKLQuarter === 'all' || a.quarter === currentKLQuarter;
+        const matchS = !term || a.name.toLowerCase().includes(term) || a.desc.toLowerCase().includes(term) || a.quarter.toLowerCase().includes(term);
+        return matchQ && matchS;
+      });
+
+      grid.innerHTML = filtered.length === 0
+        ? `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--text-muted); font-size:0.84rem;">Aucun lieu trouvé pour « ${currentKLSearch} ».</div>`
+        : filtered.map(item => {
+            const isSelected = appData.klSelection.includes(item.id);
+            return `
+              <div class="place-card">
+                <div onclick="openDetailModal('${item.id}', 'kl')">
+                  ${renderVisualBanner(item.id, item.quarter, '⏱️ ' + item.duration)}
+                </div>
+                <div class="place-body">
+                  <div>
+                    <div class="place-title" onclick="openDetailModal('${item.id}', 'kl')">${item.name}</div>
+                    <div class="place-meta">${item.price.split('•')[0]}</div>
+                    <div class="place-desc">${item.desc}</div>
+                  </div>
+                  <div class="btn-group">
+                    <button class="btn btn-sm btn-primary" onclick="openDetailModal('${item.id}', 'kl')">📖 Détails &amp; Tarifs</button>
+                    <button class="btn btn-sm ${isSelected ? 'btn-accent' : ''}" onclick="toggleKLSelection('${item.id}')">
+                      ${isSelected ? '⭐ Sélectionné' : '+ Sélection'}
+                    </button>
+                    <button class="btn btn-sm" onclick="openRouteTo('${item.id}')">🚇 Y aller</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      document.getElementById('kl-sel-count').textContent = appData.klSelection.length;
+    }
+
+    function renderKLShopping() {
+      const grid = document.getElementById('kl-shopping-grid');
+      grid.innerHTML = KL_SHOPPING.map(item => {
+        const isSelected = appData.klSelection.includes(item.id);
+        return `
+          <div class="place-card">
+            <div onclick="openDetailModal('${item.id}', 'mall')">
+              ${renderVisualBanner(item.id, item.quarter, '🛍️ Mall')}
+            </div>
+            <div class="place-body">
+              <div>
+                <div class="place-title" onclick="openDetailModal('${item.id}', 'mall')">${item.name}</div>
+                <div class="place-meta">${item.price}</div>
+                <div class="place-desc">${item.desc}</div>
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-sm btn-primary" onclick="openDetailModal('${item.id}', 'mall')">📖 Détails</button>
+                <button class="btn btn-sm ${isSelected ? 'btn-accent' : ''}" onclick="toggleKLSelection('${item.id}')">
+                  ${isSelected ? '⭐ Sélectionné' : '+ Sélection'}
+                </button>
+                <button class="btn btn-sm" onclick="openRouteTo('${item.id}')">🚇 Y aller</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleKLSelection(id) {
+      const idx = appData.klSelection.indexOf(id);
+      if (idx >= 0) {
+        appData.klSelection.splice(idx, 1);
+        showToast('Retiré de votre sélection KL');
+      } else {
+        appData.klSelection.push(id);
+        showToast('⭐ Ajouté à votre sélection KL');
+      }
+      saveAppState();
+      renderKLQuartiers();
+      renderKLShopping();
+      renderKLSelection();
+    }
+
+    function renderKLSelection() {
+      const box = document.getElementById('kl-selection-list');
+      const allKL = [...KL_ATTRACTIONS, ...KL_SHOPPING];
+      const items = appData.klSelection.map(id => allKL.find(x => x.id === id)).filter(Boolean);
+
+      if (items.length === 0) {
+        box.innerHTML = `
+          <div class="card" style="text-align:center; padding:24px;">
+            <div style="font-size:1.5rem; margin-bottom:6px;">⭐</div>
+            <div style="font-weight:800; margin-bottom:4px;">Votre sélection est vide</div>
+            <div style="font-size:0.82rem; color:var(--text-muted);">
+              Parcourez les quartiers ou les 5 malls et appuyez sur « + Sélection » pour composer votre programme sur mesure.
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      box.innerHTML = items.map((item, i) => `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <span class="badge badge-ferry">${i + 1}. ${item.quarter}</span>
+              <div style="font-size:0.95rem; font-weight:800; margin-top:4px;">${item.name}</div>
+              <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">⏱️ ${item.duration} • ${item.price.split('•')[0]}</div>
+            </div>
+            <button class="btn btn-sm" onclick="toggleKLSelection('${item.id}')">✕</button>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-sm btn-primary" onclick="openDetailModal('${item.id}', '${item.id.startsWith('mall') ? 'mall' : 'kl'}')">📖 Fiche complète</button>
+            <button class="btn btn-sm" onclick="openRouteTo('${item.id}')">🚇 Calculer trajet</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openRouteTo(destId) {
+      switchTab('visites');
+      switchDest('kl');
+      switchKLSub('trajets');
+      const toSel = document.getElementById('kl-route-to');
+      if (toSel) {
+        toSel.value = destId;
+        renderKLRouteOptions();
+      }
+    }
+
+    function populateKLRouteSelects() {
+      const fromSel = document.getElementById('kl-route-from');
+      const toSel = document.getElementById('kl-route-to');
+      if (!fromSel || !toSel) return;
+
+      const prevFrom = fromSel.value || 'hotel_parkroyal';
+      const prevTo = toSel.value || 'kl_petronas';
+
+      const quarters = [...new Set(KL_ROUTE_NODES.map(n => n.quarter))];
+      const optionsHTML = quarters.map(q => {
+        const nodes = KL_ROUTE_NODES.filter(n => n.quarter === q);
+        return `<optgroup label="📍 Quartier : ${q}">
+          ${nodes.map(n => `<option value="${n.id}">${n.label}</option>`).join('')}
+        </optgroup>`;
+      }).join('');
+
+      fromSel.innerHTML = optionsHTML;
+      toSel.innerHTML = optionsHTML;
+      fromSel.value = prevFrom;
+      toSel.value = prevTo;
+      renderKLRouteOptions();
+    }
+
+    function swapKLRoute() {
+      const fromSel = document.getElementById('kl-route-from');
+      const toSel = document.getElementById('kl-route-to');
+      const tmp = fromSel.value;
+      fromSel.value = toSel.value;
+      toSel.value = tmp;
+      renderKLRouteOptions();
+    }
+
+    function renderKLRouteOptions() {
+      const fromId = document.getElementById('kl-route-from').value;
+      const toId = document.getElementById('kl-route-to').value;
+      const a = KL_ROUTE_NODES.find(n => n.id === fromId);
+      const b = KL_ROUTE_NODES.find(n => n.id === toId);
+
+      const sameQ = a && b && a.quarter === b.quarter;
+      document.getElementById('kl-from-quarter').textContent = a ? `Quartier : ${a.quarter} • Station : ${a.stationName}` : '';
+      document.getElementById('kl-to-quarter').innerHTML = b
+        ? `Quartier : ${b.quarter} • Station : ${b.stationName} ${sameQ ? '<span class="badge badge-ferry" style="margin-left:6px;">✨ Même quartier</span>' : ''}`
+        : '';
+
+      const plan = computeKLTransitPlan(fromId, toId);
+      const resBox = document.getElementById('kl-route-results');
+      if (!plan) return;
+
+      resBox.innerHTML = `
+        <div class="card" style="border-left:4px solid var(--primary);">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+            <span style="font-size:0.95rem; font-weight:800; color:var(--primary);">${plan.mode}</span>
+            <span class="badge badge-flight">⏱️ ${plan.duration} • 💳 ${plan.cost}</span>
+          </div>
+          <div style="font-size:0.82rem; font-weight:600; color:var(--text-main); margin-bottom:10px;">
+            ${plan.summary}
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${plan.steps.map((s, idx) => `
+              <div style="display:flex; gap:8px; align-items:flex-start; background:var(--bg-subtle); padding:9px 11px; border-radius:10px; font-size:0.81rem;">
+                <span style="background:var(--primary); color:#fff; font-weight:800; font-size:0.7rem; width:20px; height:20px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;">${idx + 1}</span>
+                <span>${s}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. RENDU LANGKAWI & KOH LIPE (AVEC CARTE INTERACTIVE & FAVORIS)
+    // =========================================================================
+    function toggleFavorite(dest, id) {
+      const arr = dest === 'lgk' ? appData.lgkFavorites : appData.lipeFavorites;
+      const idx = arr.indexOf(id);
+      if (idx >= 0) {
+        arr.splice(idx, 1);
+        showToast('Retiré des favoris');
+      } else {
+        arr.push(id);
+        showToast('⭐ Ajouté aux favoris');
+      }
+      saveAppState();
+      if (dest === 'lgk') renderLangkawi();
+      else renderKohLipe();
+    }
+
+    function renderLangkawi() {
+      const renderCards = (list, targetElId) => {
+        const el = document.getElementById(targetElId);
+        if (!el) return;
+        if (list.length === 0) {
+          el.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted); font-size:0.84rem;">Aucun favori enregistré à Langkawi pour le moment.</div>`;
+          return;
+        }
+        el.innerHTML = `<div class="visual-grid">` + list.map(item => {
+          const isFav = appData.lgkFavorites.includes(item.id);
+          return `
+            <div class="place-card">
+              <div onclick="openDetailModal('${item.id}', 'lgk')">
+                ${renderVisualBanner(item.id, 'Pantai Cenang', '🚶 ' + item.distance)}
+              </div>
+              <div class="place-body">
+                <div>
+                  <div class="place-title" onclick="openDetailModal('${item.id}', 'lgk')">${item.name}</div>
+                  <div class="place-meta">${item.price.split('•')[0]}</div>
+                  <div class="place-desc">${item.desc}</div>
+                </div>
+                <div class="btn-group">
+                  <button class="btn btn-sm btn-primary" onclick="openDetailModal('${item.id}', 'lgk')">📖 Détails &amp; Tarifs</button>
+                  <button class="btn btn-sm ${isFav ? 'btn-accent' : ''}" onclick="toggleFavorite('lgk', '${item.id}')">
+                    ${isFav ? '⭐ Favori' : '☆ Favori'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('') + `</div>`;
+      };
+
+      renderCards(LANGKAWI_DATA.sunset, 'lgk-view-sunset');
+      renderCards(LANGKAWI_DATA.restos, 'lgk-view-restos');
+      renderCards(LANGKAWI_DATA.spas, 'lgk-view-spas');
+
+      const allLGK = [...LANGKAWI_DATA.sunset, ...LANGKAWI_DATA.restos, ...LANGKAWI_DATA.spas];
+      const favList = allLGK.filter(x => appData.lgkFavorites.includes(x.id));
+      renderCards(favList, 'lgk-view-favs');
+    }
+
+    function renderKohLipe() {
+      const mapBox = document.getElementById('lipe-view-carte');
+      const selectedPin = LIPE_PLACES.find(p => p.id === selectedLipePinId) || LIPE_PLACES[0];
+      const isFavPin = appData.lipeFavorites.includes(selectedPin.id);
+
+      mapBox.innerHTML = `
+        <div class="card">
+          <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:8px;">
+            Touchez un repère coloré sur l’archipel ou glissez la carte au doigt :
+          </div>
+          <div class="lipe-map-wrapper" id="lipe-map-box">
+            <svg id="lipe-svg" viewBox="0 0 320 300" style="width:100%; height:100%; transform-origin:center center; transform: translate(${lipeMapX}px, ${lipeMapY}px) scale(${lipeMapScale});">
+              <rect x="-100" y="-100" width="520" height="500" fill="#a5f3fc"/>
+              <path d="M18,22 Q48,14 68,35 Q62,56 30,54 Q12,44 18,22 Z" fill="#86efac" stroke="#15803d" stroke-width="1.5"/>
+              <text x="38" y="34" font-size="8" font-weight="700" fill="#14532d" text-anchor="middle">Koh Rawi</text>
+              <circle cx="65" cy="70" r="10" fill="#475569" stroke="#0f172a" stroke-width="1.5"/>
+              <text x="65" y="88" font-size="7.5" font-weight="700" fill="#0f172a" text-anchor="middle">Koh Hin Ngam</text>
+              <path d="M125,30 Q185,15 245,42 Q255,82 215,92 Q165,95 130,78 Q112,55 125,30 Z" fill="#86efac" stroke="#15803d" stroke-width="1.5"/>
+              <text x="185" y="52" font-size="10" font-weight="800" fill="#14532d" text-anchor="middle">KOH ADANG</text>
+              <path d="M115,165 Q165,140 255,112 Q278,135 268,195 Q245,255 165,268 Q112,250 115,165 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+              <path d="M135,175 Q175,155 240,145 Q248,185 225,225 Q170,238 135,175 Z" fill="#bbf7d0"/>
+              <text x="190" y="195" font-size="11" font-weight="800" fill="#0f172a" text-anchor="middle">KOH LIPE</text>
+
+              ${LIPE_PLACES.map(p => {
+                const active = p.id === selectedPin.id;
+                const color = p.cat === 'Plage' ? '#0284c7' : (p.cat === 'Resto' ? '#d97706' : (p.cat === 'Snorkeling' ? '#0d9488' : '#7c3aed'));
+                return `
+                  <g style="cursor:pointer;" onclick="selectLipePin('${p.id}')">
+                    <circle cx="${p.x}" cy="${p.y}" r="${active ? 10 : 7}" fill="${color}" stroke="#ffffff" stroke-width="2.5"/>
+                  </g>
+                `;
+              }).join('')}
+            </svg>
+            <div class="map-controls">
+              <button class="map-ctrl-btn" onclick="zoomLipeMap(0.25)">+</button>
+              <button class="map-ctrl-btn" onclick="zoomLipeMap(-0.25)">−</button>
+              <button class="map-ctrl-btn" onclick="resetLipeMap()">↺</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="place-card">
+          <div onclick="openDetailModal('${selectedPin.id}', 'lipe')">
+            ${renderVisualBanner(selectedPin.id, selectedPin.cat, 'Koh Lipe')}
+          </div>
+          <div class="place-body">
+            <div>
+              <div class="place-title" onclick="openDetailModal('${selectedPin.id}', 'lipe')">${selectedPin.name}</div>
+              <div class="place-meta">${selectedPin.price.split('•')[0]}</div>
+              <div class="place-desc">${selectedPin.desc}</div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-sm btn-primary" onclick="openDetailModal('${selectedPin.id}', 'lipe')">📖 Détails &amp; Tarifs</button>
+              <button class="btn btn-sm ${isFavPin ? 'btn-accent' : ''}" onclick="toggleFavorite('lipe', '${selectedPin.id}')">
+                ${isFavPin ? '⭐ Favori' : '☆ Favori'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      initLipeMapDrag();
+
+      const renderLipeGrid = (list, elId) => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        if (list.length === 0) {
+          el.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted); font-size:0.84rem;">Aucun favori enregistré à Koh Lipe pour le moment.</div>`;
+          return;
+        }
+        el.innerHTML = `<div class="visual-grid">` + list.map(item => {
+          const isFav = appData.lipeFavorites.includes(item.id);
+          return `
+            <div class="place-card">
+              <div onclick="openDetailModal('${item.id}', 'lipe')">
+                ${renderVisualBanner(item.id, item.cat, 'Koh Lipe')}
+              </div>
+              <div class="place-body">
+                <div>
+                  <div class="place-title" onclick="openDetailModal('${item.id}', 'lipe')">${item.name}</div>
+                  <div class="place-meta">${item.price.split('•')[0]}</div>
+                  <div class="place-desc">${item.desc}</div>
+                </div>
+                <div class="btn-group">
+                  <button class="btn btn-sm btn-primary" onclick="openDetailModal('${item.id}', 'lipe')">📖 Détails &amp; Tarifs</button>
+                  <button class="btn btn-sm ${isFav ? 'btn-accent' : ''}" onclick="toggleFavorite('lipe', '${item.id}')">
+                    ${isFav ? '⭐ Favori' : '☆ Favori'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('') + `</div>`;
+      };
+
+      renderLipeGrid(LIPE_PLACES, 'lipe-view-fiches');
+      renderLipeGrid(LIPE_PLACES.filter(x => appData.lipeFavorites.includes(x.id)), 'lipe-view-favs');
+    }
+
+    function selectLipePin(id) {
+      selectedLipePinId = id;
+      renderKohLipe();
+    }
+
+    function zoomLipeMap(delta) {
+      lipeMapScale = Math.min(2.6, Math.max(0.8, lipeMapScale + delta));
+      applyLipeMapTransform();
+    }
+
+    function resetLipeMap() {
+      lipeMapScale = 1;
+      lipeMapX = 0;
+      lipeMapY = 0;
+      applyLipeMapTransform();
+    }
+
+    function applyLipeMapTransform() {
+      const svg = document.getElementById('lipe-svg');
+      if (svg) svg.style.transform = `translate(${lipeMapX}px, ${lipeMapY}px) scale(${lipeMapScale})`;
+    }
+
+    function initLipeMapDrag() {
+      const box = document.getElementById('lipe-map-box');
+      if (!box) return;
+      let isDragging = false;
+      let hasDragged = false;
+      let startX = 0;
+      let startY = 0;
+
+      box.onmousedown = e => {
+        if (e.target.closest('button')) return;
+        isDragging = true;
+        hasDragged = false;
+        startX = e.clientX - lipeMapX;
+        startY = e.clientY - lipeMapY;
+      };
+      window.onmousemove = e => {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.abs(dx - lipeMapX) > 4 || Math.abs(dy - lipeMapY) > 4) hasDragged = true;
+        lipeMapX = dx;
+        lipeMapY = dy;
+        applyLipeMapTransform();
+      };
+      window.onmouseup = () => { isDragging = false; };
+
+      box.ontouchstart = e => {
+        if (e.target.closest('button') || e.touches.length !== 1) return;
+        isDragging = true;
+        hasDragged = false;
+        startX = e.touches[0].clientX - lipeMapX;
+        startY = e.touches[0].clientY - lipeMapY;
+      };
+      box.ontouchmove = e => {
+        if (!isDragging || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - startX;
+        const dy = e.touches[0].clientY - startY;
+        if (Math.abs(dx - lipeMapX) > 4 || Math.abs(dy - lipeMapY) > 4) hasDragged = true;
+        lipeMapX = dx;
+        lipeMapY = dy;
+        applyLipeMapTransform();
+      };
+      box.ontouchend = () => { isDragging = false; };
+      box.onclick = e => {
+        if (hasDragged) {
+          e.stopPropagation();
+          hasDragged = false;
+        }
+      };
+    }
+
+    // =========================================================================
+    // 9. MODALE FICHE DÉTAILLÉE
+    // =========================================================================
+    function openDetailModal(id, type) {
+      let item = null;
+      if (type === 'kl') item = KL_ATTRACTIONS.find(x => x.id === id);
+      else if (type === 'mall') item = KL_SHOPPING.find(x => x.id === id);
+      else if (type === 'lgk') item = [...LANGKAWI_DATA.sunset, ...LANGKAWI_DATA.restos, ...LANGKAWI_DATA.spas].find(x => x.id === id);
+      else if (type === 'lipe') item = LIPE_PLACES.find(x => x.id === id);
+      if (!item) return;
+
+      const img = document.getElementById('modal-img');
+      const url = getPlacePhotoUrl(id);
+      if (url) {
+        img.src = url;
+        img.style.display = 'block';
+      } else {
+        img.style.display = 'none';
+      }
+
+      const isKL = (type === 'kl' || type === 'mall');
+      document.getElementById('modal-body').innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:10px;">
+          <div>
+            <span class="badge badge-ferry">${item.quarter || item.cat || 'Langkawi'}</span>
+            <h2 style="font-size:1.15rem; font-weight:800; margin-top:4px;">${item.name}</h2>
+          </div>
+          <button class="btn btn-sm" onclick="openCustomPhotoPicker('${id}')">📷 Changer la photo</button>
+        </div>
+
+        <div class="info-block">
+          <div class="info-block-title">🎟️ Tarif &amp; Accès</div>
+          <div>${item.price}</div>
+        </div>
+
+        <div class="info-block">
+          <div class="info-block-title">🧭 Ce qu’il faut voir &amp; Ambiance</div>
+          <div>${item.desc}</div>
+        </div>
+
+        <div class="info-block" style="background:#fef3c7;">
+          <div class="info-block-title" style="color:#92400e;">✨ Pépites, Secrets &amp; À ne pas manquer</div>
+          <div style="color:#78350f;">${item.secrets}</div>
+        </div>
+
+        <div class="info-block">
+          <div class="info-block-title">💡 Astuces Pratiques</div>
+          <div>${item.tips}</div>
+        </div>
+
+        <div class="btn-group" style="margin-top:14px;">
+          ${isKL ? `<button class="btn btn-primary" onclick="closeDetailModal(); openRouteTo('${id}')">🚇 Calculer trajet depuis ma position</button>` : ''}
+          <button class="btn" onclick="openMapsLink('${item.mapQuery.replace(/'/g, "\\'")}')">🗺️ Ouvrir dans Google Maps</button>
+        </div>
+      `;
+      document.getElementById('detail-modal').classList.add('open');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.remove('open');
+    }
+
+    // =========================================================================
+    // 10. OUTILS HORS-LIGNE, CONVERTISSEUR & EXPORT
+    // =========================================================================
+    async function downloadAllPhotosOffline() {
+      const status = document.getElementById('offline-cache-status');
+      const entries = Object.entries(PLACE_IMAGES);
+      let ok = 0;
+      status.textContent = `⏳ Téléchargement de ${entries.length} photographies en cours...`;
+
+      for (const [id, url] of entries) {
+        try {
+          const resp = await fetch(url);
+          if (resp.ok) {
+            const blob = await resp.blob();
+            cachedBlobs[id] = URL.createObjectURL(blob);
+            await saveBlobToIndexedDB(id, blob);
+            ok++;
+            status.textContent = `⏳ Téléchargées : ${ok}/${entries.length}...`;
+          }
+        } catch (e) {}
+      }
+      renderAllViews();
+      status.textContent = `✅ ${ok}/${entries.length} photos enregistrées définitivement (valables en mode avion) !`;
+      showToast(`✅ ${ok} photos sauvegardées hors-ligne`);
+    }
+
+    function updateExchangeRates() {
+      const rMyr = parseFloat(document.getElementById('rate-myr').value);
+      const rThb = parseFloat(document.getElementById('rate-thb').value);
+      if (rMyr > 0) appData.rates.myr = rMyr;
+      if (rThb > 0) appData.rates.thb = rThb;
+      saveAppState();
+      convertCurrency('eur');
+    }
+
+    function convertCurrency(source) {
+      const eurEl = document.getElementById('conv-eur');
+      const myrEl = document.getElementById('conv-myr');
+      const thbEl = document.getElementById('conv-thb');
+      const rateMYR = appData.rates.myr || 4.75;
+      const rateTHB = appData.rates.thb || 37.00;
+
+      if (source === 'eur') {
+        const eur = parseFloat(eurEl.value) || 0;
+        myrEl.value = (eur * rateMYR).toFixed(2);
+        thbEl.value = Math.round(eur * rateTHB);
+      } else if (source === 'myr') {
+        const myr = parseFloat(myrEl.value) || 0;
+        const eur = myr / rateMYR;
+        eurEl.value = eur.toFixed(2);
+        thbEl.value = Math.round(eur * rateTHB);
+      } else if (source === 'thb') {
+        const thb = parseFloat(thbEl.value) || 0;
+        const eur = thb / rateTHB;
+        eurEl.value = eur.toFixed(2);
+        myrEl.value = (eur * rateMYR).toFixed(2);
+      }
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'voyage-malaisie-thailande-2027.json';
+      a.click();
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed.klSelection)) appData.klSelection = parsed.klSelection;
+          if (Array.isArray(parsed.lgkFavorites)) appData.lgkFavorites = parsed.lgkFavorites;
+          if (Array.isArray(parsed.lipeFavorites)) appData.lipeFavorites = parsed.lipeFavorites;
+          if (parsed.rates) {
+            appData.rates = parsed.rates;
+            document.getElementById('rate-myr').value = appData.rates.myr;
+            document.getElementById('rate-thb').value = appData.rates.thb;
+          }
+          saveAppState();
+          convertCurrency('eur');
+          renderAllViews();
+          showToast('✅ Sauvegarde importée');
+        } catch (err) {
+          showToast('❌ Fichier JSON invalide');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    async function registerOfflineServiceWorker() {
+      const badge = document.getElementById('sw-diagnostic-badge');
+      if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http')) {
+        if (badge) {
+          badge.style.background = 'var(--danger-light)';
+          badge.style.color = '#7f1d1d';
+          badge.textContent = '🔴 Ouvrez le lien https://...netlify.app dans Chrome pour activer le mode avion.';
+        }
+        return;
+      }
+
+      try {
+        const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+        await navigator.serviceWorker.ready;
+        if ('caches' in window) {
+          const cache = await caches.open('voyage-2027-offline-v2');
+          const resp = await fetch(location.href, { cache: 'no-store' });
+          if (resp.ok) {
+            await cache.put(location.href, resp.clone());
+            await cache.put('./', resp.clone());
+            await cache.put('./index.html', resp);
+          }
+        }
+        if (badge) {
+          badge.style.background = 'var(--success-light)';
+          badge.style.color = '#14532d';
+          badge.textContent = '🟢 Mode Hors-Ligne : ACTIF et prêt pour le mode avion !';
+        }
+      } catch (err) {
+        if (badge) {
+          badge.style.background = 'var(--danger-light)';
+          badge.style.color = '#7f1d1d';
+          badge.textContent = '🔴 Fichier sw.js absent sur Netlify : glissez tout le dossier (avec sw.js) sur Netlify !';
+        }
+      }
+    }
+
+    function renderAllViews() {
+      renderDashboard();
+      renderTransports();
+      renderHebergements();
+      renderKLQuartiers();
+      renderKLShopping();
+      renderKLSelection();
+      renderLangkawi();
+      renderKohLipe();
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      loadAppState();
+      document.getElementById('rate-myr').value = appData.rates.myr;
+      document.getElementById('rate-thb').value = appData.rates.thb;
+      registerOfflineServiceWorker();
+      convertCurrency('eur');
+      populateKLRouteSelects();
+      const restoredCount = await loadCachedPhotosFromIndexedDB();
+      if (restoredCount > 0) {
+        const st = document.getElementById('offline-cache-status');
+        if (st) st.textContent = `✅ ${restoredCount} photos déjà en mémoire hors-ligne sur ce téléphone.`;
+      }
+      renderAllViews();
+    });
+  </script>
+</body>
+</html>
