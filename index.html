@@ -471,6 +471,68 @@
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ===== Mes envies (refonte visites, morceau 1) ===== */
+    .envies-wrap { background: linear-gradient(165deg,#0d2b2e 0%,#123a3a 45%,#1a4a44 100%); border-radius: 22px; padding: 18px 14px; color:#f5f1ea; box-shadow: 0 14px 30px rgba(0,0,0,.25); }
+    .envies-kicker { font-size:.66rem; letter-spacing:.22em; text-transform:uppercase; color:#e8c07a; font-weight:700; margin-bottom:6px; }
+    .envies-title { font-size:1.35rem; font-weight:800; letter-spacing:-.01em; margin-bottom:4px; }
+    .envies-sub { font-size:.82rem; color:rgba(245,241,234,.65); margin-bottom:14px; line-height:1.5; }
+    .envies-counters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+    .envies-counter { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); border-radius:999px; padding:6px 12px; font-size:.76rem; font-weight:700; }
+    .envies-counter b { color:#e8c07a; }
+    .envies-filters { display:flex; gap:6px; overflow-x:auto; padding-bottom:8px; margin-bottom:12px; scrollbar-width:none; }
+    .envies-filters::-webkit-scrollbar{display:none;}
+    .envies-chip { padding:8px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); color:#f5f1ea; font-family:inherit; font-size:.8rem; font-weight:700; white-space:nowrap; cursor:pointer; }
+    .envies-chip.active { background:linear-gradient(135deg,#e8c07a,#d9a84e); color:#123a3a; border-color:transparent; }
+    .envie-card { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); border-radius:18px; overflow:hidden; margin-bottom:14px; }
+    .envie-card.done { opacity:.62; }
+    .envie-card.done .envie-photo img { filter:grayscale(.7); }
+    .envie-photo { position:relative; height:185px; background:linear-gradient(135deg,#155e75,#0d2b2e); }
+    .envie-photo img { width:100%; height:100%; object-fit:cover; display:block; }
+    .envie-photo .ov { position:absolute; inset:0; background:linear-gradient(to top,rgba(13,43,46,.78),transparent 55%); display:flex; align-items:flex-end; justify-content:space-between; padding:12px; gap:8px; }
+    .envie-photo .q { font-size:.72rem; font-weight:700; background:rgba(13,43,46,.65); backdrop-filter:blur(6px); padding:4px 10px; border-radius:999px; }
+    .envie-photo .lvl { font-size:.72rem; font-weight:800; background:#e8c07a; color:#123a3a; padding:4px 10px; border-radius:999px; white-space:nowrap; }
+    .envie-body { padding:14px; }
+    .envie-name { font-size:1.05rem; font-weight:800; margin-bottom:8px; }
+    .envie-badges { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+    .envie-badge { font-size:.72rem; font-weight:700; background:rgba(255,255,255,.12); border-radius:999px; padding:3px 10px; }
+    .envie-desc { font-size:.86rem; line-height:1.55; color:rgba(245,241,234,.88); margin-bottom:8px; }
+    .envie-secrets { font-size:.84rem; line-height:1.55; color:#f3d9a4; margin-bottom:10px; }
+    .envie-tips { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.09); border-radius:14px; padding:11px 12px; font-size:.82rem; line-height:1.6; margin-bottom:12px; }
+    .envie-tips b { color:#e8c07a; }
+    .envie-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; }
+    .envie-btn { padding:12px 10px; border-radius:14px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.07); color:#f5f1ea; font-family:inherit; font-size:.86rem; font-weight:800; cursor:pointer; }
+    .envie-btn.on { background:linear-gradient(135deg,#e8c07a,#d9a84e); color:#123a3a; border-color:transparent; box-shadow:0 6px 16px rgba(217,168,78,.3); }
+    .envie-btn.done-on { background:#2f7d5b; border-color:transparent; color:#fff; }
+    .envie-links { display:flex; gap:8px; }
+    .envie-link { flex:1; text-align:center; padding:9px; border-radius:12px; border:1px solid rgba(255,255,255,.16); color:#f5f1ea; text-decoration:none; font-size:.8rem; font-weight:700; background:rgba(255,255,255,.04); }
+    .envies-empty { text-align:center; padding:26px 16px; color:rgba(245,241,234,.7); font-size:.86rem; line-height:1.6; }
+
+    /* ===== Et maintenant ? (refonte visites, morceau 2) ===== */
+    .now-wrap { background: linear-gradient(165deg,#0d2b2e 0%,#123a3a 45%,#1a4a44 100%); border-radius:22px; padding:18px 14px; color:#f5f1ea; box-shadow:0 14px 30px rgba(0,0,0,.25); }
+    .now-back { background:none; border:none; color:#e8c07a; font-family:inherit; font-size:.85rem; font-weight:700; cursor:pointer; padding:0; margin-bottom:10px; }
+    .now-big { display:block; width:100%; text-align:left; border-radius:18px; padding:15px; margin-bottom:10px; font-family:inherit; font-size:1rem; font-weight:700; cursor:pointer; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); color:#f5f1ea; }
+    .now-big small { display:block; font-size:.78rem; margin-top:3px; font-weight:400; color:rgba(245,241,234,.62); }
+    .now-accent { background:linear-gradient(135deg,#e8c07a,#d9a84e); color:#123a3a; border:none; box-shadow:0 6px 16px rgba(217,168,78,.3); }
+    .now-accent small { color:rgba(18,58,58,.72); }
+    .now-card { border-radius:18px; padding:13px; margin-bottom:10px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); cursor:pointer; }
+    .now-card b { display:block; font-size:.95rem; margin-bottom:2px; }
+    .now-card span { font-size:.78rem; color:rgba(245,241,234,.65); line-height:1.5; }
+    .now-hero { position:relative; border-radius:20px; overflow:hidden; margin-bottom:12px; cursor:pointer; min-height:170px; background:linear-gradient(150deg,#0ea5a4,#155e75 75%); }
+    .now-hero img { width:100%; height:190px; object-fit:cover; display:block; }
+    .now-hero .cap { position:absolute; left:0; right:0; bottom:0; padding:34px 14px 12px; background:linear-gradient(transparent,rgba(13,43,46,.85)); }
+    .now-hero .cap b { font-size:1.1rem; display:block; }
+    .now-hero .cap span { font-size:.8rem; color:rgba(245,241,234,.85); }
+    .now-badge { display:inline-block; font-size:.7rem; font-weight:700; padding:3px 10px; border-radius:999px; background:rgba(255,255,255,.14); margin:5px 4px 0 0; }
+    .now-pill { display:inline-block; background:#e8c07a; color:#123a3a; border-radius:999px; padding:2px 10px; font-size:.7rem; font-weight:800; }
+    .now-select { width:100%; padding:11px; border-radius:14px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); color:#f5f1ea; font-family:inherit; font-size:.88rem; margin-bottom:12px; }
+    .now-select option { color:#123a3a; }
+    .now-steps { font-size:.85rem; line-height:1.65; color:rgba(245,241,234,.88); margin:8px 0 0 18px; padding:0; }
+    .now-linebar { display:flex; align-items:center; gap:8px; margin:12px 0; font-size:.82rem; }
+    .now-dot { width:13px; height:13px; border-radius:50%; border:2px solid #fff; flex:0 0 auto; }
+    .now-bar { flex:1; height:5px; border-radius:3px; }
+    .now-note { font-size:.78rem; color:rgba(245,241,234,.6); line-height:1.55; margin-top:10px; }
+    .now-link { display:block; text-align:center; text-decoration:none; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -522,9 +584,24 @@
 
     <section id="tab-visites" class="hidden">
       <div class="sub-tabs">
+        <button class="sub-tab" id="dest-btn-now" onclick="switchDest('now')">🧭 Et maintenant ?</button>
+        <button class="sub-tab" id="dest-btn-envies" onclick="switchDest('envies')">✨ Mes envies (<span id="envies-total-count">0</span>)</button>
         <button class="sub-tab active" id="dest-btn-kl" onclick="switchDest('kl')">🏙️ Kuala Lumpur (22–26 Jan)</button>
         <button class="sub-tab" id="dest-btn-langkawi" onclick="switchDest('langkawi')">🌴 Langkawi (15–18 Jan)</button>
         <button class="sub-tab" id="dest-btn-lipe" onclick="switchDest('lipe')">🏝️ Koh Lipe (18–22 Jan)</button>
+      </div>
+
+      <div id="dest-view-now" class="hidden"><div class="now-wrap" id="now-root"></div></div>
+
+      <div id="dest-view-envies" class="hidden">
+        <div class="envies-wrap">
+          <div class="envies-kicker">Mes envies · Visites</div>
+          <div class="envies-title">Qu'est-ce qui te fait envie ?</div>
+          <div class="envies-sub">Coche en vrac, sans ordre ni programme : l'appli organisera ensuite selon là où tu seras. Les malls comptent comme des visites. Les restaurants, bars et spas restent dans l'exploration par destination, pour les pauses du moment.</div>
+          <div class="envies-counters" id="envies-counters"></div>
+          <div class="envies-filters" id="envies-filters"></div>
+          <div id="envies-list"></div>
+        </div>
       </div>
 
       <div id="dest-view-kl">
@@ -900,6 +977,8 @@
       klSelection: [],
       lgkFavorites: [],
       lipeFavorites: [],
+      envies: { wanted: [], done: [] },
+      now: { dest: null, currentId: null },
       rates: { myr: 4.75, thb: 37.0 }
     };
 
@@ -1682,8 +1761,23 @@
           if (parsed.rates && typeof parsed.rates.myr === 'number' && typeof parsed.rates.thb === 'number') {
             appData.rates = parsed.rates;
           }
+          if (parsed.envies && Array.isArray(parsed.envies.wanted) && Array.isArray(parsed.envies.done)) {
+            appData.envies = parsed.envies;
+          }
+          if (parsed.now && typeof parsed.now === 'object') appData.now = parsed.now;
         }
       } catch (e) {}
+      migrateLegacyFavoritesToEnvies();
+    }
+
+    // Récupère les anciens favoris (sélection KL, favoris Langkawi/Koh Lipe)
+    // comme envies, sans perte. Les décochages depuis « Mes envies » retirent
+    // aussi l'ancien favori, donc cette union ne ressuscite rien.
+    function migrateLegacyFavoritesToEnvies() {
+      const legacy = [...appData.klSelection, ...appData.lgkFavorites, ...appData.lipeFavorites];
+      legacy.forEach(id => {
+        if (!appData.envies.wanted.includes(id)) appData.envies.wanted.push(id);
+      });
     }
 
     function saveAppState() {
@@ -1692,6 +1786,8 @@
           klSelection: appData.klSelection,
           lgkFavorites: appData.lgkFavorites,
           lipeFavorites: appData.lipeFavorites,
+          envies: appData.envies,
+          now: appData.now,
           rates: appData.rates
         }));
       } catch (e) {}
@@ -1731,10 +1827,12 @@
 
     function switchDest(dest) {
       currentDest = dest;
-      ['kl', 'langkawi', 'lipe'].forEach(d => {
+      ['now', 'envies', 'kl', 'langkawi', 'lipe'].forEach(d => {
         document.getElementById('dest-view-' + d).classList.toggle('hidden', d !== dest);
         document.getElementById('dest-btn-' + d).classList.toggle('active', d === dest);
       });
+      if (dest === 'envies') renderEnvies();
+      if (dest === 'now') renderNow();
     }
 
     function switchKLSub(sub) {
@@ -1762,6 +1860,7 @@
         document.getElementById('lipe-sub-' + s).classList.toggle('active', s === sub);
       });
       renderKohLipe();
+      renderEnvies();
     }
 
     // =========================================================================
@@ -2106,10 +2205,12 @@
         appData.klSelection.push(id);
         showToast('⭐ Ajouté à votre sélection KL');
       }
+      syncEnvieWanted(id, appData.klSelection.includes(id));
       saveAppState();
       renderKLQuartiers();
       renderKLShopping();
       renderKLSelection();
+      renderEnvies();
     }
 
     function renderKLSelection() {
@@ -2241,9 +2342,11 @@
         arr.push(id);
         showToast('⭐ Ajouté aux favoris');
       }
+      syncEnvieWanted(id, arr.includes(id));
       saveAppState();
       if (dest === 'lgk') renderLangkawi();
       else renderKohLipe();
+      renderEnvies();
     }
 
     function renderLangkawi() {
@@ -2460,6 +2563,472 @@
     }
 
     // =========================================================================
+    // 8bis. MES ENVIES (refonte visites, morceau 1)
+    // Sélection en vrac des visites, fiches exhaustives, statut « Fait ».
+    // Infos pratiques vérifiées le 13/12/2026 pour les lieux principaux ;
+    // « à vérifier » quand ce n'est pas confirmé. Ne pas inventer.
+    // =========================================================================
+    // meta par lieu : [moment, niveau, réservation, pratique (prix/horaires vérifiés ou à vérifier), durée si absente des données]
+    const ENVIES_META = {
+      kl_jalanalor: ['Soir', 'Recommandé', 'Sans réservation', 'Rue piétonne le soir dès ~19h30. Plats 10–35 RM. Horaires exacts des stands : à vérifier sur place.'],
+      kl_kltower: ['Fin d’après-midi / soirée', 'Recommandé', 'Billet en ligne conseillé (file au guichet le week-end)', 'Vérifié 12/2026 : Observation Deck 80 RM, Sky Terrace (plein air) 140 RM, combiné 180 RM (adulte non-malaisien). Tous les jours 9h–22h, dernière entrée ~21h30. Sky Terrace fermée si pluie/orage.'],
+      kl_ecopark: ['Matin', 'Optionnel', 'Sans réservation, espèces à l’entrée', 'Vérifié 12/2026 : 40 RM adulte non-malaisien, espèces uniquement. ~8h–16h30, fermé le vendredi et par forte pluie (horaires variables selon les sources : à vérifier la veille).'],
+      kl_petronas: ['Fin d’après-midi / soirée', 'Incontournable', 'Réservation en ligne indispensable, créneau horaire', 'Vérifié 12/2026 : 127 RM en semaine, 137 RM le week-end (adulte non-malaisien, Skybridge + 86e étage). Mar–dim 9h–22h30, dernière entrée 21h30 ; fermé certains lundis. Arriver 15 min avant le créneau.'],
+      kl_klccpark: ['Soirée', 'Incontournable', 'Sans réservation', 'Vérifié 12/2026 : gratuit. Spectacles Lake Symphony tous les soirs : lumière et son à 20h, 20h30, 21h, 21h30 (long) et 22h ; lumière seule 19h30, 20h30, 21h30.'],
+      kl_saloma: ['Soirée', 'Recommandé', 'Sans réservation', 'Vérifié 12/2026 : gratuit, illuminé le soir (~19h–minuit), fermé la nuit (~1h–5h).'],
+      kl_aquaria: ['Après-midi (au frais)', 'Recommandé', 'Créneau horaire en ligne conseillé', 'Vérifié 12/2026 : 82 RM en semaine, 85 RM le week-end (adulte non-malaisien). Tous les jours 10h–20h, dernière entrée 19h, entrées par créneaux horaires.'],
+      kl_petaling: ['Fin d’après-midi / soirée', 'Incontournable', 'Sans réservation', 'Gratuit, marché et ruelles en accès libre. Horaires des stands variables : à vérifier sur place.'],
+      kl_srimaha: ['Journée', 'Recommandé', 'Sans réservation', 'Gratuit (petite consigne chaussures). Horaires de visite : à vérifier sur place, éviter les offices.'],
+      kl_central: ['Journée', 'Recommandé', 'Sans réservation', 'Gratuit, halle climatisée. Horaires précis : à vérifier (généralement journée et début de soirée).'],
+      kl_merdeka: ['Matin ou fin d’après-midi', 'Recommandé', 'Sans réservation', 'Gratuit, esplanade en accès libre.'],
+      kl_riverlife: ['Soirée', 'Optionnel', 'Sans réservation', 'Gratuit. Brume et lumières bleues le soir, dès ~19h30 selon les sources : à vérifier sur place.'],
+      kl_merdeka118: ['Journée / soirée', 'Optionnel', 'Sans réservation (extérieur)', 'Gratuit depuis l’extérieur. Accès public au sommet : à vérifier, ne pas compter dessus.'],
+      kl_islamic: ['Journée (au frais)', 'Recommandé', 'Sans réservation, billet au comptoir', 'Vérifié 12/2026 : 20 RM adulte. Tous les jours 9h30–18h, dernière entrée 17h30 (fermé les deux fêtes de l’Aïd).'],
+      kl_masjid: ['Créneaux visiteurs', 'Optionnel', 'Sans réservation, robes prêtées', 'Vérifié 12/2026 : gratuit. Visiteurs non-musulmans sam–jeu 9h–12h, 15h–16h, 17h30–18h30 ; vendredi 15h–16h et 17h30–18h30. Arriver au début d’un créneau.'],
+      kl_birdpark: ['Matin', 'Optionnel', 'Sans réservation (en ligne -10 % si 24 h avant)', 'Vérifié 12/2026 : Bird Park 90 RM adulte non-malaisien, tous les jours 9h–17h30, spectacle d’oiseaux 12h30 et 15h30 inclus. Jardin botanique gratuit.'],
+      kl_theanhou: ['Fin d’après-midi', 'Recommandé', 'Sans réservation', 'Vérifié 12/2026 : gratuit. Tous les jours ~8h–20h (certaines sources disent 22h : viser avant 20h). Lanternes allumées en soirée.'],
+      kl_brickfields: ['Journée', 'Optionnel', 'Sans réservation', 'Gratuit, quartier en accès libre. Repas feuille de bananier ~12–20 RM.'],
+      kl_batu: ['Matin tôt', 'Incontournable', 'Sans réservation, espèces', 'Vérifié 12/2026 : grotte principale gratuite, ~6h–21h. Ramayana Cave 5 RM (9h–18h). Épaules et genoux couverts, sarong louable ~15 RM, espèces uniquement.'],
+      mall_pavilion: ['Journée / soirée', 'Recommandé', 'Sans réservation', 'Vérifié 12/2026 : accès libre, tous les jours 10h–22h.'],
+      mall_trx: ['Fin d’après-midi', 'Recommandé', 'Sans réservation', 'Vérifié 12/2026 : accès libre, mall 10h–22h tous les jours, parc sur le toit 7h–23h.'],
+      mall_suria: ['Journée / soirée', 'Recommandé', 'Sans réservation', 'Vérifié 12/2026 : accès libre, tous les jours 10h–22h. Billetterie Petronas au sous-sol.'],
+      mall_berjaya: ['Journée', 'Optionnel', 'Sans réservation', 'Accès libre. Horaires : généralement 10h–22h, à vérifier.'],
+      mall_bukit: ['Journée / soirée', 'Optionnel', 'Sans réservation', 'Accès libre. Horaires : généralement 10h–22h, à vérifier. Food-court Lot 10 Hutong au sous-sol.'],
+      lgk_cenang: ['Fin d’après-midi / coucher de soleil', 'Incontournable', 'Sans réservation', 'Gratuit, devant l’hôtel. Coucher de soleil vers 19h20 en janvier.', '1h à la journée'],
+      lp_b1: ['Journée', 'Incontournable', 'Sans réservation', 'Gratuit, plage de l’hôtel. Départs des longtails et du ferry Bundhaya.', '1h à la journée'],
+      lp_b2: ['Matin', 'Incontournable', 'Sans réservation', 'Gratuit. Snorkeling libre depuis le bord, récif vers Koh Usen.', 'Demi-journée'],
+      lp_b3: ['Coucher de soleil', 'Recommandé', 'Sans réservation', 'Gratuit, ~15 min à pied. Lampe pour le retour de nuit.', '1h30'],
+      lp_i1: ['Matin tôt', 'Recommandé', 'Taxi-boat à convenir sur place', 'Taxi-boat ~100 THB/pers l’aller (à confirmer sur place). Montée raide 15–40 min, baskets et 1,5 L d’eau.', 'Demi-journée'],
+      lp_i2: ['Journée', 'Optionnel', 'Taxi-boat à convenir sur place', 'Taxi-boat ~100–150 THB/pers (à confirmer). Convenir de l’heure de retour avec le capitaine.', 'Demi-journée'],
+      lp_i3: ['Journée (tour bateau)', 'Recommandé', 'Longtail à réserver la veille', 'Vérifié 12/2026 : tour de groupe « programme 1 » ~700 THB/pers, longtail privé dès ~2 000 THB le bateau. Taxe du parc marin de Tarutao 200 THB/adulte en plus (ticket d’arrivée réutilisable).', 'Étape d’un tour bateau'],
+      lp_i4: ['Journée (tour bateau)', 'Incontournable', 'Longtail à réserver la veille', 'Vérifié 12/2026 : inclus dans les tours longtail (~700 THB/pers en groupe, privé dès ~2 000 THB). Taxe parc marin 200 THB/adulte en plus. Courants possibles : le capitaine choisit l’heure.', 'Étape d’un tour bateau'],
+      lp_i5: ['Journée (tour bateau)', 'Recommandé', 'Longtail à réserver la veille', 'Vérifié 12/2026 : étape des tours longtail. Garder le ticket du parc marin (200 THB) sur soi, contrôlé par les rangers.', 'Étape d’un tour bateau'],
+      lp_r1: ['Soirée', 'Incontournable', 'Sans réservation', 'Accès libre, animée dès ~18h. Plats thaïs 80–180 THB, poissons grillés 250–500 THB.', '1h30']
+    };
+
+    const ENVIES_DESTS = [
+      { id: 'kl', label: '🏙️ Kuala Lumpur' },
+      { id: 'langkawi', label: '🌴 Langkawi' },
+      { id: 'lipe', label: '🏝️ Koh Lipe' }
+    ];
+    let enviesDestFilter = 'all';
+    let enviesOnlyWanted = false;
+
+    function getEnviesPlaces() {
+      const kl = [...KL_ATTRACTIONS, ...KL_SHOPPING].map(x => ({ ...x, dest: 'kl', quartier: x.quarter }));
+      const lgk = LANGKAWI_DATA.sunset
+        .filter(x => x.id === 'lgk_cenang')
+        .map(x => ({ ...x, dest: 'langkawi', quartier: 'Pantai Cenang' }));
+      const lipe = LIPE_PLACES
+        .filter(x => ['Plage', 'Excursion', 'Snorkeling'].includes(x.cat) || x.id === 'lp_r1')
+        .map(x => ({ ...x, dest: 'lipe', quartier: x.id === 'lp_r1' ? 'Centre de l’île' : x.cat }));
+      return [...kl, ...lgk, ...lipe];
+    }
+
+    function syncEnvieWanted(id, wanted) {
+      const i = appData.envies.wanted.indexOf(id);
+      if (wanted && i < 0) appData.envies.wanted.push(id);
+      if (!wanted && i >= 0) appData.envies.wanted.splice(i, 1);
+    }
+
+    function toggleEnvie(id) {
+      const wanted = !appData.envies.wanted.includes(id);
+      syncEnvieWanted(id, wanted);
+      // Synchronise les anciens favoris pour ne rien perdre ni ressusciter.
+      const legacy = id.startsWith('kl_') || id.startsWith('mall_') ? appData.klSelection
+        : id.startsWith('lgk_') ? appData.lgkFavorites : appData.lipeFavorites;
+      const i = legacy.indexOf(id);
+      if (wanted && i < 0) legacy.push(id);
+      if (!wanted && i >= 0) legacy.splice(i, 1);
+      showToast(wanted ? '✨ Ajouté à tes envies' : 'Retiré de tes envies');
+      saveAppState();
+      renderEnvies();
+      renderKLQuartiers(); renderKLShopping(); renderKLSelection(); renderLangkawi(); renderKohLipe();
+    }
+
+    function toggleEnvieDone(id) {
+      const i = appData.envies.done.indexOf(id);
+      if (i >= 0) { appData.envies.done.splice(i, 1); showToast('Remis à faire'); }
+      else { appData.envies.done.push(id); showToast('✓ Fait, bien joué'); }
+      saveAppState();
+      renderEnvies();
+    }
+
+    function setEnviesFilter(dest) { enviesDestFilter = dest; renderEnvies(); }
+    function toggleEnviesOnlyWanted() { enviesOnlyWanted = !enviesOnlyWanted; renderEnvies(); }
+
+    function renderEnvies() {
+      const list = document.getElementById('envies-list');
+      if (!list) return;
+      const places = getEnviesPlaces();
+      const wanted = id => appData.envies.wanted.includes(id);
+      const done = id => appData.envies.done.includes(id);
+
+      const totalEl = document.getElementById('envies-total-count');
+      if (totalEl) totalEl.textContent = places.filter(x => wanted(x.id)).length;
+
+      document.getElementById('envies-counters').innerHTML = ENVIES_DESTS.map(d => {
+        const inDest = places.filter(x => x.dest === d.id);
+        const w = inDest.filter(x => wanted(x.id)).length;
+        const f = inDest.filter(x => done(x.id)).length;
+        return `<span class="envies-counter">${d.label} · <b>${w} envie${w > 1 ? 's' : ''}</b>${f ? ` · ${f} fait${f > 1 ? 's' : ''}` : ''} / ${inDest.length}</span>`;
+      }).join('');
+
+      document.getElementById('envies-filters').innerHTML =
+        `<button class="envies-chip ${enviesDestFilter === 'all' ? 'active' : ''}" onclick="setEnviesFilter('all')">Toutes</button>` +
+        ENVIES_DESTS.map(d => `<button class="envies-chip ${enviesDestFilter === d.id ? 'active' : ''}" onclick="setEnviesFilter('${d.id}')">${d.label}</button>`).join('') +
+        `<button class="envies-chip ${enviesOnlyWanted ? 'active' : ''}" onclick="toggleEnviesOnlyWanted()">✨ Mes envies seulement</button>`;
+
+      const shown = places.filter(x =>
+        (enviesDestFilter === 'all' || x.dest === enviesDestFilter) &&
+        (!enviesOnlyWanted || wanted(x.id)));
+
+      if (shown.length === 0) {
+        list.innerHTML = `<div class="envies-empty">Rien ici pour l’instant.<br>Décoche « Mes envies seulement » pour parcourir les visites et cocher ce qui te fait envie.</div>`;
+        return;
+      }
+
+      list.innerHTML = shown.map(item => {
+        const meta = ENVIES_META[item.id] || ['À vérifier', 'Optionnel', 'À vérifier', 'Infos pratiques à vérifier.'];
+        const duration = item.duration || meta[4] || 'À vérifier';
+        const isW = wanted(item.id), isD = done(item.id);
+        const photo = getPlacePhotoUrl(item.id);
+        const googleUrl = 'https://www.google.com/search?q=' + encodeURIComponent(item.mapQuery || item.name);
+        const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.mapQuery || item.name);
+        return `
+        <article class="envie-card ${isD ? 'done' : ''}">
+          <div class="envie-photo">
+            ${photo ? `<img src="${photo}" alt="${item.name}" loading="lazy" onerror="this.style.display='none'">` : ''}
+            <div class="ov"><span class="q">📍 ${item.quartier}</span><span class="lvl">${isD ? '✓ Fait' : meta[1]}</span></div>
+          </div>
+          <div class="envie-body">
+            <div class="envie-name">${item.name}</div>
+            <div class="envie-badges">
+              <span class="envie-badge">⏱️ ${duration}</span>
+              <span class="envie-badge">🕐 ${meta[0]}</span>
+              <span class="envie-badge">🎟️ ${meta[2]}</span>
+            </div>
+            <p class="envie-desc">${item.desc}</p>
+            <p class="envie-secrets">✨ ${item.secrets}</p>
+            <div class="envie-tips">
+              <b>Pratique :</b> ${meta[3]}<br>
+              <b>Tarif repère :</b> ${item.price}<br>
+              <b>Astuce :</b> ${item.tips}
+            </div>
+            <div class="envie-actions">
+              <button class="envie-btn ${isW ? 'on' : ''}" onclick="toggleEnvie('${item.id}')">${isW ? '✓ Envie cochée' : '＋ Ça me fait envie'}</button>
+              <button class="envie-btn ${isD ? 'done-on' : ''}" onclick="toggleEnvieDone('${item.id}')">${isD ? '✓ Fait' : 'Marquer fait'}</button>
+            </div>
+            <div class="envie-links">
+              <a class="envie-link" href="${googleUrl}" target="_blank" rel="noopener">🔎 Avis Google</a>
+              <a class="envie-link" href="${mapsUrl}" target="_blank" rel="noopener">🗺️ Google Maps</a>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 8ter. ET MAINTENANT ? (refonte visites, morceau 2)
+    // Point de départ (hôtel ou dernière visite faite), 4 envies, propositions
+    // depuis les envies non faites triées par distance estimée et bon moment,
+    // écran transport, boucle après « Je suis arrivé ».
+    // Distances : coordonnées approximatives ci-dessous, donc estimations.
+    // =========================================================================
+    const NOW_HOTELS = {
+      langkawi: { id: 'hotel_pelangi', dest: 'langkawi', name: 'Pelangi Beach Resort (hôtel)', quartier: 'Pantai Cenang', mapQuery: 'Pelangi Beach Resort Langkawi' },
+      lipe: { id: 'hotel_ananya', dest: 'lipe', name: 'Ananya Lipe Resort (hôtel)', quartier: 'Pattaya Beach', mapQuery: 'Ananya Lipe Resort' },
+      kl: { id: 'hotel_parkroyal', dest: 'kl', name: 'PARKROYAL COLLECTION (hôtel)', quartier: 'Bukit Bintang', mapQuery: 'PARKROYAL COLLECTION Kuala Lumpur' }
+    };
+    const NOW_DEST_LABEL = { langkawi: 'Langkawi', lipe: 'Koh Lipe', kl: 'Kuala Lumpur' };
+    // Coordonnées approximatives [lat, lng] pour estimer les distances.
+    const NOW_COORDS = {
+      hotel_parkroyal:[3.1466,101.7108], mall_pavilion:[3.1488,101.7132], mall_bukit:[3.1463,101.7113],
+      mall_berjaya:[3.1421,101.7106], kl_jalanalor:[3.1459,101.7088], kl_kltower:[3.1528,101.7038],
+      kl_ecopark:[3.1533,101.7020], kl_petronas:[3.1579,101.7117], mall_suria:[3.1568,101.7123],
+      kl_klccpark:[3.1553,101.7146], kl_saloma:[3.1596,101.7102], kl_aquaria:[3.1542,101.7135],
+      mall_trx:[3.1425,101.7183], kl_petaling:[3.1440,101.6975], kl_srimaha:[3.1434,101.6967],
+      kl_central:[3.1456,101.6955], kl_merdeka:[3.1479,101.6937], kl_riverlife:[3.1489,101.6959],
+      kl_merdeka118:[3.1412,101.7007], kl_islamic:[3.1417,101.6919], kl_masjid:[3.1419,101.6913],
+      kl_birdpark:[3.1432,101.6883], kl_theanhou:[3.1217,101.6878], kl_brickfields:[3.1300,101.6869],
+      kl_batu:[3.2379,101.6840],
+      hotel_pelangi:[6.2886,99.7278], lgk_cenang:[6.2880,99.7265], lgk_yellow:[6.2925,99.7248],
+      lgk_kalut:[6.2965,99.7225], lgk_orkid:[6.2915,99.7285], lgk_yasmin:[6.2930,99.7290],
+      lgk_spice:[6.2830,99.7285], lgk_alun:[6.2920,99.7295], lgk_yuan:[6.2940,99.7300],
+      hotel_ananya:[6.4878,99.3058], lp_b1:[6.4875,99.3065], lp_b2:[6.4925,99.3125],
+      lp_b3:[6.4935,99.3015], lp_i1:[6.5030,99.3110], lp_i2:[6.4990,99.3040],
+      lp_i3:[6.5060,99.2880], lp_i4:[6.4950,99.2860], lp_i5:[6.5120,99.2830],
+      lp_r1:[6.4893,99.3068], lp_r2:[6.4905,99.3118], lp_r3:[6.4960,99.3110], lp_s1:[6.4885,99.3070]
+    };
+    let nowScreen = 'home';
+    let nowTargetId = null;
+
+    function nowAllPlaces() {
+      const envies = getEnviesPlaces();
+      const extra = [
+        ...LANGKAWI_DATA.sunset, ...LANGKAWI_DATA.restos, ...LANGKAWI_DATA.spas
+      ].map(x => ({ ...x, dest: 'langkawi', quartier: 'Pantai Cenang' }));
+      const lipeExtra = LIPE_PLACES.map(x => ({ ...x, dest: 'lipe', quartier: x.cat }));
+      const byId = {};
+      [...Object.values(NOW_HOTELS), ...envies, ...extra, ...lipeExtra].forEach(x => { if (!byId[x.id]) byId[x.id] = x; });
+      return Object.values(byId);
+    }
+    function nowPlace(id) { return nowAllPlaces().find(x => x.id === id) || null; }
+
+    function nowDestByDate() {
+      const sel = document.getElementById('sim-date-select');
+      const d = (sel && sel.value !== 'auto') ? sel.value : new Date().toISOString().slice(0, 10);
+      if (d < '2027-01-18') return 'langkawi';
+      if (d < '2027-01-22') return 'lipe';
+      return 'kl';
+    }
+    function nowDest() {
+      return (appData.now && appData.now.dest) || nowDestByDate();
+    }
+    function nowCurrent() {
+      const dest = nowDest();
+      const cur = appData.now && appData.now.currentId ? nowPlace(appData.now.currentId) : null;
+      if (cur && cur.dest === dest) return cur;
+      const doneHere = appData.envies.done.map(nowPlace).filter(x => x && x.dest === dest);
+      if (doneHere.length) return doneHere[doneHere.length - 1];
+      return NOW_HOTELS[dest];
+    }
+    function setNowDest(dest) {
+      appData.now.dest = dest;
+      appData.now.currentId = null;
+      nowScreen = 'home';
+      saveAppState(); renderNow();
+    }
+    function setNowCurrent(id) {
+      appData.now.currentId = id;
+      saveAppState(); renderNow();
+    }
+    function nowGo(screen, targetId) {
+      nowScreen = screen;
+      if (targetId) nowTargetId = targetId;
+      renderNow();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nowDistanceKm(aId, bId) {
+      const a = NOW_COORDS[aId], b = NOW_COORDS[bId];
+      if (!a || !b) return null;
+      const R = 6371, rad = x => x * Math.PI / 180;
+      const dLat = rad(b[0] - a[0]), dLng = rad(b[1] - a[1]);
+      const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(h));
+    }
+    function nowDistLabel(km) {
+      if (km === null) return 'distance à estimer sur place';
+      if (km < 0.15) return 'juste à côté';
+      if (km < 1.2) return `~${Math.max(2, Math.round(km * 13))} min à pied`;
+      return `~${km.toFixed(1).replace('.', ',')} km`;
+    }
+    // Pénalité si l'heure actuelle ne colle pas au meilleur moment de la fiche.
+    function nowMomentPenalty(id) {
+      const meta = ENVIES_META[id];
+      if (!meta) return 0;
+      const m = meta[0].toLowerCase(), h = new Date().getHours();
+      let target = null;
+      if (m.includes('matin tôt')) target = 8.5;
+      else if (m.includes('matin')) target = 10;
+      else if (m.includes('coucher')) target = 18.8;
+      else if (m.includes('fin d’après-midi')) target = 17.5;
+      else if (m.includes('après-midi')) target = 15;
+      else if (m.includes('soir')) target = 20;
+      if (target === null) return 0; // journée / créneaux : neutre
+      return Math.abs(h - target) * 0.7; // en km équivalents
+    }
+    function nowVisitProposals() {
+      const dest = nowDest(), cur = nowCurrent();
+      const places = getEnviesPlaces().filter(x => x.dest === dest && x.id !== cur.id && !appData.envies.done.includes(x.id));
+      const score = x => {
+        const km = nowDistanceKm(cur.id, x.id);
+        const lvl = (ENVIES_META[x.id] || [])[1];
+        return (km === null ? 5 : km) + nowMomentPenalty(x.id) - (lvl === 'Incontournable' ? 0.4 : 0);
+      };
+      const wanted = places.filter(x => appData.envies.wanted.includes(x.id)).sort((a, b) => score(a) - score(b));
+      const others = places.filter(x => !appData.envies.wanted.includes(x.id)).sort((a, b) => score(a) - score(b));
+      return { wanted, others };
+    }
+    function nowFoodPlaces() {
+      const dest = nowDest(), cur = nowCurrent();
+      let list = [];
+      if (dest === 'kl') list = [nowPlace('kl_jalanalor'), nowPlace('mall_bukit'), nowPlace('mall_suria'), nowPlace('mall_pavilion')];
+      if (dest === 'langkawi') list = [...LANGKAWI_DATA.restos, ...LANGKAWI_DATA.sunset.filter(x => x.id !== 'lgk_cenang')]
+        .map(x => nowPlace(x.id));
+      if (dest === 'lipe') list = LIPE_PLACES.filter(x => x.cat === 'Resto').map(x => nowPlace(x.id));
+      return list.filter(Boolean).filter(x => x.id !== cur.id)
+        .sort((a, b) => (nowDistanceKm(cur.id, a.id) ?? 9) - (nowDistanceKm(cur.id, b.id) ?? 9));
+    }
+    function nowRestPlaces() {
+      const dest = nowDest(), cur = nowCurrent();
+      let ids = [];
+      if (dest === 'kl') ids = ['kl_klccpark', 'kl_ecopark', 'mall_suria', 'mall_trx', 'kl_birdpark'];
+      if (dest === 'langkawi') ids = ['lgk_cenang', 'lgk_yellow', 'lgk_kalut', 'lgk_alun', 'lgk_yuan'];
+      if (dest === 'lipe') ids = ['lp_b1', 'lp_b2', 'lp_b3', 'lp_r3', 'lp_s1'];
+      return ids.map(nowPlace).filter(Boolean).filter(x => x.id !== cur.id)
+        .sort((a, b) => (nowDistanceKm(cur.id, a.id) ?? 9) - (nowDistanceKm(cur.id, b.id) ?? 9));
+    }
+
+    function nowTransportPlan(from, to) {
+      const km = nowDistanceKm(from.id, to.id);
+      const arrival = mins => new Date(Date.now() + mins * 60000)
+        .toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+      const grab = () => {
+        const mins = Math.max(6, Math.round((km || 2) * 3 + 6));
+        const price = Math.round(6 + (km || 2) * 2);
+        return { mode: '🚕 Grab', mins, price: `~${price} RM`, arrival: arrival(mins),
+          steps: [`Commander un Grab depuis ${from.name} vers ${to.name}.`, 'Prix et temps estimés, trafic non inclus.'] };
+      };
+      if (from.dest === 'kl' && KL_ROUTE_NODES.some(n => n.id === from.id) && KL_ROUTE_NODES.some(n => n.id === to.id)) {
+        const plan = computeKLTransitPlan(from.id, to.id);
+        const nums = (plan.duration.match(/\d+/g) || ['10']).map(Number);
+        const mins = Math.max(...nums);
+        const lineColor = /Verte/.test(plan.mode) ? '#16a34a' : /Rouge/.test(plan.mode) ? '#e63946'
+          : /Bleue/.test(plan.mode) ? '#2563eb' : /Monorail/.test(plan.mode) ? '#84cc16' : null;
+        const fromNode = KL_ROUTE_NODES.find(n => n.id === from.id);
+        const toNode = KL_ROUTE_NODES.find(n => n.id === to.id);
+        return { main: { mode: plan.mode, mins, price: plan.cost, arrival: arrival(mins), summary: plan.summary, steps: plan.steps },
+          alt: /Grab/.test(plan.mode) ? null : grab(), lineColor,
+          fromStation: fromNode.stationName, toStation: toNode.stationName };
+      }
+      if (to.dest === 'lipe' && /^lp_i/.test(to.id)) {
+        return { main: { mode: '🛶 Taxi-boat / longtail', mins: 20, price: 'voir fiche du lieu', arrival: arrival(20),
+          steps: ['Rejoindre les capitaines de longtail sur Pattaya Beach.', 'Convenir du prix et de l’heure de retour avant de partir.'] }, alt: null };
+      }
+      if (km !== null && km < 1.4) {
+        const mins = Math.max(2, Math.round(km * 13));
+        return { main: { mode: '🚶 À pied', mins, price: 'Gratuit', arrival: arrival(mins),
+          steps: [`Marcher de ${from.name} vers ${to.name} (~${km.toFixed(1).replace('.', ',')} km estimés).`] },
+          alt: from.dest === 'lipe' ? null : grab() };
+      }
+      if (from.dest === 'lipe') {
+        const mins = Math.max(5, Math.round((km || 1) * 13));
+        return { main: { mode: '🚶 À pied (île sans voitures)', mins, price: 'Gratuit', arrival: arrival(mins),
+          steps: ['Koh Lipe se parcourt à pied : suivre les chemins et Walking Street.'] }, alt: null };
+      }
+      return { main: grab(), alt: null };
+    }
+
+    function nowArrived() {
+      const to = nowPlace(nowTargetId);
+      if (!to) { nowGo('home'); return; }
+      appData.now.currentId = to.id;
+      appData.now.dest = to.dest;
+      if (getEnviesPlaces().some(x => x.id === to.id) && !appData.envies.done.includes(to.id)) {
+        appData.envies.done.push(to.id);
+      }
+      saveAppState();
+      showToast(`✓ ${to.name} : fait, bien joué`);
+      nowScreen = 'home';
+      renderEnvies();
+      renderNow();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderNow() {
+      const root = document.getElementById('now-root');
+      if (!root) return;
+      const dest = nowDest(), cur = nowCurrent();
+      const hour = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+      const remaining = getEnviesPlaces().filter(x => x.dest === dest && appData.envies.wanted.includes(x.id) && !appData.envies.done.includes(x.id)).length;
+      const head = (kicker, title, sub) => `
+        <div class="envies-kicker">${kicker}</div>
+        <div class="envies-title">${title}</div>
+        <div class="envies-sub">${sub}</div>`;
+      const propCard = (x, hero) => {
+        const km = nowDistanceKm(cur.id, x.id);
+        const meta = ENVIES_META[x.id] || [];
+        const photo = getPlacePhotoUrl(x.id);
+        const badges = `<span class="now-badge">${nowDistLabel(km)}</span>${meta[0] ? `<span class="now-badge">🕐 ${meta[0]}</span>` : ''}${x.duration ? `<span class="now-badge">⏱️ ${x.duration}</span>` : ''}`;
+        if (hero) return `<div class="now-hero" onclick="nowGo('transport','${x.id}')">
+          ${photo ? `<img src="${photo}" alt="${x.name}" loading="lazy" onerror="this.style.display='none'">` : ''}
+          <div class="cap"><b>${x.name}</b><span>${x.quartier || ''}</span><br>${badges}</div></div>`;
+        return `<div class="now-card" onclick="nowGo('transport','${x.id}')"><b>${x.name}</b>
+          <span>${x.quartier || ''} · ${nowDistLabel(km)}${meta[0] ? ' · 🕐 ' + meta[0] : ''}</span></div>`;
+      };
+
+      if (nowScreen === 'home') {
+        const options = nowAllPlaces().filter(x => x.dest === dest)
+          .map(x => `<option value="${x.id}" ${x.id === cur.id ? 'selected' : ''}>${x.name}</option>`).join('');
+        root.innerHTML = head('Et maintenant ?', `Tu es : ${cur.name}`,
+          `${NOW_DEST_LABEL[dest]} · ${hour} · ${remaining} envie${remaining > 1 ? 's' : ''} restante${remaining > 1 ? 's' : ''} ici. Choisir la suite :`) + `
+          <div class="envies-filters">${ENVIES_DESTS.map(d =>
+            `<button class="envies-chip ${dest === d.id ? 'active' : ''}" onclick="setNowDest('${d.id}')">${d.label}</button>`).join('')}</div>
+          <label class="now-note" style="display:block;margin:0 0 6px;">📍 Je suis à (modifiable) :</label>
+          <select class="now-select" onchange="setNowCurrent(this.value)">${options}</select>
+          <button class="now-big now-accent" onclick="nowGo('visit')">Continuer à visiter<small>3 propositions depuis ta sélection d’envies</small></button>
+          <button class="now-big" onclick="nowGo('food')">Manger<small>Meilleurs restos autour de toi</small></button>
+          <button class="now-big" onclick="nowGo('rest')">Me reposer<small>Bar, parc, massage, café au frais</small></button>
+          <button class="now-big" onclick="nowGo('transport','${NOW_HOTELS[dest].id}')">Rentrer<small>Direction ${NOW_HOTELS[dest].name}</small></button>
+          <p class="now-note">Distances et temps estimés à partir de coordonnées approximatives, pas du trafic en direct.</p>`;
+        return;
+      }
+
+      if (nowScreen === 'visit') {
+        const { wanted, others } = nowVisitProposals();
+        let body = '';
+        if (wanted.length) {
+          body = wanted.slice(0, 3).map((x, i) => propCard(x, i === 0)).join('');
+          if (wanted.length > 3) body += `<p class="now-note">Et ${wanted.length - 3} autre${wanted.length - 3 > 1 ? 's' : ''} envie${wanted.length - 3 > 1 ? 's' : ''} en réserve : elles remonteront au prochain tour.</p>`;
+        } else {
+          body = `<p class="envies-sub">🎉 Aucune envie restante à ${NOW_DEST_LABEL[dest]} : ta sélection est épuisée ou rien n’est coché ici. Voici des idées <b>hors sélection</b> :</p>` +
+            others.slice(0, 3).map((x, i) => propCard(x, i === 0)).join('') +
+            `<button class="now-big" onclick="switchDest('envies')">✨ Cocher de nouvelles envies<small>Retour à « Mes envies »</small></button>`;
+        }
+        root.innerHTML = `<button class="now-back" onclick="nowGo('home')">‹ Retour</button>` +
+          head('Continuer à visiter', `Depuis ${cur.name}`, 'Tes envies, triées par distance estimée et bon moment.') + body;
+        return;
+      }
+
+      if (nowScreen === 'food') {
+        const online = navigator.onLine;
+        const q = encodeURIComponent(`restaurants near ${cur.mapQuery || cur.name}`);
+        const qLocal = encodeURIComponent(`best local food near ${cur.mapQuery || cur.name}`);
+        const local = nowFoodPlaces().map(x => propCard(x, false)).join('');
+        root.innerHTML = `<button class="now-back" onclick="nowGo('home')">‹ Retour</button>` +
+          head('Manger', `Autour de ${cur.name}`, online
+            ? 'Recherche en ligne via Google Maps, plus les adresses de l’appli.'
+            : 'Hors-ligne : adresses de l’appli uniquement, la recherche en ligne reviendra avec la connexion.') +
+          (online ? `
+          <a class="now-big now-accent now-link" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">🔎 Restos autour de moi, ouverts maintenant<small>Ouvre Google Maps avec la bonne recherche</small></a>
+          <a class="now-big now-link" href="https://www.google.com/maps/search/?api=1&query=${qLocal}" target="_blank" rel="noopener">🍜 Expériences locales bien notées<small>Cuisine locale autour de ${cur.name}</small></a>` : '') +
+          `<div class="envies-kicker" style="margin-top:14px;">Adresses de l’appli, de la plus proche</div>` + local;
+        return;
+      }
+
+      if (nowScreen === 'rest') {
+        root.innerHTML = `<button class="now-back" onclick="nowGo('home')">‹ Retour</button>` +
+          head('Me reposer', `Pause près de ${cur.name}`, 'Bar, parc, massage, café : triés par distance estimée.') +
+          nowRestPlaces().slice(0, 5).map((x, i) => propCard(x, i === 0)).join('');
+        return;
+      }
+
+      if (nowScreen === 'transport') {
+        const to = nowPlace(nowTargetId) || NOW_HOTELS[dest];
+        const plan = nowTransportPlan(cur, to);
+        const dirUrl = 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(cur.mapQuery || cur.name) +
+          '&destination=' + encodeURIComponent(to.mapQuery || to.name);
+        root.innerHTML = `<button class="now-back" onclick="nowGo('home')">‹ Retour</button>` +
+          head('Transport', `${cur.name} → ${to.name}`, 'Étape suivante de ta journée · temps et prix estimés.') + `
+          <div class="now-card" style="cursor:default;">
+            <span class="now-pill">Conseillé</span>
+            <b style="margin-top:8px;font-size:1.05rem;">${plan.main.mode} · ~${plan.main.mins} min</b>
+            <span>Arrivée estimée ${plan.main.arrival} · ${plan.main.price}</span>
+            ${plan.main.summary ? `<span style="display:block;margin-top:4px;">${plan.main.summary}</span>` : ''}
+            ${plan.lineColor ? `<div class="now-linebar"><span class="now-dot" style="background:${plan.lineColor}"></span><span>${plan.fromStation}</span><span class="now-bar" style="background:${plan.lineColor}"></span><span>${plan.toStation}</span></div>` : ''}
+            <ol class="now-steps">${plan.main.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+          </div>
+          ${plan.alt ? `<div class="now-card" style="cursor:default;"><b>Alternative : ${plan.alt.mode} · ~${plan.alt.mins} min</b>
+            <span>Arrivée estimée ${plan.alt.arrival} · ${plan.alt.price}</span></div>` : ''}
+          <a class="now-big now-link" href="${dirUrl}" target="_blank" rel="noopener">🧭 Ouvrir dans Grab / Maps<small>Itinéraire Google Maps de ${cur.name} à ${to.name}</small></a>
+          <button class="now-big now-accent" onclick="nowArrived()">Je suis arrivé, marquer fait<small>La suite se recalcule depuis ${to.name}</small></button>`;
+        return;
+      }
+    }
+
+    // =========================================================================
     // 9. MODALE FICHE DÉTAILLÉE
     // =========================================================================
     function openDetailModal(id, type) {
@@ -2598,6 +3167,9 @@
           if (Array.isArray(parsed.klSelection)) appData.klSelection = parsed.klSelection;
           if (Array.isArray(parsed.lgkFavorites)) appData.lgkFavorites = parsed.lgkFavorites;
           if (Array.isArray(parsed.lipeFavorites)) appData.lipeFavorites = parsed.lipeFavorites;
+          if (parsed.envies && Array.isArray(parsed.envies.wanted) && Array.isArray(parsed.envies.done)) appData.envies = parsed.envies;
+          if (parsed.now && typeof parsed.now === 'object') appData.now = parsed.now;
+          migrateLegacyFavoritesToEnvies();
           if (parsed.rates) {
             appData.rates = parsed.rates;
             document.getElementById('rate-myr').value = appData.rates.myr;
@@ -2675,6 +3247,8 @@
         if (st) st.textContent = `✅ ${restoredCount} photos déjà en mémoire hors-ligne sur ce téléphone.`;
       }
       renderAllViews();
+      renderEnvies();
+      renderNow();
     });
   </script>
 </body>
