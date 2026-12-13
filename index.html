@@ -596,12 +596,16 @@
     .menu-accent small{color:rgba(18,58,58,.72)}
     .menu-row{display:flex;gap:12px;align-items:center}.menu-ico{width:46px;height:46px;border-radius:15px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:1.35rem;background:rgba(232,192,122,.17)}
     .back-btn{background:none;border:none;color:#e8c07a;font-family:inherit;font-size:.9rem;font-weight:800;cursor:pointer;padding:4px 0;margin-bottom:10px}
-    .converter{background:linear-gradient(160deg,rgba(232,192,122,.2),rgba(255,255,255,.07));border:1px solid rgba(232,192,122,.35);border-radius:24px;padding:18px 16px;margin-bottom:14px}
-    .conv-field{margin-bottom:12px}.conv-field label{display:block;font-size:.72rem;letter-spacing:.14em;font-weight:850;color:#e8c07a;margin-bottom:6px}
-    .conv-input{width:100%;padding:16px;border-radius:18px;border:1px solid rgba(255,255,255,.2);background:rgba(13,43,46,.55);color:#fff;font-family:inherit;font-size:2rem;font-weight:850;text-align:right}
+    /* Convertisseur compact : les 3 devises + montants rapides tiennent
+       sur un écran de téléphone sans scroll, chiffres toujours grands. */
+    #tab-reglages .page-title{font-size:1.32rem}
+    #tab-reglages .page-sub{margin-bottom:10px}
+    .converter{background:linear-gradient(160deg,rgba(232,192,122,.2),rgba(255,255,255,.07));border:1px solid rgba(232,192,122,.35);border-radius:22px;padding:10px 14px;margin-bottom:12px}
+    .conv-field{margin-bottom:3px}.conv-field label{display:block;font-size:.68rem;letter-spacing:.14em;font-weight:850;color:#e8c07a;margin-bottom:3px}
+    .conv-input{width:100%;padding:6px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:rgba(13,43,46,.55);color:#fff;font-family:inherit;font-size:1.5rem;line-height:1.25;font-weight:850;text-align:right}
     .conv-input:focus{outline:3px solid rgba(232,192,122,.45);border-color:#e8c07a}
-    .conv-chips{display:flex;gap:7px;flex-wrap:wrap;margin:4px 0 14px}.conv-chip{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#f5f1ea;border-radius:999px;padding:9px 13px;font-family:inherit;font-weight:800;cursor:pointer}
-    .rate-status{font-size:.8rem;line-height:1.55;color:rgba(245,241,234,.78);background:rgba(13,43,46,.42);border-radius:14px;padding:11px 12px;margin-top:12px}
+    .conv-chips{display:flex;gap:6px;flex-wrap:nowrap;margin:3px 0 6px}.conv-chip{flex:1 1 auto;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#f5f1ea;border-radius:999px;padding:5px 8px;font-family:inherit;font-size:.8rem;font-weight:800;cursor:pointer;white-space:nowrap}
+    .rate-status{font-size:.76rem;line-height:1.45;color:rgba(245,241,234,.78);background:rgba(13,43,46,.42);border-radius:12px;padding:8px 11px;margin-top:2px}
     .settings-note{font-size:.8rem;color:rgba(245,241,234,.66);line-height:1.55}
     /* Fiche détaillée : même thème sombre que le reste (avant : feuille
        blanche héritée de l'ancien thème clair, texte crème invisible). */
@@ -609,7 +613,7 @@
     .modal-content a{color:#e8c07a;font-weight:700}
     .info-block{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);color:#f5f1ea}
     .info-block-title{color:#e8c07a}
-    details.manual-rates{margin-top:12px}details.manual-rates summary{cursor:pointer;font-weight:800;color:#e8c07a;font-size:.84rem}
+    details.manual-rates{margin-top:6px}details.manual-rates summary{cursor:pointer;font-weight:800;color:#e8c07a;font-size:.82rem}
     .hidden { display: none !important; }
   </style>
 </head>
@@ -666,7 +670,7 @@
       <div class="page-sub">Grands chiffres, saisie directe dans la devise que tu as sous les yeux.</div>
 
       <div class="converter">
-        <h3 style="font-size:1.15rem;font-weight:850;margin-bottom:14px;">💱 Convertisseur</h3>
+        <h3 style="font-size:1.05rem;font-weight:850;margin-bottom:6px;">💱 Convertisseur</h3>
         <div class="conv-field"><label for="conv-eur">EUROS · €</label><input type="number" inputmode="decimal" id="conv-eur" class="conv-input" value="20" oninput="convertCurrency('eur')"></div>
         <div class="conv-chips">
           <button class="conv-chip" onclick="setQuickAmount('eur',10)">10 €</button>
@@ -689,7 +693,7 @@
           <button class="conv-chip" onclick="focusConverter('thb')">⇄ Saisir en THB</button>
         </div>
         <div class="rate-status" id="rate-status">Taux en cours de vérification…</div>
-        <button class="btn btn-primary" style="width:100%;margin-top:11px;padding:13px;" onclick="refreshExchangeRates(true)">↻ Mettre à jour les taux maintenant</button>
+        <button class="btn btn-primary" style="width:100%;margin-top:7px;padding:8px;" onclick="refreshExchangeRates(true)">↻ Mettre à jour les taux maintenant</button>
         <details class="manual-rates">
           <summary>Corriger les taux à la main</summary>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px;">
@@ -3737,7 +3741,7 @@
         const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
         await navigator.serviceWorker.ready;
         if ('caches' in window) {
-          const cache = await caches.open('voyage-2027-offline-v14');
+          const cache = await caches.open('voyage-2027-offline-v15');
           const resp = await fetch(location.href, { cache: 'no-store' });
           if (resp.ok) {
             await cache.put(location.href, resp.clone());
