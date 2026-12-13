@@ -808,6 +808,13 @@
       lgk_spice: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
       lgk_alun: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80',
       lgk_yuan: 'https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=80',
+      lgk_underwater: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Entrance_to_Underwater_World%2C_Langkawi.jpg/960px-Entrance_to_Underwater_World%2C_Langkawi.jpg',
+      lgk_tengah: 'https://www.expatgo.com/wp-content/uploads/2026/01/Pantai-Tengah-scaled.jpg',
+      lgk_cenangmall: 'https://naturallylangkawi.my/wp-content/uploads/2016/02/Cenang_Mall_Cover.jpg',
+      lgk_buffalo: 'https://twork-prod.s3.amazonaws.com/places/1813/community-images/1483/responsive-images/rq0zKudWSEiKMM9xT6PPmjKhyXvXNdut___medium_1200_800.webp',
+      lgk_pelangispa: 'https://image-tc.galaxy.tf/wijpeg-cgi8kvgmxwyctil4k01h5talw/aerial-view-of-pelangi-beach-resort-spa-langkawi_standard.jpg?crop=91%2C0%2C1415%2C1061',
+      lgk_kfc: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=80',
+      lgk_mcdo: 'https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=800&q=80',
       lp_b1: 'https://www.thelostpassport.com/wp-content/uploads/2016/12/Pattaya-Beach-Koh-Lipe.jpg',
       lp_b2: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Koh_Lipe_Thailand._Koh_Lipe_Beach_Resort%2C_Koh_Lipe_Island_02.jpg/960px-Koh_Lipe_Thailand._Koh_Lipe_Beach_Resort%2C_Koh_Lipe_Island_02.jpg',
       lp_b3: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Koh_Lipe_%28island%29%2C_Bronze_tropical_sunset%2C_Thailand.jpg/960px-Koh_Lipe_%28island%29%2C_Bronze_tropical_sunset%2C_Thailand.jpg',
@@ -1268,11 +1275,11 @@
         {
           id: 'lgk_cenang',
           distance: '0 min (Devant l’hôtel)',
-          name: 'Plage de Pantai Cenang & Couchers de Soleil',
-          price: 'Gratuit • Transats & sports nautiques en option',
-          desc: 'Longue plage de sable fin bordée de cocotiers juste devant le Pelangi Beach Resort, orientée plein ouest.',
+          name: 'Plage de Pantai Cenang, extrémité nord (devant l’hôtel)',
+          price: 'Gratuit • Transats 20–40 RM en option',
+          desc: 'Extrémité nord de la plage de 2 km, la plus calme, juste devant le Pelangi Beach Resort. Sable fin, cocotiers, orientation plein ouest : le vrai programme du sas de repos, matin quasi désert et coucher de soleil vers 19h20 en janvier.',
           secrets: 'À marée basse en fin d’après-midi, le sable humide agit comme un miroir géant reflétant les couleurs orange et rose du ciel.',
-          tips: 'Restez sur la plage jusqu’à 19h30 pour profiter des meilleures couleurs après le passage du soleil sous l’horizon.',
+          tips: '⚠️ Prudence méduses (incident grave en nov. 2025 à Cenang) : privilégier les piscines du resort, baignade en mer seulement après avoir demandé sur place si des méduses ont été signalées, éviter l’eau trouble après pluie et la baignade au crépuscule. Restez sur le sable jusqu’à 19h45 pour les couleurs après le coucher du soleil (~19h20).',
           mapQuery: 'Pantai Cenang Beach Langkawi'
         },
         {
@@ -1282,16 +1289,16 @@
           price: 'Cocktails & bières : 18–35 RM (~3,80–7,40 €) • Plats : 30–55 RM',
           desc: 'Bar-restaurant de plage décontracté aux touches jaunes vives, posé directement sur le sable de Pantai Cenang.',
           secrets: 'Poufs et tables basses installés directement sur la plage face au coucher du soleil, ambiance musicale chill.',
-          tips: 'Arrivez vers 18h15 pour avoir une table au premier rang face à la mer.',
+          tips: 'Y aller pour l’apéro sunset et le spectacle de feu (~20h), pas pour le dîner : avis mitigés sur la nourriture et musique parfois forte. Arrivez vers 18h15 pour une table au premier rang. Ouvert ~17h–1h, fermé le mardi (sans impact sur le séjour).',
           mapQuery: 'Yellow Beach Cafe Langkawi'
         },
         {
           id: 'lgk_kalut',
           distance: '10 min à pied sur la plage',
           name: 'Kalut Cafe and Bar (Poufs & Spectacle de Feu)',
-          price: 'Boissons : 15–30 RM (~3,20–6,30 €) • Spectacle gratuit',
+          price: 'Bières dès ~12 RM • Burgers dès ~42 RM • Spectacle gratuit • Tous les jours ~12h–minuit',
           desc: 'Spot très populaire en bout de plage avec coussins géants sur le sable et jongleurs de feu en soirée.',
-          secrets: 'Les spectacles de feu commencent généralement vers 20h30–21h00 directement sur le sable.',
+          secrets: 'Spectacles de feu vers 19h30 puis ~21h00 directement sur le sable (garder ses distances). Happy hour 17h–18h.',
           tips: 'Idéal pour prolonger la soirée en marchant le long de l’eau depuis l’hôtel.',
           mapQuery: 'Kalut Cafe and Bar Langkawi'
         }
@@ -1299,19 +1306,19 @@
       restos: [
         {
           id: 'lgk_orkid',
-          distance: '5 min à pied de l’hôtel',
-          name: 'Orkid Ria Seafood Restaurant',
+          distance: '~30 min à pied (Pantai Tengah, hors cadre pédestre)',
+          name: 'Orkid Ria Seafood Restaurant (Pantai Tengah)',
           price: 'Plats : 25–55 RM • Poissons & fruits de mer au poids (env. 15–25 €/pers)',
-          desc: 'Institution historique de Pantai Cenang réputée pour ses fruits de mer ultra-frais préparés à la minute.',
+          desc: 'Institution de fruits de mer ultra-frais, déménagée en janvier 2025 à Pantai Tengah (Lot 418, Jalan Pantai Tengah), à ~2,3 km / 30 min à pied du Pelangi : hors cadre pédestre du sas de repos, Grab conseillé si l’envie est forte.',
           secrets: 'Demandez les crevettes tigrées au beurre et à l’ail ("Butter Prawns") ou le bar vapeur citron-gingembre.',
           tips: 'Faites toujours peser et confirmer le prix total du poisson ou homard avant cuisson.',
-          mapQuery: 'Orkid Ria Seafood Restaurant Langkawi'
+          mapQuery: 'Orkid Ria Seafood Restaurant Pantai Tengah Langkawi'
         },
         {
           id: 'lgk_yasmin',
-          distance: '7 min à pied de l’hôtel',
+          distance: '8–10 min à pied de l’hôtel',
           name: 'Yasmin Syrian Restaurant',
-          price: 'Mezzés & grillades : 20–45 RM (~4,20–9,50 €)',
+          price: 'Mezzés & grillades : 20–45 RM (~4,20–9,50 €) • Tous les jours 12h–minuit',
           desc: 'Excellent restaurant syrien et libanais très apprécié sur l’avenue principale de Pantai Cenang.',
           secrets: 'Pain pita gonflé sorti du four à bois minute, houmous crémeux et brochettes d’agneau marinées.',
           tips: 'Portions généreuses et service rapide.',
@@ -1319,13 +1326,45 @@
         },
         {
           id: 'lgk_spice',
-          distance: '12 min à pied (ou 3 min Grab)',
+          distance: '~20 min à pied (ou 5 min Grab)',
           name: 'The Cliff Restaurant & Bar',
-          price: 'Plats : 55–110 RM (~11,50–23 €)',
+          price: 'Dîner 2 plats + boisson : ~180–300 RM/pers • Tous les jours 12h30–22h',
           desc: 'Restaurant élégant perché sur un promontoire rocheux à l’extrémité sud de Pantai Cenang avec vue panoramique sur la baie.',
           secrets: 'Tables en terrasse au-dessus des vagues avec vue spectaculaire au coucher du soleil.',
-          tips: 'Réservation conseillée le jour même pour une table en bordure de terrasse.',
+          tips: 'Réserver la table en bordure de terrasse pour le coucher de soleil. Le dîner « beau lieu » du séjour.',
           mapQuery: 'The Cliff Restaurant Langkawi'
+        },
+        {
+          id: 'lgk_buffalo',
+          distance: '~8 min à pied au nord de l’hôtel',
+          name: 'Smiling Buffalo Café (brunch jardin tropical)',
+          price: 'Brunch & café de spécialité • Tous les jours 8h–17h',
+          desc: 'Café-brunch dans le jardin tropical de la propriété Panji Panji, 965 Jalan Pantai Cenang. Café de spécialité (V60, Aeropress), pancakes, œufs Bénédicte. Le brunch du sas de repos.',
+          secrets: 'Ambiance jardin très calme, à deux pas de la plage mais loin de l’agitation. Avis récents positifs ; service parfois lent, y aller sans se presser.',
+          tips: 'Matin ou déjeuner léger. Ferme à 17h : pas une adresse du soir.',
+          mapQuery: 'Smiling Buffalo Cafe Langkawi'
+        },
+        {
+          id: 'lgk_kfc',
+          distance: '~15 min à pied de l’hôtel (Cenang Mall)',
+          name: 'KFC Cenang Mall — ouvert tard 🌙',
+          price: 'Fast-food • Tous les jours 10h00–02h00 du matin',
+          desc: 'Le fast-food le plus tardif du quartier, dans le Cenang Mall sur Jalan Pantai Cenang. Plan de secours du premier soir (arrivée hôtel ~20h15) ou d’une petite faim nocturne.',
+          secrets: 'Ouvert jusqu’à 2h du matin tous les jours, largement après l’arrivée du vol du 15 janvier.',
+          tips: 'À pied par Jalan Pantai Cenang, ou 5 min en Grab si fatigue des vols.',
+          lateNight: true,
+          mapQuery: 'KFC Cenang Mall Langkawi'
+        },
+        {
+          id: 'lgk_mcdo',
+          distance: '~20 min à pied de l’hôtel (secteur Underwater World)',
+          name: 'McDonald’s Underwater World — ouvert tard 🌙',
+          price: 'Fast-food • Tous les jours 9h00–01h00 du matin',
+          desc: 'McDonald’s à côté de l’aquarium Underwater World, au sud de Pantai Cenang. Ouvert jusqu’à 1h du matin : autre plan de secours du premier soir.',
+          secrets: 'Même secteur que l’aquarium et The Cliff : combinable avec une visite en fin de journée.',
+          tips: 'Plus loin que le KFC à pied ; Grab 5 min si c’est juste pour manger tard.',
+          lateNight: true,
+          mapQuery: 'McDonald\'s Underwater World Langkawi'
         }
       ],
       spas: [
@@ -1333,10 +1372,10 @@
           id: 'lgk_alun',
           distance: '6 min à pied de l’hôtel',
           name: 'Alun-Alun Spa (Pantai Cenang)',
-          price: 'Massage traditionnel 60 min : ~110–140 RM (~23–29 €)',
+          price: 'Wave Massage 160 RM/h • Sound Bliss 180 RM/h (tarifs officiels) • Lun–jeu 12h–22h, ven–dim 12h–23h',
           desc: 'Spa balinais et malaisien réputé pour le sérieux de ses praticiennes et son atmosphère zen apaisante.',
           secrets: 'Le massage traditionnel malaisien ("Urut Melayu") est idéal pour récupérer du long vol depuis Genève.',
-          tips: 'Passer réserver son créneau en fin de matinée pour la fin d’après-midi.',
+          tips: 'Réservation WhatsApp conseillée le week-end. Salle privée/couple, bain de pieds, thé au gingembre.',
           mapQuery: 'Alun Alun Spa Pantai Cenang Langkawi'
         },
         {
@@ -1348,6 +1387,48 @@
           secrets: 'Excellent rapport qualité-prix et accueil sans rendez-vous la plupart du temps.',
           tips: 'Privilégiez le créneau 15h00–17h00 pendant les heures les plus chaudes.',
           mapQuery: 'Yuan Spa Langkawi'
+        },
+        {
+          id: 'lgk_pelangispa',
+          distance: '0 min (dans l’hôtel)',
+          name: 'Pelangi Spa (dans l’hôtel)',
+          price: 'Massages malaisiens traditionnels • Prix resort • Tous les jours ~10h–22h',
+          desc: 'Spa du Pelangi Beach Resort, cadre zen dans les jardins de l’hôtel. L’option zéro déplacement, parfaite le soir de l’arrivée ou avant le ferry.',
+          secrets: 'Réserver dès l’arrivée pour le lendemain : les créneaux de fin d’après-midi partent vite le week-end.',
+          tips: 'Plus cher qu’Alun-Alun, mais aucun trajet après 3 vols.',
+          mapQuery: 'Pelangi Beach Resort Spa Langkawi'
+        }
+      ],
+      visites: [
+        {
+          id: 'lgk_underwater',
+          distance: '~20 min à pied au sud (5 min Grab)',
+          name: 'Underwater World Langkawi (aquarium)',
+          price: 'Adulte non-malaisien : 62 RM au guichet, 59 RM en ligne • Tous les jours 10h–18h',
+          desc: 'Grand aquarium couvert au sud de Pantai Cenang : manchots africains et gorfous, tunnel marin, raies, loutres, otaries, volière forêt tropicale. Le seul vrai « lieu à visiter » à pied, idéal aux heures chaudes ou si pluie.',
+          secrets: 'Viser les nourrissages : manchots africains 11h et 14h45, gorfous 11h15 et 15h, raies 12h, tunnel 15h30, loutres 11h45 et 16h15. Arriver avant 14h45 enchaîne manchots + tunnel.',
+          tips: 'Plat et direct par Jalan Pantai Cenang ; Grab 5 min si fatigue. Billet en ligne officiel un peu moins cher.',
+          mapQuery: 'Underwater World Langkawi'
+        },
+        {
+          id: 'lgk_tengah',
+          distance: '~20–25 min à pied par la route',
+          name: 'Balade vers Pantai Tengah',
+          price: 'Gratuit',
+          desc: 'Plage voisine au sud, plus calme et moins commerciale que Cenang, couchers de soleil réputés et rochers noirs au sud. À faire en balade d’observation seulement si envie de marcher : sinon le sunset devant l’hôtel suffit.',
+          secrets: 'Le promontoire rocheux et l’aquarium empêchent de suivre le rivage : on passe par la route. Baignade déconseillée (méduses, pente, propreté inégale au nord).',
+          tips: 'Retour de nuit par la route : lampe du téléphone. Redondant avec Cenang, d’où optionnel.',
+          mapQuery: 'Pantai Tengah Langkawi'
+        },
+        {
+          id: 'lgk_cenangmall',
+          distance: '~15 min à pied de l’hôtel',
+          name: 'Cenang Mall (duty-free, appoint pratique)',
+          price: 'Accès libre • Journée et soirée (horaires à vérifier sur place)',
+          desc: 'Petit centre commercial sur 2 niveaux : boutiques duty-free (chocolats, alcools, parfums), supermarché, pharmacie, restauration dont le KFC ouvert jusqu’à 2h. Pas un lieu de charme, un appoint pratique.',
+          secrets: 'Langkawi est une île hors taxes : duty-free intéressant avant Koh Lipe, en gardant un œil sur les franchises douanières ensuite (Thaïlande puis retour).',
+          tips: 'Climatisation aux heures chaudes et courses pratiques. Note moyenne faible : ne pas en faire une sortie.',
+          mapQuery: 'Cenang Mall Langkawi'
         }
       ]
     };
@@ -2382,11 +2463,11 @@
         }).join('') + `</div>`;
       };
 
-      renderCards(LANGKAWI_DATA.sunset, 'lgk-view-sunset');
+      renderCards([...LANGKAWI_DATA.visites, ...LANGKAWI_DATA.sunset], 'lgk-view-sunset');
       renderCards(LANGKAWI_DATA.restos, 'lgk-view-restos');
       renderCards(LANGKAWI_DATA.spas, 'lgk-view-spas');
 
-      const allLGK = [...LANGKAWI_DATA.sunset, ...LANGKAWI_DATA.restos, ...LANGKAWI_DATA.spas];
+      const allLGK = [...LANGKAWI_DATA.sunset, ...LANGKAWI_DATA.restos, ...LANGKAWI_DATA.spas, ...LANGKAWI_DATA.visites];
       const favList = allLGK.filter(x => appData.lgkFavorites.includes(x.id));
       renderCards(favList, 'lgk-view-favs');
     }
@@ -2594,7 +2675,10 @@
       mall_suria: ['Journée / soirée', 'Recommandé', 'Sans réservation', 'Vérifié 12/2026 : accès libre, tous les jours 10h–22h. Billetterie Petronas au sous-sol.'],
       mall_berjaya: ['Journée', 'Optionnel', 'Sans réservation', 'Accès libre. Horaires : généralement 10h–22h, à vérifier.'],
       mall_bukit: ['Journée / soirée', 'Optionnel', 'Sans réservation', 'Accès libre. Horaires : généralement 10h–22h, à vérifier. Food-court Lot 10 Hutong au sous-sol.'],
-      lgk_cenang: ['Fin d’après-midi / coucher de soleil', 'Incontournable', 'Sans réservation', 'Gratuit, devant l’hôtel. Coucher de soleil vers 19h20 en janvier.', '1h à la journée'],
+      lgk_cenang: ['Matin tôt / coucher de soleil', 'Incontournable', 'Sans réservation', 'Gratuit, devant l’hôtel, extrémité nord la plus calme. Coucher de soleil vers 19h20 en janvier, spectacles de feu des bars ensuite. ⚠️ Prudence méduses : piscines du resort, mer seulement après info du jour sur place, pas de baignade au crépuscule ni en eau trouble.', '1h à la journée'],
+      lgk_underwater: ['Fin de matinée / début d’après-midi', 'Recommandé', 'Sans réservation (en ligne -3 RM)', 'Vérifié 12/2026 : 62 RM au guichet, 59 RM en ligne (adulte non-malaisien). Tous les jours 10h–18h. Nourrissages : manchots 14h45, tunnel 15h30, loutres 16h15.', '1h30–2h'],
+      lgk_tengah: ['Coucher de soleil', 'Optionnel', 'Sans réservation', 'Gratuit. ~20–25 min à pied par la route. Baignade déconseillée (méduses) : balade et sunset seulement, lampe pour le retour.', '1h30'],
+      lgk_cenangmall: ['Journée (au frais)', 'Optionnel', 'Sans réservation', 'Accès libre, journée et soirée (horaires exacts à vérifier sur place). Duty-free de Langkawi : attention aux franchises douanières ensuite.', '45 min'],
       lp_b1: ['Journée', 'Incontournable', 'Sans réservation', 'Gratuit, plage de l’hôtel. Départs des longtails et du ferry Bundhaya.', '1h à la journée'],
       lp_b2: ['Matin', 'Incontournable', 'Sans réservation', 'Gratuit. Snorkeling libre depuis le bord, récif vers Koh Usen.', 'Demi-journée'],
       lp_b3: ['Coucher de soleil', 'Recommandé', 'Sans réservation', 'Gratuit, ~15 min à pied. Lampe pour le retour de nuit.', '1h30'],
@@ -2616,9 +2700,8 @@
 
     function getEnviesPlaces() {
       const kl = [...KL_ATTRACTIONS, ...KL_SHOPPING].map(x => ({ ...x, dest: 'kl', quartier: x.quarter }));
-      const lgk = LANGKAWI_DATA.sunset
-        .filter(x => x.id === 'lgk_cenang')
-        .map(x => ({ ...x, dest: 'langkawi', quartier: 'Pantai Cenang' }));
+      const lgk = [...LANGKAWI_DATA.sunset.filter(x => x.id === 'lgk_cenang'), ...LANGKAWI_DATA.visites]
+        .map(x => ({ ...x, dest: 'langkawi', quartier: x.id === 'lgk_tengah' ? 'Pantai Tengah' : 'Pantai Cenang' }));
       const lipe = LIPE_PLACES
         .filter(x => ['Plage', 'Excursion', 'Snorkeling'].includes(x.cat) || x.id === 'lp_r1')
         .map(x => ({ ...x, dest: 'lipe', quartier: x.id === 'lp_r1' ? 'Centre de l’île' : x.cat }));
@@ -2752,9 +2835,12 @@
       kl_merdeka118:[3.1412,101.7007], kl_islamic:[3.1417,101.6919], kl_masjid:[3.1419,101.6913],
       kl_birdpark:[3.1432,101.6883], kl_theanhou:[3.1217,101.6878], kl_brickfields:[3.1300,101.6869],
       kl_batu:[3.2379,101.6840],
-      hotel_pelangi:[6.2886,99.7278], lgk_cenang:[6.2880,99.7265], lgk_yellow:[6.2925,99.7248],
-      lgk_kalut:[6.2965,99.7225], lgk_orkid:[6.2915,99.7285], lgk_yasmin:[6.2930,99.7290],
-      lgk_spice:[6.2830,99.7285], lgk_alun:[6.2920,99.7295], lgk_yuan:[6.2940,99.7300],
+      hotel_pelangi:[6.2975,99.7225], lgk_cenang:[6.2965,99.7215], lgk_yellow:[6.2925,99.7248],
+      lgk_kalut:[6.2890,99.7240], lgk_orkid:[6.2750,99.7260], lgk_yasmin:[6.2920,99.7260],
+      lgk_spice:[6.2830,99.7285], lgk_alun:[6.2935,99.7265], lgk_yuan:[6.2940,99.7270],
+      lgk_underwater:[6.2867,99.7297], lgk_tengah:[6.2780,99.7240], lgk_cenangmall:[6.2906,99.7279],
+      lgk_buffalo:[6.3010,99.7240], lgk_pelangispa:[6.2975,99.7228], lgk_kfc:[6.2906,99.7279],
+      lgk_mcdo:[6.2867,99.7297],
       hotel_ananya:[6.4878,99.3058], lp_b1:[6.4875,99.3065], lp_b2:[6.4925,99.3125],
       lp_b3:[6.4935,99.3015], lp_i1:[6.5030,99.3110], lp_i2:[6.4990,99.3040],
       lp_i3:[6.5060,99.2880], lp_i4:[6.4950,99.2860], lp_i5:[6.5120,99.2830],
@@ -2766,8 +2852,8 @@
     function nowAllPlaces() {
       const envies = getEnviesPlaces();
       const extra = [
-        ...LANGKAWI_DATA.sunset, ...LANGKAWI_DATA.restos, ...LANGKAWI_DATA.spas
-      ].map(x => ({ ...x, dest: 'langkawi', quartier: 'Pantai Cenang' }));
+        ...LANGKAWI_DATA.sunset, ...LANGKAWI_DATA.restos, ...LANGKAWI_DATA.spas, ...LANGKAWI_DATA.visites
+      ].map(x => ({ ...x, dest: 'langkawi', quartier: x.id === 'lgk_tengah' || x.id === 'lgk_orkid' ? 'Pantai Tengah' : 'Pantai Cenang' }));
       const lipeExtra = LIPE_PLACES.map(x => ({ ...x, dest: 'lipe', quartier: x.cat }));
       const byId = {};
       [...Object.values(NOW_HOTELS), ...envies, ...extra, ...lipeExtra].forEach(x => { if (!byId[x.id]) byId[x.id] = x; });
@@ -2858,14 +2944,15 @@
       if (dest === 'langkawi') list = [...LANGKAWI_DATA.restos, ...LANGKAWI_DATA.sunset.filter(x => x.id !== 'lgk_cenang')]
         .map(x => nowPlace(x.id));
       if (dest === 'lipe') list = LIPE_PLACES.filter(x => x.cat === 'Resto').map(x => nowPlace(x.id));
+      const lateBonus = x => (x.lateNight && new Date().getHours() >= 19) ? 0.6 : 0;
       return list.filter(Boolean).filter(x => x.id !== cur.id)
-        .sort((a, b) => (nowDistanceKm(cur.id, a.id) ?? 9) - (nowDistanceKm(cur.id, b.id) ?? 9));
+        .sort((a, b) => ((nowDistanceKm(cur.id, a.id) ?? 9) - lateBonus(a)) - ((nowDistanceKm(cur.id, b.id) ?? 9) - lateBonus(b)));
     }
     function nowRestPlaces() {
       const dest = nowDest(), cur = nowCurrent();
       let ids = [];
       if (dest === 'kl') ids = ['kl_klccpark', 'kl_ecopark', 'mall_suria', 'mall_trx', 'kl_birdpark'];
-      if (dest === 'langkawi') ids = ['lgk_cenang', 'lgk_yellow', 'lgk_kalut', 'lgk_alun', 'lgk_yuan'];
+      if (dest === 'langkawi') ids = ['lgk_cenang', 'lgk_yellow', 'lgk_kalut', 'lgk_alun', 'lgk_pelangispa', 'lgk_buffalo', 'lgk_yuan'];
       if (dest === 'lipe') ids = ['lp_b1', 'lp_b2', 'lp_b3', 'lp_r3', 'lp_s1'];
       return ids.map(nowPlace).filter(Boolean).filter(x => x.id !== cur.id)
         .sort((a, b) => (nowDistanceKm(cur.id, a.id) ?? 9) - (nowDistanceKm(cur.id, b.id) ?? 9));
@@ -2941,12 +3028,13 @@
         const km = nowDistanceKm(cur.id, x.id);
         const meta = ENVIES_META[x.id] || [];
         const photo = getPlacePhotoUrl(x.id);
-        const badges = `<span class="now-badge">${nowDistLabel(km)}</span>${meta[0] ? `<span class="now-badge">🕐 ${meta[0]}</span>` : ''}${x.duration ? `<span class="now-badge">⏱️ ${x.duration}</span>` : ''}`;
+        const lateBadge = (x.lateNight && new Date().getHours() >= 19) ? `<span class="now-badge">🌙 Ouvert tard</span>` : '';
+        const badges = `<span class="now-badge">${nowDistLabel(km)}</span>${lateBadge}${meta[0] ? `<span class="now-badge">🕐 ${meta[0]}</span>` : ''}${x.duration ? `<span class="now-badge">⏱️ ${x.duration}</span>` : ''}`;
         if (hero) return `<div class="now-hero" onclick="nowGo('transport','${x.id}')">
           ${photo ? `<img src="${photo}" alt="${x.name}" loading="lazy" onerror="this.style.display='none'">` : ''}
           <div class="cap"><b>${x.name}</b><span>${x.quartier || ''}</span><br>${badges}</div></div>`;
         return `<div class="now-card" onclick="nowGo('transport','${x.id}')"><b>${x.name}</b>
-          <span>${x.quartier || ''} · ${nowDistLabel(km)}${meta[0] ? ' · 🕐 ' + meta[0] : ''}</span></div>`;
+          <span>${x.quartier || ''} · ${nowDistLabel(km)}${lateBadge ? ' · 🌙 ouvert tard' : ''}${meta[0] ? ' · 🕐 ' + meta[0] : ''}</span></div>`;
       };
 
       if (nowScreen === 'home') {
@@ -3035,7 +3123,7 @@
       let item = null;
       if (type === 'kl') item = KL_ATTRACTIONS.find(x => x.id === id);
       else if (type === 'mall') item = KL_SHOPPING.find(x => x.id === id);
-      else if (type === 'lgk') item = [...LANGKAWI_DATA.sunset, ...LANGKAWI_DATA.restos, ...LANGKAWI_DATA.spas].find(x => x.id === id);
+      else if (type === 'lgk') item = [...LANGKAWI_DATA.sunset, ...LANGKAWI_DATA.restos, ...LANGKAWI_DATA.spas, ...LANGKAWI_DATA.visites].find(x => x.id === id);
       else if (type === 'lipe') item = LIPE_PLACES.find(x => x.id === id);
       if (!item) return;
 
