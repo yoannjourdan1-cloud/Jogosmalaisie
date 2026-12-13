@@ -585,6 +585,12 @@
     .conv-chips{display:flex;gap:7px;flex-wrap:wrap;margin:4px 0 14px}.conv-chip{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#f5f1ea;border-radius:999px;padding:9px 13px;font-family:inherit;font-weight:800;cursor:pointer}
     .rate-status{font-size:.8rem;line-height:1.55;color:rgba(245,241,234,.78);background:rgba(13,43,46,.42);border-radius:14px;padding:11px 12px;margin-top:12px}
     .settings-note{font-size:.8rem;color:rgba(245,241,234,.66);line-height:1.55}
+    /* Fiche détaillée : même thème sombre que le reste (avant : feuille
+       blanche héritée de l'ancien thème clair, texte crème invisible). */
+    .modal-sheet{background:linear-gradient(165deg,#123a3a,#1a4a44);color:#f5f1ea;border:1px solid rgba(255,255,255,.12)}
+    .modal-content a{color:#e8c07a;font-weight:700}
+    .info-block{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);color:#f5f1ea}
+    .info-block-title{color:#e8c07a}
     details.manual-rates{margin-top:12px}details.manual-rates summary{cursor:pointer;font-weight:800;color:#e8c07a;font-size:.84rem}
     .hidden { display: none !important; }
   </style>
@@ -847,7 +853,9 @@
       kl_chocha: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
       kl_atm: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
       kl_laundry: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
-      kl_pratique: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80'
+      kl_pratique: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+      lp_atm: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+      lp_laundry: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80'
     };
 
     const cachedBlobs = {};
@@ -2189,13 +2197,84 @@
       window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query), '_blank');
     }
 
+    // =========================================================================
+    // NAVIGATION PAR HISTORIQUE (bouton retour Android)
+    // Chaque écran ouvert pousse un état ; le retour système (popstate)
+    // revient à l'écran précédent dans l'appli au lieu de la fermer.
+    // Seul le retour depuis l'écran racine peut fermer l'appli.
+    // =========================================================================
+    let navStack = [{ v: 'tab', tab: 'sejour' }];
+    let navIndex = 0;
+    let navRestoring = false;   // vrai pendant l'application d'un état (popstate)
+    let navSuppress = 0;        // >0 : appels internes, pas de nouvel état
+    function navPush(state) {
+      if (navRestoring || navSuppress > 0) return;
+      if (JSON.stringify(navStack[navIndex]) === JSON.stringify(state)) return;
+      navStack.length = navIndex + 1;
+      navStack.push(state);
+      navIndex++;
+      try { history.pushState({ depth: navIndex }, ''); } catch (e) {}
+    }
+    function navReplaceTop(state) {
+      navStack[navIndex] = state;
+    }
+    function navInternal(fn) {
+      navSuppress++;
+      try { return fn(); } finally { navSuppress--; }
+    }
+    // Boutons retour visibles : même comportement que le retour système.
+    function navBack() {
+      if (navIndex > 0) { history.back(); return true; }
+      return false;
+    }
+    function navApply(state) {
+      if (!state) state = { v: 'tab', tab: 'sejour' };
+      navRestoring = true;
+      try {
+        if (state.v !== 'modal') closeDetailModalInternal();
+        if (state.v === 'tab') {
+          switchTab(state.tab);
+        } else if (state.v === 'destination') {
+          openDestination(state.dest);
+        } else if (state.v === 'visites') {
+          if (state.dest) { appData.now.dest = state.dest; saveAppState(); }
+          switchTab('visites');
+          if (state.mode === 'home') showVisitesHome();
+          else if (state.mode === 'pratique') renderPratique();
+          else {
+            openVisitesMode(state.mode);
+            if (state.nowScreen) { nowScreen = state.nowScreen; nowTargetId = state.targetId || null; renderNow(); }
+          }
+        } else if (state.v === 'envies') {
+          enviesDestFilter = state.destFilter || 'all';
+          enviesThemeFilter = state.themeFilter || 'all';
+          enviesOnlyWanted = !!state.onlyWanted;
+          switchTab('envies');
+        } else if (state.v === 'modal') {
+          if (state.kind === 'logistique') openLogistiqueDetail(state.logKind, state.id);
+          else openDetailModal(state.id, state.type || 'any');
+        }
+      } finally { navRestoring = false; }
+    }
+    window.addEventListener('popstate', e => {
+      const depth = (e.state && typeof e.state.depth === 'number') ? e.state.depth : 0;
+      navIndex = Math.min(depth, navStack.length - 1);
+      navApply(navStack[navIndex]);
+    });
+    try { history.replaceState({ depth: 0 }, ''); } catch (e) {}
+
     function switchTab(tab) {
+      navPush({ v: 'tab', tab });
       currentTab = tab;
       ['sejour', 'visites', 'envies', 'reglages'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
         document.getElementById('nav-' + t).classList.toggle('active', t === tab);
       });
-      if (tab === 'sejour') renderSejour();
+      if (tab === 'sejour') {
+        document.getElementById('destination-page').classList.add('hidden');
+        document.getElementById('sejour-home').classList.remove('hidden');
+        renderSejour();
+      }
       if (tab === 'visites') showVisitesHome();
       if (tab === 'envies') renderEnvies();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2203,11 +2282,11 @@
 
     // Compatibilité avec les anciens appels internes, sans anciens écrans.
     function switchDest(dest) {
-      if (dest === 'now') { switchTab('visites'); openVisitesMode('now'); return; }
-      if (dest === 'envies') { switchTab('envies'); return; }
+      if (dest === 'now') { navInternal(() => switchTab('visites')); openVisitesMode('now'); return; }
+      if (dest === 'envies') { goEnvies(enviesDestFilter); return; }
       if (['kl', 'langkawi', 'lipe'].includes(dest)) openDestination(dest);
     }
-    function switchKLSub(sub) { setNowDest('kl'); switchTab('visites'); openVisitesMode(sub === 'adresses' ? 'pratique' : 'now'); }
+    function switchKLSub(sub) { setNowDest('kl'); navInternal(() => switchTab('visites')); openVisitesMode(sub === 'adresses' ? 'pratique' : 'now'); }
     function switchLGKSub() { setNowDest('langkawi'); switchTab('visites'); }
     function switchLipeSub() { setNowDest('lipe'); switchTab('visites'); }
 
@@ -2268,8 +2347,9 @@
     }
     function openDestination(dest) {
       const d = DESTINATIONS.find(x => x.id === dest) || DESTINATIONS[0];
+      navPush({ v: 'destination', dest: d.id });
       appData.now.dest = d.id; saveAppState();
-      switchTab('sejour');
+      navInternal(() => switchTab('sejour'));
       document.getElementById('sejour-home').classList.add('hidden');
       const page = document.getElementById('destination-page');
       page.classList.remove('hidden');
@@ -2291,13 +2371,23 @@
       window.scrollTo({top:0,behavior:'smooth'});
     }
     function closeDestination() {
+      if (navBack()) return;
       document.getElementById('destination-page').classList.add('hidden');
       document.getElementById('sejour-home').classList.remove('hidden');
       renderSejour(); window.scrollTo({top:0,behavior:'smooth'});
     }
-    function goVisites(dest, mode) { appData.now.dest = dest; saveAppState(); switchTab('visites'); openVisitesMode(mode); }
-    function goEnvies(dest) { enviesDestFilter = dest; switchTab('envies'); }
+    function goVisites(dest, mode) {
+      appData.now.dest = dest; saveAppState();
+      navInternal(() => switchTab('visites'));
+      openVisitesMode(mode);
+    }
+    function goEnvies(dest) {
+      enviesDestFilter = dest;
+      navPush({ v: 'envies', destFilter: enviesDestFilter, themeFilter: enviesThemeFilter, onlyWanted: enviesOnlyWanted });
+      navInternal(() => switchTab('envies'));
+    }
     function openLogistiqueDetail(kind, id) {
+      navPush({ v: 'modal', kind: 'logistique', logKind: kind, id });
       const idx = LOGISTIQUE.findIndex(x => x[1] === id);
       const next = idx >= 0 && LOGISTIQUE[idx + 1] ? LOGISTIQUE[idx + 1][2] : 'Fin du séjour';
       const [price, cancel] = LOGISTIQUE_EXTRA[id] || ['Voir réservation','Voir conditions'];
@@ -2352,6 +2442,7 @@
       renderVisitesHome();
     }
     function openVisitesMode(mode) {
+      navPush({ v: 'visites', mode, dest: nowDest(), nowScreen: mode === 'now' ? 'home' : mode });
       if (mode === 'pratique') { renderPratique(); return; }
       document.getElementById('visites-home').classList.add('hidden');
       document.getElementById('visites-pratique').classList.add('hidden');
@@ -2369,7 +2460,7 @@
       document.getElementById('visites-now').classList.add('hidden');
       const box = document.getElementById('visites-pratique');
       box.classList.remove('hidden');
-      box.innerHTML = `<button class="back-btn" onclick="showVisitesHome()">‹ Visites</button>
+      box.innerHTML = `<button class="back-btn" onclick="if(!navBack()) showVisitesHome()">‹ Visites</button>
         <div class="kicker">Pratique</div><div class="page-title">${NOW_DEST_LABEL[dest]}</div>
         <div class="page-sub">DAB, laundry, transports et repères utiles, sans fouiller.</div>
         ${items.map(x => `<button class="menu-big" onclick="openDetailModal('${x.id}','any')">${x.name}<small>${x.price}</small></button>`).join('')}
@@ -2608,7 +2699,8 @@
     function openRouteTo(destId) {
       const place = nowPlace(destId);
       if (place) { appData.now.dest = place.dest; saveAppState(); }
-      switchTab('visites'); openVisitesMode('now'); nowGo('transport', destId);
+      navInternal(() => { switchTab('visites'); openVisitesMode('now'); });
+      nowGo('transport', destId);
     }
     function populateKLRouteSelects() {}
     function swapKLRoute() {}
@@ -2835,11 +2927,16 @@
       renderEnvies(); renderSejour();
     }
 
-    function setEnviesFilter(dest) { enviesDestFilter = dest; renderEnvies(); }
-    function setEnviesTheme(theme) { enviesThemeFilter = theme; renderEnvies(); }
-    function toggleEnviesOnlyWanted() { enviesOnlyWanted = !enviesOnlyWanted; renderEnvies(); }
+    function navSyncEnviesState() {
+      const top = navStack[navIndex];
+      if (top && top.v === 'envies') navReplaceTop({ v: 'envies', destFilter: enviesDestFilter, themeFilter: enviesThemeFilter, onlyWanted: enviesOnlyWanted });
+    }
+    function setEnviesFilter(dest) { enviesDestFilter = dest; navSyncEnviesState(); renderEnvies(); }
+    function setEnviesTheme(theme) { enviesThemeFilter = theme; navSyncEnviesState(); renderEnvies(); }
+    function toggleEnviesOnlyWanted() { enviesOnlyWanted = !enviesOnlyWanted; navSyncEnviesState(); renderEnvies(); }
     function resetEnviesFilters() {
       enviesDestFilter = 'all'; enviesThemeFilter = 'all'; enviesOnlyWanted = false;
+      navSyncEnviesState();
       renderEnvies();
     }
 
@@ -3020,6 +3117,8 @@
       appData.now.dest = dest;
       appData.now.currentId = null;
       nowScreen = 'home';
+      const top = navStack[navIndex];
+      if (top && top.v === 'visites') navReplaceTop({ ...top, dest, nowScreen: 'home' });
       saveAppState(); renderNow();
     }
     function setNowCurrent(id) {
@@ -3029,6 +3128,7 @@
     function nowGo(screen, targetId) {
       nowScreen = screen;
       if (targetId) nowTargetId = targetId;
+      navPush({ v: 'visites', mode: screen === 'home' ? 'now' : screen, dest: nowDest(), nowScreen: screen, targetId: nowTargetId });
       renderNow();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -3166,6 +3266,7 @@
       saveAppState();
       showToast(`✓ ${to.name} : fait, bien joué`);
       nowScreen = 'home';
+      navReplaceTop({ v: 'visites', mode: 'now', dest: nowDest(), nowScreen: 'home' });
       renderEnvies(); renderSejour(); renderVisitesHome();
       renderNow();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3199,7 +3300,7 @@
       if (nowScreen === 'home') {
         const options = nowAllPlaces().filter(x => x.dest === dest)
           .map(x => `<option value="${x.id}" ${x.id === cur.id ? 'selected' : ''}>${x.name}</option>`).join('');
-        root.innerHTML = `<button class="now-back" onclick="showVisitesHome()">‹ Visites</button>` + head('Et maintenant ?', `Tu es : ${cur.name}`,
+        root.innerHTML = `<button class="now-back" onclick="if(!navBack()) showVisitesHome()">‹ Visites</button>` + head('Et maintenant ?', `Tu es : ${cur.name}`,
           `${NOW_DEST_LABEL[dest]} · ${hour} · ${remaining} envie${remaining > 1 ? 's' : ''} restante${remaining > 1 ? 's' : ''} ici. Choisir la suite :`) + `
           <div class="envies-filters">${ENVIES_DESTS.map(d =>
             `<button class="envies-chip ${dest === d.id ? 'active' : ''}" onclick="setNowDest('${d.id}')">${d.label}</button>`).join('')}</div>
@@ -3224,7 +3325,7 @@
             others.slice(0, 3).map((x, i) => propCard(x, i === 0)).join('') +
             `<button class="now-big" onclick="switchDest('envies')">✨ Cocher de nouvelles envies<small>Retour à « Mes envies »</small></button>`;
         }
-        root.innerHTML = `<button class="now-back" onclick="nowGo('home')">‹ Retour</button>` +
+        root.innerHTML = `<button class="now-back" onclick="if(!navBack()) nowGo('home')">‹ Retour</button>` +
           head('Continuer à visiter', `Depuis ${cur.name}`, 'Tes envies, triées par distance estimée et bon moment.') + body;
         return;
       }
@@ -3234,7 +3335,7 @@
         const q = encodeURIComponent(`restaurants near ${cur.mapQuery || cur.name}`);
         const qLocal = encodeURIComponent(`best local food near ${cur.mapQuery || cur.name}`);
         const local = nowFoodPlaces().map(x => propCard(x, false)).join('');
-        root.innerHTML = `<button class="now-back" onclick="nowGo('home')">‹ Retour</button>` +
+        root.innerHTML = `<button class="now-back" onclick="if(!navBack()) nowGo('home')">‹ Retour</button>` +
           head('Manger', `Autour de ${cur.name}`, online
             ? 'Recherche en ligne via Google Maps, plus les adresses de l’appli.'
             : 'Hors-ligne : adresses de l’appli uniquement, la recherche en ligne reviendra avec la connexion.') +
@@ -3246,7 +3347,7 @@
       }
 
       if (nowScreen === 'rest') {
-        root.innerHTML = `<button class="now-back" onclick="nowGo('home')">‹ Retour</button>` +
+        root.innerHTML = `<button class="now-back" onclick="if(!navBack()) nowGo('home')">‹ Retour</button>` +
           head('Me reposer', `Pause près de ${cur.name}`, 'Bar, parc, massage, café : triés par distance estimée.') +
           nowRestPlaces().slice(0, 5).map((x, i) => propCard(x, i === 0)).join('');
         return;
@@ -3257,7 +3358,7 @@
         const plan = nowTransportPlan(cur, to);
         const dirUrl = 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(cur.mapQuery || cur.name) +
           '&destination=' + encodeURIComponent(to.mapQuery || to.name);
-        root.innerHTML = `<button class="now-back" onclick="nowGo('home')">‹ Retour</button>` +
+        root.innerHTML = `<button class="now-back" onclick="if(!navBack()) nowGo('home')">‹ Retour</button>` +
           head('Transport', `${cur.name} → ${to.name}`, 'Étape suivante de ta journée · temps et prix estimés.') + `
           <div class="now-card" style="cursor:default;">
             <span class="now-pill">Conseillé</span>
@@ -3279,6 +3380,7 @@
     // 9. MODALE FICHE DÉTAILLÉE
     // =========================================================================
     function openDetailModal(id, type) {
+      navPush({ v: 'modal', kind: 'detail', id, type: type || 'any' });
       let item = null;
       if (type === 'kl') item = KL_ATTRACTIONS.find(x => x.id === id);
       else if (type === 'mall') item = KL_SHOPPING.find(x => x.id === id);
@@ -3330,15 +3432,20 @@
         </div>
 
         <div class="btn-group" style="margin-top:14px;">
-          ${isKL ? `<button class="btn btn-primary" onclick="closeDetailModal(); openRouteTo('${id}')">🧭 Y aller depuis ma position</button>` : ''}
+          ${isKL ? `<button class="btn btn-primary" onclick="closeDetailModalInternal(); openRouteTo('${id}')">🧭 Y aller depuis ma position</button>` : ''}
           <button class="btn" onclick="openMapsLink('${item.mapQuery.replace(/'/g, "\\'")}')">🗺️ Ouvrir dans Google Maps</button>
         </div>
       `;
       document.getElementById('detail-modal').classList.add('open');
     }
 
-    function closeDetailModal() {
+    function closeDetailModalInternal() {
       document.getElementById('detail-modal').classList.remove('open');
+    }
+    function closeDetailModal() {
+      const top = navStack[navIndex];
+      if (top && top.v === 'modal' && navBack()) return;
+      closeDetailModalInternal();
     }
 
     // =========================================================================
@@ -3510,7 +3617,7 @@
         const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
         await navigator.serviceWorker.ready;
         if ('caches' in window) {
-          const cache = await caches.open('voyage-2027-offline-v11');
+          const cache = await caches.open('voyage-2027-offline-v12');
           const resp = await fetch(location.href, { cache: 'no-store' });
           if (resp.ok) {
             await cache.put(location.href, resp.clone());
