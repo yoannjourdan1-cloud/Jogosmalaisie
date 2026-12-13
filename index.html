@@ -851,13 +851,13 @@
     const DEFAULT_DATA = {
       transports: [
         { id: 't1', type: 'flight', date: 'Jeu 14 Jan 2027', route: 'Genève (GVA) ➔ Doha (DOH)', dep: '15:25', arr: '23:25', company: 'Qatar Airways', ref: 'QR0100', notes: 'Escale Doha : 2h40. Bagages enregistrés jusqu’à KUL.' },
-        { id: 't2', type: 'flight', date: 'Ven 15 Jan 2027', route: 'Doha (DOH) ➔ Kuala Lumpur (KUL)', dep: '02:05', arr: '14:40', company: 'Qatar Airways', ref: 'QR0844', notes: 'Récupérer les bagages à KUL et passer l’immigration Malaisie (MDAC).' },
-        { id: 't3', type: 'flight', date: 'Ven 15 Jan 2027', route: 'Kuala Lumpur (KUL) ➔ Langkawi (LGK)', dep: '18:30', arr: '19:35', company: 'Malaysia Airlines', ref: 'MH1448', notes: 'Billet séparé : prévoir 3h50 de marge à KUL. Puis Grab (15 min) vers l’hôtel.' },
+        { id: 't2', type: 'flight', date: 'Ven 15 Jan 2027', route: 'Doha (DOH) ➔ Kuala Lumpur (KUL)', dep: '02:20', arr: '14:40', company: 'Qatar Airways', ref: 'QR852', notes: 'Escale Doha : 2h55. Récupérer les bagages à KUL et passer l’immigration Malaisie (MDAC).' },
+        { id: 't3', type: 'flight', date: 'Ven 15 Jan 2027', route: 'Kuala Lumpur (KUL) ➔ Langkawi (LGK)', dep: '18:25', arr: '19:30', company: 'Malaysia Airlines', ref: 'MH1450', notes: 'Billet séparé : 3h45 de marge à KUL. Horaire modifié par Malaysia Airlines en septembre 2026, accepté. Puis Grab (15 min) vers l’hôtel, arrivée vers 20:15.' },
         { id: 't4', type: 'ferry', date: 'Lun 18 Jan 2027', route: 'Langkawi (Kuah Jetty) ➔ Koh Lipe', dep: '09:30', arr: '10:00 (TH)', company: 'Bundhaya Speed Boat (12GO)', ref: 'AAUA1480', notes: 'Présence impérative à 07:30 au guichet immigration de Kuah Jetty. Décalage horaire -1h à Koh Lipe.' },
         { id: 't5', type: 'ferry', date: 'Ven 22 Jan 2027', route: 'Koh Lipe (Pattaya Beach) ➔ Langkawi', dep: '10:30 (TH)', arr: '13:00 (MY)', company: 'Bundhaya Speed Boat (12GO)', ref: 'AAUA1481', notes: 'Check-in immigration Thaïlande à 08:30 sur Pattaya Beach. Décalage +1h au retour.' },
-        { id: 't6', type: 'flight', date: 'Ven 22 Jan 2027', route: 'Langkawi (LGK) ➔ Kuala Lumpur (KUL)', dep: '17:45', arr: '18:55', company: 'Malaysia Airlines', ref: 'MH1451', notes: 'Grab depuis Kuah Jetty vers aéroport LGK (25 min). Puis Grab vers Bukit Bintang (50 min).' },
-        { id: 't7', type: 'flight', date: 'Mar 26 Jan 2027', route: 'Kuala Lumpur (KUL) ➔ Doha (DOH)', dep: '02:55', arr: '05:55', company: 'Qatar Airways', ref: 'QR0845', notes: 'Départ de l’hôtel PARKROYAL vers 23:15 le lundi 25 au soir.' },
-        { id: 't8', type: 'flight', date: 'Mar 26 Jan 2027', route: 'Doha (DOH) ➔ Genève (GVA)', dep: '08:15', arr: '12:55', company: 'Qatar Airways', ref: 'QR0099', notes: 'Arrivée finale à Genève à 12:55.' }
+        { id: 't6', type: 'flight', date: 'Ven 22 Jan 2027', route: 'Langkawi (LGK) ➔ Kuala Lumpur (KUL)', dep: '18:25', arr: '19:45', company: 'Malaysia Airlines', ref: 'MH1455', notes: 'Large marge après le ferry (arrivée Kuah Jetty 13:00). Grab vers aéroport LGK (25 min), puis Grab vers Bukit Bintang (50 min), arrivée hôtel vers 21:00.' },
+        { id: 't7', type: 'flight', date: 'Mar 26 Jan 2027', route: 'Kuala Lumpur (KUL) ➔ Doha (DOH)', dep: '19:55', arr: '22:40', company: 'Qatar Airways', ref: 'QR853', notes: 'Journée libre à Kuala Lumpur, check-out 12:00, valises à la conciergerie. Départ de l’hôtel PARKROYAL vers 16:30.' },
+        { id: 't8', type: 'flight', date: 'Mer 27 Jan 2027', route: 'Doha (DOH) ➔ Genève (GVA)', dep: '01:30', arr: '06:15', company: 'Qatar Airways', ref: 'QR101', notes: 'Escale Doha : 2h50. Arrivée finale à Genève le 27 janvier à 06:15.' }
       ],
       hebergements: [
         {
@@ -892,7 +892,7 @@
           ref: 'Confirmé • Bukit Bintang',
           address: 'Jalan Sultan Ismail, Bukit Bintang, 50250 Kuala Lumpur',
           checkIn: '15:00',
-          checkOut: '12:00 (Départ aéroport 23:15 le 25/01)',
+          checkOut: '12:00 le 26/01 (départ aéroport vers 16:30, vol 19:55)',
           notes: 'Emplacement central idéal à 4 min à pied du métro MRT Bukit Bintang et de Pavilion KL.',
           mapQuery: 'PARKROYAL COLLECTION Kuala Lumpur'
         }
@@ -1789,7 +1789,7 @@
           step: 1,
           badge: 'Jour 2 • Arrivée Malaisie',
           title: 'Doha ➔ Kuala Lumpur ➔ Langkawi',
-          sub: 'Arrivée KUL 14:40 • Vol MH1448 à 18:30 • Pelangi Beach Resort',
+          sub: 'Arrivée KUL 14:40 • Vol MH1450 à 18:25 • Pelangi Beach Resort',
           ctaLabel: 'Voir les horaires vols ➔',
           ctaAction: "jumpFromDashboard('transports', 't2')",
           alerts: [
@@ -1868,7 +1868,7 @@
         '2027-01-22': {
           step: 3,
           badge: 'Jour 9 • Koh Lipe ➔ Kuala Lumpur',
-          title: 'Ferry 10:30 ➔ Langkawi ➔ Vol KUL 17:45',
+          title: 'Ferry 10:30 ➔ Langkawi ➔ Vol KUL 18:25',
           sub: 'Installation au PARKROYAL COLLECTION Kuala Lumpur (Bukit Bintang)',
           ctaLabel: 'Voir les horaires du jour ➔',
           ctaAction: "jumpFromDashboard('transports', 't5')",
@@ -1901,20 +1901,20 @@
         },
         '2027-01-25': {
           step: 3,
-          badge: 'Jour 12 • Dernier jour KL & Départ Nuit',
-          title: 'Shopping & Dernières Visites • Départ Aéroport 23:15',
-          sub: 'Vol retour QR0845 dans la nuit à 02:55 (26 Jan)',
+          badge: 'Jour 12 • Kuala Lumpur',
+          title: 'Shopping & Dernières Visites',
+          sub: 'Dernière soirée à Kuala Lumpur • Vol retour demain 19:55',
           ctaLabel: 'Voir le vol retour ➔',
           ctaAction: "jumpFromDashboard('transports', 't7')",
           alerts: [
-            { type: 'warn', text: '🧳 Check-out chambre à 12:00 : laisser les valises à la conciergerie du PARKROYAL jusqu’au départ Grab à 23:15.' }
+            { type: 'ok', text: '🌙 Nuit au PARKROYAL : le vol retour part demain, mardi 26 janvier à 19:55.' }
           ]
         },
         '2027-01-26': {
           step: 4,
-          badge: 'Jour 13 • Retour Genève',
-          title: 'Kuala Lumpur ➔ Doha ➔ Genève (12:55)',
-          sub: 'Vols QR0845 & QR0099 • Arrivée à Genève à 12:55',
+          badge: 'Jour 13 • Dernier jour KL & Vol Retour',
+          title: 'Kuala Lumpur ➔ Doha 19:55 ➔ Genève (27 Jan 06:15)',
+          sub: 'Vols QR853 & QR101 • Départ hôtel vers 16:30 • Arrivée Genève le 27 à 06:15',
           ctaLabel: 'Voir les billets retour ➔',
           ctaAction: "jumpFromDashboard('transports', 't7')",
           alerts: [
