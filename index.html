@@ -936,8 +936,10 @@
       transports: [
         { id: 't1', type: 'flight', date: 'Jeu 14 Jan 2027', route: 'Genève (GVA) ➔ Doha (DOH)', dep: '15:25', arr: '23:25', company: 'Qatar Airways', ref: 'QR0100', notes: 'Escale Doha : 2h40. Bagages enregistrés jusqu’à KUL.' },
         { id: 't2', type: 'flight', date: 'Ven 15 Jan 2027', route: 'Doha (DOH) ➔ Kuala Lumpur (KUL)', dep: '02:20', arr: '14:40', company: 'Qatar Airways', ref: 'QR852', notes: 'Escale Doha : 2h55. Récupérer les bagages à KUL et passer l’immigration Malaisie (MDAC).' },
-        { id: 't3', type: 'flight', date: 'Ven 15 Jan 2027', route: 'Kuala Lumpur (KUL) ➔ Langkawi (LGK)', dep: '18:25', arr: '19:30', company: 'Malaysia Airlines', ref: 'MH1450', notes: 'Billet séparé : 3h45 de marge à KUL. Horaire modifié par Malaysia Airlines en septembre 2026, accepté. Puis Grab (15 min) vers l’hôtel, arrivée vers 20:15.' },
+        { id: 't3', type: 'flight', date: 'Ven 15 Jan 2027', route: 'Kuala Lumpur (KUL) ➔ Langkawi (LGK)', dep: '18:25', arr: '19:30', company: 'Malaysia Airlines', ref: 'MH1450', notes: 'Billet séparé : 3h45 de marge à KUL. Horaire modifié par Malaysia Airlines en septembre 2026, accepté. Transfert privé réservé (MRR Holidays CT-000071, payé 80 RM) : chauffeur à l’aéroport de Langkawi à 20:00, arrivée hôtel vers 20:15.' },
+        { id: 't3b', type: 'transfer', date: 'Ven 15 Jan 2027', route: 'Aéroport Langkawi (LGK) ➔ Pelangi Beach Resort', dep: '20:00', arr: '~20:15', company: 'MRR Holidays', ref: 'CT-000071', notes: 'Transfert privé confirmé et payé (80 RM, supplément nuit inclus). Chauffeur à assigner, être prêt 30 min avant. Annulation gratuite jusqu’au 14 janvier 20:00. Attention : la facture indique le vol MH1448, votre vol réel est MH1450 arrivée 19:30.' },
         { id: 't4', type: 'ferry', date: 'Lun 18 Jan 2027', route: 'Langkawi (Kuah Jetty) ➔ Koh Lipe', dep: '14:00', arr: '14:30 (TH)', company: 'Bundhaya Speed Boat (12GO)', ref: 'AAUA1480', notes: 'Check-in impératif 1h30 à 2h avant, soit entre 12:00 et 12:30 au guichet immigration de Kuah Jetty (entrée à côté du Starbucks, 2e étage). Décalage horaire -1h à Koh Lipe.' },
+        { id: 't4b', type: 'transfer', date: 'Lun 18 Jan 2027', route: 'Pelangi Beach Resort ➔ Kuah Jetty', dep: '11:30', arr: '~12:00', company: 'MRR Holidays', ref: 'CT-000072', notes: 'Transfert privé confirmé et payé (60 RM). Être prêt 30 min avant, soit 11:00. Arrivée Kuah Jetty pour le check-in ferry entre 12:00 et 12:30. Annulation gratuite jusqu’au 17 janvier 11:30.' },
         { id: 't5', type: 'ferry', date: 'Ven 22 Jan 2027', route: 'Koh Lipe (Pattaya Beach) ➔ Langkawi', dep: '10:45 (TH)', arr: '13:15 (MY)', company: 'Bundhaya Speed Boat (12GO)', ref: 'AAUA1481', notes: 'Check-in immigration Thaïlande 2h avant, soit à 08:45 sur Pattaya Beach. Décalage +1h au retour.' },
         { id: 't6', type: 'flight', date: 'Ven 22 Jan 2027', route: 'Langkawi (LGK) ➔ Kuala Lumpur (KUL)', dep: '18:25', arr: '19:45', company: 'Malaysia Airlines', ref: 'MH1455', notes: 'Large marge après le ferry (arrivée Kuah Jetty 13:15). Grab vers aéroport LGK (25 min), puis Grab vers Bukit Bintang (50 min), arrivée hôtel vers 21:00.' },
         { id: 't7', type: 'flight', date: 'Mar 26 Jan 2027', route: 'Kuala Lumpur (KUL) ➔ Doha (DOH)', dep: '19:55', arr: '22:40', company: 'Qatar Airways', ref: 'QR853', notes: 'Journée libre à Kuala Lumpur, check-out 12:00, valises à la conciergerie. Départ de l’hôtel PARKROYAL vers 16:30.' },
@@ -2162,7 +2164,7 @@
         <div class="card" id="transport-${t.id}">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
             <span class="badge ${t.type === 'flight' ? 'badge-flight' : 'badge-ferry'}">
-              ${t.type === 'flight' ? '✈️ Vol' : '🚤 Speedboat'} • ${t.date}
+              ${t.type === 'flight' ? '✈️ Vol' : t.type === 'transfer' ? '🚗 Transfert' : '🚤 Speedboat'} • ${t.date}
             </span>
             <button class="btn btn-sm" onclick="copyText('${t.ref}', 'Référence')">📋 ${t.ref}</button>
           </div>
