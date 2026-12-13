@@ -1,4 +1,4 @@
-const CACHE_NAME = 'voyage-2027-offline-v6';
+const CACHE_NAME = 'voyage-2027-offline-v7';
 
 // Installation : mise en cache immédiate de toutes les variantes de l'accueil
 self.addEventListener('install', event => {
