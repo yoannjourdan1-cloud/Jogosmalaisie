@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <meta name="theme-color" content="#0f766e">
+  <meta name="theme-color" content="#0d2b2e">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -533,6 +533,52 @@
     .now-bar { flex:1; height:5px; border-radius:3px; }
     .now-note { font-size:.78rem; color:rgba(245,241,234,.6); line-height:1.55; margin-top:10px; }
     .now-link { display:block; text-align:center; text-decoration:none; }
+
+    /* ===== Refonte ergonomie générale ===== */
+    body { background:linear-gradient(165deg,#0d2b2e 0%,#123a3a 48%,#1a4a44 100%); background-attachment:fixed; color:#f5f1ea; min-height:100vh; }
+    .app-header { background:rgba(13,43,46,.88); backdrop-filter:blur(14px); border-bottom:1px solid rgba(255,255,255,.1); color:#f5f1ea; }
+    .app-title { color:#f5f1ea; } .app-subtitle { color:rgba(245,241,234,.62); }
+    .bottom-nav { background:rgba(13,43,46,.94); border-top:1px solid rgba(255,255,255,.12); padding:7px 8px calc(7px + env(safe-area-inset-bottom)); }
+    .nav-btn { color:rgba(245,241,234,.58); transition:all .18s ease; } .nav-btn:active{transform:scale(.96)}
+    .nav-btn.active { color:#123a3a; background:linear-gradient(135deg,#e8c07a,#d9a84e); }
+    .container{max-width:760px}
+    .tab-panel{animation:panelIn .28s ease both}
+    @keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .dashboard-card,.card,.place-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);color:#f5f1ea;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+    .dash-sub,.place-desc{color:rgba(245,241,234,.68)} .place-title{color:#f5f1ea}.place-meta{color:#e8c07a}
+    .btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#f5f1ea;transition:transform .15s ease}
+    .btn-primary{background:linear-gradient(135deg,#e8c07a,#d9a84e);color:#123a3a;border-color:transparent}
+    .select-box,.input-box{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18);color:#f5f1ea}
+    .select-box option{color:#123a3a}
+    .kicker{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:#e8c07a;font-weight:800;margin-bottom:6px}
+    .page-title{font-size:1.55rem;font-weight:850;letter-spacing:-.02em;margin-bottom:4px}
+    .page-sub{font-size:.86rem;color:rgba(245,241,234,.66);line-height:1.55;margin-bottom:16px}
+    .dest-hero{position:relative;border-radius:24px;overflow:hidden;margin-bottom:14px;cursor:pointer;min-height:178px;background:linear-gradient(150deg,#0e7490,#123a3a);box-shadow:0 16px 34px rgba(0,0,0,.28);transition:transform .16s ease}
+    .dest-hero:active{transform:scale(.985)} .dest-hero img{width:100%;height:205px;object-fit:cover;display:block}
+    .dest-hero .cap{position:absolute;inset:auto 0 0;padding:52px 18px 16px;background:linear-gradient(transparent,rgba(13,43,46,.92))}
+    .dest-hero h3{font-size:1.45rem;font-weight:850}.dest-hero p{font-size:.84rem;color:rgba(245,241,234,.86)}
+    .soft-badge{display:inline-block;font-size:.7rem;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);margin:7px 4px 0 0}
+    .soft-badge.gold{background:#e8c07a;color:#123a3a}
+    .timeline{border-left:2px solid rgba(232,192,122,.42);margin:8px 0 4px 9px;padding-left:18px}
+    .tl-step{position:relative;margin-bottom:10px;padding:12px 13px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);cursor:pointer;transition:transform .15s ease}
+    .tl-step:active{transform:scale(.985)}
+    .tl-step::before{content:'';position:absolute;left:-27px;top:17px;width:13px;height:13px;border-radius:50%;background:#e8c07a;border:2px solid #123a3a}
+    .tl-step b{display:block;font-size:.93rem}.tl-step span{display:block;font-size:.78rem;color:rgba(245,241,234,.65);line-height:1.45;margin-top:2px}
+    .tl-step .chev{position:absolute;right:13px;top:12px;color:#e8c07a;font-size:1.2rem}
+    .menu-big{display:block;width:100%;text-align:left;border-radius:20px;padding:17px;margin-bottom:11px;font-family:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);color:#f5f1ea;transition:transform .15s ease}
+    .menu-big:active{transform:scale(.985)} .menu-big small{display:block;font-size:.8rem;font-weight:450;color:rgba(245,241,234,.64);margin-top:4px;line-height:1.45}
+    .menu-accent{background:linear-gradient(135deg,#e8c07a,#d9a84e);color:#123a3a;border:none;box-shadow:0 10px 24px rgba(217,168,78,.28)}
+    .menu-accent small{color:rgba(18,58,58,.72)}
+    .menu-row{display:flex;gap:12px;align-items:center}.menu-ico{width:46px;height:46px;border-radius:15px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:1.35rem;background:rgba(232,192,122,.17)}
+    .back-btn{background:none;border:none;color:#e8c07a;font-family:inherit;font-size:.9rem;font-weight:800;cursor:pointer;padding:4px 0;margin-bottom:10px}
+    .converter{background:linear-gradient(160deg,rgba(232,192,122,.2),rgba(255,255,255,.07));border:1px solid rgba(232,192,122,.35);border-radius:24px;padding:18px 16px;margin-bottom:14px}
+    .conv-field{margin-bottom:12px}.conv-field label{display:block;font-size:.72rem;letter-spacing:.14em;font-weight:850;color:#e8c07a;margin-bottom:6px}
+    .conv-input{width:100%;padding:16px;border-radius:18px;border:1px solid rgba(255,255,255,.2);background:rgba(13,43,46,.55);color:#fff;font-family:inherit;font-size:2rem;font-weight:850;text-align:right}
+    .conv-input:focus{outline:3px solid rgba(232,192,122,.45);border-color:#e8c07a}
+    .conv-chips{display:flex;gap:7px;flex-wrap:wrap;margin:4px 0 14px}.conv-chip{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#f5f1ea;border-radius:999px;padding:9px 13px;font-family:inherit;font-weight:800;cursor:pointer}
+    .rate-status{font-size:.8rem;line-height:1.55;color:rgba(245,241,234,.78);background:rgba(13,43,46,.42);border-radius:14px;padding:11px 12px;margin-top:12px}
+    .settings-note{font-size:.8rem;color:rgba(245,241,234,.66);line-height:1.55}
+    details.manual-rates{margin-top:12px}details.manual-rates summary{cursor:pointer;font-weight:800;color:#e8c07a;font-size:.84rem}
     .hidden { display: none !important; }
   </style>
 </head>
@@ -542,199 +588,119 @@
     <div class="header-inner">
       <div>
         <div class="app-title">Malaisie &amp; Thaïlande 2027</div>
-        <div class="app-subtitle">Yoann &amp; Fabien • 14 – 26 Janvier 2027</div>
+        <div class="app-subtitle">Yoann &amp; Fabien • 14 – 27 Janvier 2027</div>
       </div>
-      <select id="sim-date-select" class="select-box" style="width:auto; padding:6px 10px; font-size:0.75rem;" onchange="renderDashboard()">
-        <option value="auto">📅 Date réelle</option>
-        <option value="2027-01-14">14 Jan — Départ GVA</option>
-        <option value="2027-01-15">15 Jan — Arrivée LGK</option>
-        <option value="2027-01-16">16 Jan — Langkawi</option>
-        <option value="2027-01-17">17 Jan — Langkawi</option>
-        <option value="2027-01-18">18 Jan — Ferry ➔ Lipe</option>
-        <option value="2027-01-19">19 Jan — Koh Lipe</option>
-        <option value="2027-01-20">20 Jan — Koh Lipe</option>
-        <option value="2027-01-21">21 Jan — Koh Lipe</option>
-        <option value="2027-01-22">22 Jan — Lipe ➔ KUL</option>
-        <option value="2027-01-23">23 Jan — Kuala Lumpur</option>
-        <option value="2027-01-24">24 Jan — Kuala Lumpur</option>
-        <option value="2027-01-25">25 Jan — Kuala Lumpur</option>
-        <option value="2027-01-26">26 Jan — Retour GVA</option>
-      </select>
     </div>
   </header>
 
   <main class="container">
-    <section id="dashboard-section" class="dashboard-card"></section>
-
-    <section id="tab-transports">
-      <div class="section-title">
-        <span>✈️ Vols &amp; Traversées Maritime</span>
-        <span style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">8 trajets confirmés</span>
+    <section id="tab-sejour" class="tab-panel">
+      <div id="sejour-home">
+        <div class="kicker">Le séjour</div>
+        <div class="page-title">Malaisie &amp; Thaïlande</div>
+        <div class="page-sub">14 → 27 janvier 2027 · Yoann &amp; Fabien. Trois destinations, puis toute la logistique en un coup d’œil.</div>
+        <section id="dashboard-section" class="dashboard-card"></section>
+        <div id="dest-cards"></div>
+        <div class="kicker" style="margin-top:22px;">Logistique</div>
+        <div class="page-title" style="font-size:1.25rem;">Transports &amp; hôtels</div>
+        <div class="page-sub">Clique une étape pour les horaires, la référence, le prix et l’annulation.</div>
+        <div class="timeline" id="logistique-timeline"></div>
       </div>
-      <div id="transports-list"></div>
+      <div id="destination-page" class="hidden"></div>
     </section>
 
-    <section id="tab-hebergements" class="hidden">
-      <div class="section-title">
-        <span>🏨 Nos 3 Hébergements</span>
-        <span style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">11 nuits</span>
-      </div>
-      <div id="hotels-list"></div>
+    <section id="tab-visites" class="tab-panel hidden">
+      <div id="visites-home"></div>
+      <div id="visites-now" class="hidden"><div class="now-wrap" id="now-root"></div></div>
+      <div id="visites-pratique" class="hidden"></div>
     </section>
 
-    <section id="tab-visites" class="hidden">
-      <div class="sub-tabs">
-        <button class="sub-tab" id="dest-btn-now" onclick="switchDest('now')">🧭 Et maintenant ?</button>
-        <button class="sub-tab" id="dest-btn-envies" onclick="switchDest('envies')">✨ Mes envies (<span id="envies-total-count">0</span>)</button>
-        <button class="sub-tab active" id="dest-btn-kl" onclick="switchDest('kl')">🏙️ Kuala Lumpur (22–26 Jan)</button>
-        <button class="sub-tab" id="dest-btn-langkawi" onclick="switchDest('langkawi')">🌴 Langkawi (15–18 Jan)</button>
-        <button class="sub-tab" id="dest-btn-lipe" onclick="switchDest('lipe')">🏝️ Koh Lipe (18–22 Jan)</button>
-      </div>
-
-      <div id="dest-view-now" class="hidden"><div class="now-wrap" id="now-root"></div></div>
-
-      <div id="dest-view-envies" class="hidden">
-        <div class="envies-wrap">
-          <div class="envies-kicker">Mes envies · Visites</div>
-          <div class="envies-title">Qu'est-ce qui te fait envie ?</div>
-          <div class="envies-sub">Coche en vrac, sans ordre ni programme : l'appli organisera ensuite selon là où tu seras. Les malls comptent comme des visites. Les restaurants, bars et spas restent dans l'exploration par destination, pour les pauses du moment.</div>
-          <div class="envies-counters" id="envies-counters"></div>
-          <div class="envies-filters" id="envies-filters"></div>
-          <div id="envies-list"></div>
-        </div>
-      </div>
-
-      <div id="dest-view-kl">
-        <div class="sub-tabs">
-          <button class="sub-tab active" id="kl-sub-quartiers" onclick="switchKLSub('quartiers')">🗺️ Lieux par Quartier</button>
-          <button class="sub-tab" id="kl-sub-trajets" onclick="switchKLSub('trajets')">🚇 Trajet « Je suis à ➔ Je vais à »</button>
-          <button class="sub-tab" id="kl-sub-shopping" onclick="switchKLSub('shopping')">🛍️ 5 Malls</button>
-          <button class="sub-tab" id="kl-sub-adresses" onclick="switchKLSub('adresses')">🍽️ Adresses &amp; Pratique</button>
-          <button class="sub-tab" id="kl-sub-selection" onclick="switchKLSub('selection')">⭐ Ma Sélection (<span id="kl-sel-count">0</span>)</button>
-        </div>
-
-        <div id="kl-view-quartiers">
-          <div class="sub-tabs" id="kl-quartier-pills"></div>
-          <div style="margin-bottom:12px;">
-            <input type="search" id="kl-search-input" class="input-box" placeholder="🔍 Rechercher un monument, temple, rue..." oninput="currentKLSearch=this.value; renderKLQuartiers();">
-          </div>
-          <div id="kl-quartiers-grid" class="visual-grid"></div>
-        </div>
-
-        <div id="kl-view-trajets" class="hidden">
-          <div class="card">
-            <h3 style="font-size:0.98rem; font-weight:800; margin-bottom:10px;">🚇 Simulateur d'itinéraire Kuala Lumpur</h3>
-            <div style="display:grid; grid-template-columns:1fr; gap:10px;">
-              <div>
-                <label style="font-size:0.75rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">📍 JE SUIS À :</label>
-                <select id="kl-route-from" class="select-box" onchange="renderKLRouteOptions()"></select>
-                <div id="kl-from-quarter" style="font-size:0.73rem; color:var(--primary); font-weight:700; margin-top:3px;"></div>
-              </div>
-              <div style="text-align:center;">
-                <button class="btn btn-sm" onclick="swapKLRoute()">⇅ Inverser départ et arrivée</button>
-              </div>
-              <div>
-                <label style="font-size:0.75rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">🏁 JE VAIS À :</label>
-                <select id="kl-route-to" class="select-box" onchange="renderKLRouteOptions()"></select>
-                <div id="kl-to-quarter" style="font-size:0.73rem; color:var(--primary); font-weight:700; margin-top:3px;"></div>
-              </div>
-            </div>
-          </div>
-          <div id="kl-route-results"></div>
-        </div>
-
-        <div id="kl-view-shopping" class="hidden">
-          <div id="kl-shopping-grid" class="visual-grid"></div>
-        </div>
-
-        <div id="kl-view-adresses" class="hidden">
-          <div id="kl-adresses-grid" class="visual-grid"></div>
-        </div>
-
-        <div id="kl-view-selection" class="hidden">
-          <div id="kl-selection-list"></div>
-        </div>
-      </div>
-
-      <div id="dest-view-langkawi" class="hidden">
-        <div class="sub-tabs">
-          <button class="sub-tab active" id="lgk-sub-sunset" onclick="switchLGKSub('sunset')">🌅 Plage &amp; Sunset</button>
-          <button class="sub-tab" id="lgk-sub-restos" onclick="switchLGKSub('restos')">🍽️ Restaurants</button>
-          <button class="sub-tab" id="lgk-sub-spas" onclick="switchLGKSub('spas')">💆‍♀️ Spas &amp; Massages</button>
-          <button class="sub-tab" id="lgk-sub-favs" onclick="switchLGKSub('favs')">⭐ Mes Favoris</button>
-        </div>
-        <div id="lgk-view-sunset"></div>
-        <div id="lgk-view-restos" class="hidden"></div>
-        <div id="lgk-view-spas" class="hidden"></div>
-        <div id="lgk-view-favs" class="hidden"></div>
-      </div>
-
-      <div id="dest-view-lipe" class="hidden">
-        <div class="sub-tabs">
-          <button class="sub-tab active" id="lipe-sub-carte" onclick="switchLipeSub('carte')">🗺️ Carte Interactive</button>
-          <button class="sub-tab" id="lipe-sub-fiches" onclick="switchLipeSub('fiches')">📋 Tous les Spots &amp; Adresses</button>
-          <button class="sub-tab" id="lipe-sub-favs" onclick="switchLipeSub('favs')">⭐ Mes Favoris</button>
-        </div>
-        <div id="lipe-view-carte"></div>
-        <div id="lipe-view-fiches" class="hidden"></div>
-        <div id="lipe-view-favs" class="hidden"></div>
+    <section id="tab-envies" class="tab-panel hidden">
+      <div class="envies-wrap">
+        <div class="envies-kicker">Mes envies · Visites</div>
+        <div class="envies-title">Qu’est-ce qui te fait envie ?</div>
+        <div class="envies-sub">Coche en vrac, sans ordre ni programme : l’appli organisera ensuite selon là où tu seras. Les malls comptent comme des visites.</div>
+        <div class="envies-counters" id="envies-counters"></div>
+        <div class="envies-filters" id="envies-filters"></div>
+        <div id="envies-list"></div>
       </div>
     </section>
 
-    <section id="tab-outils" class="hidden">
-      <div class="card">
-        <h3 style="font-size:1rem; font-weight:800; margin-bottom:6px;">📲 Mode Hors-Ligne Xiaomi 17</h3>
-        <div id="sw-diagnostic-badge" style="padding:9px 11px; border-radius:10px; font-size:0.78rem; font-weight:700; margin-bottom:10px; background:var(--bg-subtle); color:var(--text-main);">
-          ⏳ Vérification du moteur hors-ligne (sw.js)...
+    <section id="tab-reglages" class="tab-panel hidden">
+      <div class="kicker">Réglages</div>
+      <div class="page-title">Convertisseur &amp; pratique</div>
+      <div class="page-sub">Grands chiffres, saisie directe dans la devise que tu as sous les yeux.</div>
+
+      <div class="converter">
+        <h3 style="font-size:1.15rem;font-weight:850;margin-bottom:14px;">💱 Convertisseur</h3>
+        <div class="conv-field"><label for="conv-eur">EUROS · €</label><input type="number" inputmode="decimal" id="conv-eur" class="conv-input" value="20" oninput="convertCurrency('eur')"></div>
+        <div class="conv-chips">
+          <button class="conv-chip" onclick="setQuickAmount('eur',10)">10 €</button>
+          <button class="conv-chip" onclick="setQuickAmount('eur',20)">20 €</button>
+          <button class="conv-chip" onclick="setQuickAmount('eur',50)">50 €</button>
+          <button class="conv-chip" onclick="setQuickAmount('eur',100)">100 €</button>
         </div>
-        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">
-          Téléchargez toutes les photographies dans la mémoire permanente de votre téléphone pour les consulter en mode avion sur Koh Lipe.
-        </p>
-        <button class="btn btn-primary" style="width:100%;" onclick="downloadAllPhotosOffline()">📥 Télécharger les photos hors-ligne</button>
-        <div id="offline-cache-status" style="font-size:0.78rem; font-weight:700; color:var(--primary); margin-top:8px;"></div>
+        <div class="conv-field"><label for="conv-myr">MALAISIE · RM</label><input type="number" inputmode="decimal" id="conv-myr" class="conv-input" oninput="convertCurrency('myr')"></div>
+        <div class="conv-chips">
+          <button class="conv-chip" onclick="setQuickAmount('myr',50)">50 RM</button>
+          <button class="conv-chip" onclick="setQuickAmount('myr',100)">100 RM</button>
+          <button class="conv-chip" onclick="setQuickAmount('myr',200)">200 RM</button>
+          <button class="conv-chip" onclick="focusConverter('myr')">⇄ Saisir en RM</button>
+        </div>
+        <div class="conv-field"><label for="conv-thb">THAÏLANDE · THB</label><input type="number" inputmode="decimal" id="conv-thb" class="conv-input" oninput="convertCurrency('thb')"></div>
+        <div class="conv-chips">
+          <button class="conv-chip" onclick="setQuickAmount('thb',500)">500 THB</button>
+          <button class="conv-chip" onclick="setQuickAmount('thb',1000)">1 000 THB</button>
+          <button class="conv-chip" onclick="setQuickAmount('thb',2000)">2 000 THB</button>
+          <button class="conv-chip" onclick="focusConverter('thb')">⇄ Saisir en THB</button>
+        </div>
+        <div class="rate-status" id="rate-status">Taux en cours de vérification…</div>
+        <button class="btn btn-primary" style="width:100%;margin-top:11px;padding:13px;" onclick="refreshExchangeRates(true)">↻ Mettre à jour les taux maintenant</button>
+        <details class="manual-rates">
+          <summary>Corriger les taux à la main</summary>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px;">
+            <div><label class="settings-note">1 € = ? RM</label><input type="number" step="0.0001" inputmode="decimal" id="rate-myr" class="input-box" value="4.75" oninput="updateExchangeRates()"></div>
+            <div><label class="settings-note">1 € = ? THB</label><input type="number" step="0.0001" inputmode="decimal" id="rate-thb" class="input-box" value="37.0" oninput="updateExchangeRates()"></div>
+          </div>
+          <p class="settings-note" style="margin-top:8px;">Une correction manuelle reste valable 24 h, puis la mise à jour automatique quotidienne reprend la main si tu es connecté. Au distributeur, refuse toujours la conversion en euros.</p>
+        </details>
       </div>
 
       <div class="card">
-        <h3 style="font-size:1rem; font-weight:800; margin-bottom:10px;">💱 Convertisseur Rapide (€ / MYR / THB)</h3>
-        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:12px;">
-          <div>
-            <label style="font-size:0.72rem; font-weight:700; color:var(--text-muted);">EUROS (€)</label>
-            <input type="number" id="conv-eur" class="input-box" value="20" oninput="convertCurrency('eur')">
-          </div>
-          <div>
-            <label style="font-size:0.72rem; font-weight:700; color:var(--text-muted);">MALAISIE (RM)</label>
-            <input type="number" id="conv-myr" class="input-box" oninput="convertCurrency('myr')">
-          </div>
-          <div>
-            <label style="font-size:0.72rem; font-weight:700; color:var(--text-muted);">THAÏLANDE (THB)</label>
-            <input type="number" id="conv-thb" class="input-box" oninput="convertCurrency('thb')">
-          </div>
-        </div>
-
-        <div style="background:var(--bg-subtle); padding:10px 12px; border-radius:12px;">
-          <div style="font-size:0.74rem; font-weight:800; color:var(--primary); margin-bottom:6px;">⚙️ RÉGLAGE DES TAUX DE CHANGE (SAUVEGARDÉ)</div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <div>
-              <label style="font-size:0.7rem; font-weight:700; color:var(--text-muted);">1 € = ? RM (MYR)</label>
-              <input type="number" step="0.01" id="rate-myr" class="input-box" style="padding:7px 10px; font-size:0.82rem;" value="4.75" oninput="updateExchangeRates()">
-            </div>
-            <div>
-              <label style="font-size:0.7rem; font-weight:700; color:var(--text-muted);">1 € = ? THB</label>
-              <input type="number" step="0.1" id="rate-thb" class="input-box" style="padding:7px 10px; font-size:0.82rem;" value="37.0" oninput="updateExchangeRates()">
-            </div>
-          </div>
-        </div>
-
-        <div style="font-size:0.72rem; color:var(--text-muted); margin-top:8px;">
-          💡 Modifiez les taux ci-dessus selon le cours constaté sur place (refusez toujours la conversion dynamique sur les distributeurs ATM).
-        </div>
+        <h3 style="font-size:1rem;font-weight:850;margin-bottom:8px;">📅 Date simulée</h3>
+        <select id="sim-date-select" class="select-box" onchange="onSimDateChange()">
+          <option value="auto">📅 Date réelle</option>
+          <option value="2027-01-14">14 Jan — Départ GVA</option>
+          <option value="2027-01-15">15 Jan — Arrivée LGK</option>
+          <option value="2027-01-16">16 Jan — Langkawi</option>
+          <option value="2027-01-17">17 Jan — Langkawi</option>
+          <option value="2027-01-18">18 Jan — Ferry ➔ Lipe</option>
+          <option value="2027-01-19">19 Jan — Koh Lipe</option>
+          <option value="2027-01-20">20 Jan — Koh Lipe</option>
+          <option value="2027-01-21">21 Jan — Koh Lipe</option>
+          <option value="2027-01-22">22 Jan — Lipe ➔ KUL</option>
+          <option value="2027-01-23">23 Jan — Kuala Lumpur</option>
+          <option value="2027-01-24">24 Jan — Kuala Lumpur</option>
+          <option value="2027-01-25">25 Jan — Kuala Lumpur</option>
+          <option value="2027-01-26">26 Jan — Retour GVA</option>
+        </select>
+        <p class="settings-note" style="margin-top:8px;">Pour préparer le voyage et vérifier l’écran du jour avant le départ.</p>
       </div>
 
       <div class="card">
-        <h3 style="font-size:1rem; font-weight:800; margin-bottom:6px;">💾 Sauvegarde de vos favoris</h3>
+        <h3 style="font-size:1rem;font-weight:850;margin-bottom:8px;">📲 Mode hors-ligne</h3>
+        <div id="sw-diagnostic-badge" style="padding:10px 12px;border-radius:12px;font-size:.8rem;font-weight:750;margin-bottom:10px;background:rgba(255,255,255,.08);">⏳ Vérification du moteur hors-ligne…</div>
+        <p class="settings-note" style="margin-bottom:11px;">Télécharge toutes les photographies dans la mémoire du téléphone pour les consulter en mode avion.</p>
+        <button class="btn btn-primary" style="width:100%;padding:13px;" onclick="downloadAllPhotosOffline()">📥 Télécharger les photos hors-ligne</button>
+        <div id="offline-cache-status" style="font-size:.8rem;font-weight:750;color:#e8c07a;margin-top:9px;"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1rem;font-weight:850;margin-bottom:6px;">💾 Sauvegarde</h3>
+        <p class="settings-note">Envies, fait, favoris et réglages, dans un fichier JSON.</p>
         <div class="btn-group">
-          <button class="btn btn-sm" onclick="exportBackupJSON()">⬇️ Exporter JSON</button>
-          <button class="btn btn-sm" onclick="document.getElementById('import-json-input').click()">⬆️ Importer JSON</button>
+          <button class="btn" onclick="exportBackupJSON()">⬇️ Exporter JSON</button>
+          <button class="btn" onclick="document.getElementById('import-json-input').click()">⬆️ Importer JSON</button>
           <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importBackupJSON(event)">
         </div>
       </div>
@@ -742,22 +708,10 @@
   </main>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" id="nav-transports" onclick="switchTab('transports')">
-      <span class="nav-ico">✈️</span>
-      <span>Transports</span>
-    </button>
-    <button class="nav-btn" id="nav-hebergements" onclick="switchTab('hebergements')">
-      <span class="nav-ico">🏨</span>
-      <span>Hôtels</span>
-    </button>
-    <button class="nav-btn" id="nav-visites" onclick="switchTab('visites')">
-      <span class="nav-ico">🧭</span>
-      <span>Visites</span>
-    </button>
-    <button class="nav-btn" id="nav-outils" onclick="switchTab('outils')">
-      <span class="nav-ico">🧳</span>
-      <span>Outils</span>
-    </button>
+    <button class="nav-btn active" id="nav-sejour" onclick="switchTab('sejour')"><span class="nav-ico">⌂</span><span>Séjour</span></button>
+    <button class="nav-btn" id="nav-visites" onclick="switchTab('visites')"><span class="nav-ico">🧭</span><span>Visites</span></button>
+    <button class="nav-btn" id="nav-envies" onclick="switchTab('envies')"><span class="nav-ico">✨</span><span>Envies</span></button>
+    <button class="nav-btn" id="nav-reglages" onclick="switchTab('reglages')"><span class="nav-ico">⚙️</span><span>Réglages</span></button>
   </nav>
 
   <div id="detail-modal" class="modal-backdrop" onclick="if(event.target===this) closeDetailModal()">
@@ -1045,7 +999,7 @@
       lipeFavorites: [],
       envies: { wanted: [], done: [] },
       now: { dest: null, currentId: null },
-      rates: { myr: 4.75, thb: 37.0 }
+      rates: { myr: 4.75, thb: 37.0, updatedAt: null, rateDate: null, source: null }
     };
 
     const KL_QUARTERS = [
@@ -2148,7 +2102,7 @@
     // 4. ÉTAT DE L'APPLICATION & NAVIGATION
     // =========================================================================
     let appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
-    let currentTab = 'transports';
+    let currentTab = 'sejour';
     let currentDest = 'kl';
     let currentKLSub = 'quartiers';
     let currentKLQuarter = 'all';
@@ -2169,7 +2123,7 @@
           if (Array.isArray(parsed.lgkFavorites)) appData.lgkFavorites = parsed.lgkFavorites;
           if (Array.isArray(parsed.lipeFavorites)) appData.lipeFavorites = parsed.lipeFavorites;
           if (parsed.rates && typeof parsed.rates.myr === 'number' && typeof parsed.rates.thb === 'number') {
-            appData.rates = parsed.rates;
+            appData.rates = { ...appData.rates, ...parsed.rates };
           }
           if (parsed.envies && Array.isArray(parsed.envies.wanted) && Array.isArray(parsed.envies.done)) {
             appData.envies = parsed.envies;
@@ -2227,50 +2181,195 @@
 
     function switchTab(tab) {
       currentTab = tab;
-      ['transports', 'hebergements', 'visites', 'outils'].forEach(t => {
+      ['sejour', 'visites', 'envies', 'reglages'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
         document.getElementById('nav-' + t).classList.toggle('active', t === tab);
       });
-      document.getElementById('dashboard-section').classList.toggle('hidden', tab !== 'transports');
+      if (tab === 'sejour') renderSejour();
+      if (tab === 'visites') showVisitesHome();
+      if (tab === 'envies') renderEnvies();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    // Compatibilité avec les anciens appels internes, sans anciens écrans.
     function switchDest(dest) {
-      currentDest = dest;
-      ['now', 'envies', 'kl', 'langkawi', 'lipe'].forEach(d => {
-        document.getElementById('dest-view-' + d).classList.toggle('hidden', d !== dest);
-        document.getElementById('dest-btn-' + d).classList.toggle('active', d === dest);
-      });
-      if (dest === 'envies') renderEnvies();
-      if (dest === 'now') renderNow();
+      if (dest === 'now') { switchTab('visites'); openVisitesMode('now'); return; }
+      if (dest === 'envies') { switchTab('envies'); return; }
+      if (['kl', 'langkawi', 'lipe'].includes(dest)) openDestination(dest);
+    }
+    function switchKLSub(sub) { setNowDest('kl'); switchTab('visites'); openVisitesMode(sub === 'adresses' ? 'pratique' : 'now'); }
+    function switchLGKSub() { setNowDest('langkawi'); switchTab('visites'); }
+    function switchLipeSub() { setNowDest('lipe'); switchTab('visites'); }
+
+    const DESTINATIONS = [
+      { id:'langkawi', name:'Langkawi', dates:'15 → 18 janvier', hotel:'Pelangi Beach Resort', mood:'Repos', photo:'lgk_cenang', desc:'Sas de repos après les vols, plage et coucher de soleil à pied.' },
+      { id:'lipe', name:'Koh Lipe', dates:'18 → 22 janvier', hotel:'Ananya Lipe Resort', mood:'Snorkeling', photo:'lp_b2', desc:'Baignade, récifs et bateaux privés, rythme doux.' },
+      { id:'kl', name:'Kuala Lumpur', dates:'22 → 26 janvier', hotel:'PARKROYAL COLLECTION', mood:'Ville', photo:'kl_petronas', desc:'Quartiers, temples, nature en ville, shopping et belles tables.' }
+    ];
+    const LOGISTIQUE = [
+      ['transport','t1','✈️ Genève → Doha','14 janv. · QR100 · 15h25 → 23h25'],
+      ['transport','t2','✈️ Doha → Kuala Lumpur','15 janv. · QR852 · 02h20 → 14h40'],
+      ['transport','t3','✈️ Kuala Lumpur → Langkawi','15 janv. · MH1450 · 18h25 → 19h30'],
+      ['transport','t3b','🚗 Aéroport → Pelangi Beach Resort','15 janv. · 20h00 · CT-000071'],
+      ['hotel','h1','🏨 Pelangi Beach Resort','15 → 18 janv. · 3 nuits · Pantai Cenang'],
+      ['transport','t4b','🚗 Pelangi → Kuah Jetty','18 janv. · 11h30 · CT-000072'],
+      ['transport','t4','⛴️ Ferry Kuah Jetty → Koh Lipe','18 janv. · 14h00 → 14h30 heure thaïe'],
+      ['hotel','h2','🏨 Ananya Lipe Resort','18 → 22 janv. · 4 nuits · Pattaya Beach'],
+      ['transport','t5','⛴️ Ferry Koh Lipe → Langkawi','22 janv. · 10h45 heure thaïe → 13h15'],
+      ['transport','t6','✈️ Langkawi → Kuala Lumpur','22 janv. · MH1455 · 18h25 → 19h45'],
+      ['hotel','h3','🏨 PARKROYAL COLLECTION','22 → 26 janv. · 4 nuits · Bukit Bintang'],
+      ['transport','t7','✈️ Kuala Lumpur → Doha','26 janv. · QR853 · 19h55 → 22h40'],
+      ['transport','t8','✈️ Doha → Genève','27 janv. · QR101 · 01h30 → 06h15']
+    ];
+    const LOGISTIQUE_EXTRA = {
+      t1:['Billet Qatar Airways, réservation 8VG68H','Selon conditions du billet Qatar Airways'],
+      t2:['Billet Qatar Airways, réservation 8VG68H','Selon conditions du billet Qatar Airways'],
+      t3:['Billet Malaysia Airlines séparé, réservation D76PCM','Selon conditions Malaysia Airlines'],
+      t3b:['80 RM payés','Annulation gratuite jusqu’au 14 janvier 2027 à 20h00'],
+      h1:['645,27 € payés · ~6,53 € sur place','Annulation gratuite jusqu’au 5 janvier 2027 à 23h59'],
+      t4b:['60 RM payés','Annulation gratuite jusqu’au 17 janvier 2027 à 11h30'],
+      t4:['Bundhaya via 12GO, réservation AAUA1480','Selon conditions 12GO / Bundhaya'],
+      h2:['664,16 €, débit le 2 janvier 2027','Annulation gratuite jusqu’au 3 janvier 2027'],
+      t5:['Bundhaya via 12GO, réservation AAUA1481','Selon conditions 12GO / Bundhaya'],
+      t6:['Billet Malaysia Airlines, réservation DFGTWL','Selon conditions Malaysia Airlines'],
+      h3:['Via agence, voucher à récupérer','Selon conditions de l’agence'],
+      t7:['Billet Qatar Airways, réservation 8VG68H','Selon conditions du billet Qatar Airways'],
+      t8:['Billet Qatar Airways, réservation 8VG68H','Selon conditions du billet Qatar Airways']
+    };
+
+    function enviesRemaining(dest) {
+      return getEnviesPlaces().filter(x => x.dest === dest && appData.envies.wanted.includes(x.id) && !appData.envies.done.includes(x.id)).length;
+    }
+    function renderSejour() {
+      const cards = document.getElementById('dest-cards');
+      if (cards) cards.innerHTML = DESTINATIONS.map(d => {
+        const total = getEnviesPlaces().filter(x => x.dest === d.id).length;
+        const rest = enviesRemaining(d.id);
+        const photo = getPlacePhotoUrl(d.photo);
+        return `<article class="dest-hero" onclick="openDestination('${d.id}')">
+          ${photo ? `<img src="${photo}" alt="${d.name}" loading="lazy" onerror="this.style.display='none'">` : ''}
+          <div class="cap"><h3>${d.name}</h3><p>${d.dates} · ${d.hotel}</p>
+          <span class="soft-badge gold">${d.mood}</span><span class="soft-badge">${rest} envie${rest > 1 ? 's' : ''} restante${rest > 1 ? 's' : ''}</span><span class="soft-badge">${total} fiches</span></div>
+        </article>`;
+      }).join('');
+      const tl = document.getElementById('logistique-timeline');
+      if (tl) tl.innerHTML = LOGISTIQUE.map(([kind,id,title,sub]) =>
+        `<div class="tl-step" onclick="openLogistiqueDetail('${kind}','${id}')"><span class="chev">›</span><b>${title}</b><span>${sub}</span></div>`).join('');
+    }
+    function openDestination(dest) {
+      const d = DESTINATIONS.find(x => x.id === dest) || DESTINATIONS[0];
+      appData.now.dest = d.id; saveAppState();
+      switchTab('sejour');
+      document.getElementById('sejour-home').classList.add('hidden');
+      const page = document.getElementById('destination-page');
+      page.classList.remove('hidden');
+      const photo = getPlacePhotoUrl(d.photo);
+      const hotel = appData.hebergements.find(h => h.id === ({langkawi:'h1',lipe:'h2',kl:'h3'})[d.id]);
+      const steps = LOGISTIQUE.filter(([,id]) => ({langkawi:['t3b','h1','t4b','t4'],lipe:['t4','h2','t5'],kl:['t6','h3','t7']})[d.id].includes(id));
+      page.innerHTML = `<button class="back-btn" onclick="closeDestination()">‹ Séjour</button>
+        <article class="dest-hero" style="cursor:default">${photo ? `<img src="${photo}" alt="${d.name}" onerror="this.style.display='none'">` : ''}
+          <div class="cap"><h3>${d.name}</h3><p>${d.dates} · ${d.hotel}</p><span class="soft-badge gold">${d.mood}</span><span class="soft-badge">${enviesRemaining(d.id)} envies restantes</span></div></article>
+        <p class="page-sub">${d.desc}</p>
+        <button class="menu-big menu-accent" onclick="goVisites('${d.id}','now')">🧭 Et maintenant ?<small>Choisir la suite, selon où tu es</small></button>
+        <button class="menu-big" onclick="goEnvies('${d.id}')">✨ Mes envies<small>Cocher, voir les fiches, marquer fait</small></button>
+        <button class="menu-big" onclick="goVisites('${d.id}','food')">🍽️ Manger &amp; boire<small>Selon l’humeur, près de toi</small></button>
+        <button class="menu-big" onclick="goVisites('${d.id}','rest')">🧘 Se reposer<small>Bar, parc, massage, café</small></button>
+        <button class="menu-big" onclick="goVisites('${d.id}','pratique')">🏧 Pratique<small>DAB, laundry, transports, bons plans</small></button>
+        <div class="kicker" style="margin-top:20px;">Logistique ici</div>
+        <div class="timeline">${steps.map(([kind,id,title,sub]) => `<div class="tl-step" onclick="openLogistiqueDetail('${kind}','${id}')"><span class="chev">›</span><b>${title}</b><span>${sub}</span></div>`).join('')}</div>
+        ${hotel ? `<button class="menu-big" onclick="openLogistiqueDetail('hotel','${hotel.id}')">🏨 ${hotel.name}<small>${hotel.dates} · ${hotel.ref}</small></button>` : ''}`;
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function closeDestination() {
+      document.getElementById('destination-page').classList.add('hidden');
+      document.getElementById('sejour-home').classList.remove('hidden');
+      renderSejour(); window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function goVisites(dest, mode) { appData.now.dest = dest; saveAppState(); switchTab('visites'); openVisitesMode(mode); }
+    function goEnvies(dest) { enviesDestFilter = dest; switchTab('envies'); }
+    function openLogistiqueDetail(kind, id) {
+      const idx = LOGISTIQUE.findIndex(x => x[1] === id);
+      const next = idx >= 0 && LOGISTIQUE[idx + 1] ? LOGISTIQUE[idx + 1][2] : 'Fin du séjour';
+      const [price, cancel] = LOGISTIQUE_EXTRA[id] || ['Voir réservation','Voir conditions'];
+      const img = document.getElementById('modal-img');
+      if (kind === 'hotel') {
+        const h = appData.hebergements.find(x => x.id === id); if (!h) return;
+        const url = getPlacePhotoUrl(id); img.src = url || ''; img.style.display = url ? 'block' : 'none';
+        document.getElementById('modal-body').innerHTML = `
+          <span class="badge badge-hotel">🏨 Hôtel · ${h.dates}</span>
+          <h2 style="font-size:1.2rem;font-weight:850;margin:8px 0;">${h.name}</h2>
+          <div class="info-block"><div class="info-block-title">📍 Adresse</div><div>${h.address}</div></div>
+          <div class="info-block"><div class="info-block-title">🔑 Horaires</div><div>Check-in ${h.checkIn} · Check-out ${h.checkOut}<br>${h.board}</div></div>
+          <div class="info-block"><div class="info-block-title">🎟️ Référence · Prix</div><div>${h.ref}<br>${price}</div></div>
+          <div class="info-block"><div class="info-block-title">↩️ Annulation</div><div>${cancel}</div></div>
+          <div class="info-block"><div class="info-block-title">💡 À savoir</div><div>${h.notes}</div></div>
+          <div class="info-block"><div class="info-block-title">➡️ Enchaînement</div><div>${next}</div></div>
+          <div class="btn-group"><button class="btn btn-primary" onclick="openMapsLink('${h.mapQuery.replace(/'/g,"\\'")}')">🗺️ Google Maps</button>
+          <button class="btn" onclick="copyText('${h.ref}','Référence')">📋 Copier la référence</button></div>`;
+      } else {
+        const t = appData.transports.find(x => x.id === id); if (!t) return;
+        img.style.display = 'none';
+        document.getElementById('modal-body').innerHTML = `
+          <span class="badge ${t.type === 'flight' ? 'badge-flight' : 'badge-ferry'}">${t.type === 'flight' ? '✈️ Vol' : t.type === 'transfer' ? '🚗 Transfert' : '⛴️ Ferry'} · ${t.date}</span>
+          <h2 style="font-size:1.2rem;font-weight:850;margin:8px 0;">${t.route}</h2>
+          <div class="info-block"><div class="info-block-title">🕒 Horaires</div><div>Départ ${t.dep} → Arrivée ${t.arr}<br>${t.company}</div></div>
+          <div class="info-block"><div class="info-block-title">🎟️ Référence · Prix</div><div>${t.ref}<br>${price}</div></div>
+          <div class="info-block"><div class="info-block-title">↩️ Annulation</div><div>${cancel}</div></div>
+          <div class="info-block"><div class="info-block-title">💡 À savoir</div><div>${t.notes}</div></div>
+          <div class="info-block"><div class="info-block-title">➡️ Enchaînement</div><div>${next}</div></div>
+          <div class="btn-group"><button class="btn btn-primary" onclick="copyText('${t.ref}','Référence')">📋 Copier ${t.ref}</button></div>`;
+      }
+      document.getElementById('detail-modal').classList.add('open');
     }
 
-    function switchKLSub(sub) {
-      currentKLSub = sub;
-      ['quartiers', 'trajets', 'shopping', 'adresses', 'selection'].forEach(s => {
-        document.getElementById('kl-view-' + s).classList.toggle('hidden', s !== sub);
-        document.getElementById('kl-sub-' + s).classList.toggle('active', s === sub);
-      });
-      if (sub === 'selection') renderKLSelection();
+    function renderVisitesHome() {
+      const dest = nowDest(), cur = nowCurrent();
+      const d = DESTINATIONS.find(x => x.id === dest);
+      document.getElementById('visites-home').innerHTML = `
+        <div class="kicker">Visites</div><div class="page-title">${d ? d.name : 'Visites'}</div>
+        <div class="page-sub">Tu es : ${cur.name} · ${enviesRemaining(dest)} envie${enviesRemaining(dest) > 1 ? 's' : ''} restante${enviesRemaining(dest) > 1 ? 's' : ''} ici. Destination déduite de la date, modifiable :</div>
+        <div class="envies-filters">${DESTINATIONS.map(x => `<button class="envies-chip ${dest === x.id ? 'active' : ''}" onclick="setNowDest('${x.id}');renderVisitesHome()">${x.name}</button>`).join('')}</div>
+        <button class="menu-big menu-accent" onclick="openVisitesMode('now')">🧭 Et maintenant ?<small>Choisir la suite, selon où tu es</small></button>
+        <button class="menu-big" onclick="goEnvies('${dest}')">✨ Mes envies<small>Cocher, voir les fiches, marquer fait</small></button>
+        <button class="menu-big" onclick="openVisitesMode('food')"><span class="menu-row"><span class="menu-ico">🍽️</span><span>Manger &amp; boire<small>Selon l’humeur, près de toi</small></span></span></button>
+        <button class="menu-big" onclick="openVisitesMode('rest')"><span class="menu-row"><span class="menu-ico">🧘</span><span>Se reposer<small>Bar, parc, massage, café</small></span></span></button>
+        <button class="menu-big" onclick="openVisitesMode('pratique')"><span class="menu-row"><span class="menu-ico">🏧</span><span>Pratique<small>DAB, laundry, transports, bons plans</small></span></span></button>`;
     }
-
-    function switchLGKSub(sub) {
-      currentLGKSub = sub;
-      ['sunset', 'restos', 'spas', 'favs'].forEach(s => {
-        document.getElementById('lgk-view-' + s).classList.toggle('hidden', s !== sub);
-        document.getElementById('lgk-sub-' + s).classList.toggle('active', s === sub);
-      });
-      renderLangkawi();
+    function showVisitesHome() {
+      document.getElementById('visites-home').classList.remove('hidden');
+      document.getElementById('visites-now').classList.add('hidden');
+      document.getElementById('visites-pratique').classList.add('hidden');
+      renderVisitesHome();
     }
-
-    function switchLipeSub(sub) {
-      currentLipeSub = sub;
-      ['carte', 'fiches', 'favs'].forEach(s => {
-        document.getElementById('lipe-view-' + s).classList.toggle('hidden', s !== sub);
-        document.getElementById('lipe-sub-' + s).classList.toggle('active', s === sub);
-      });
-      renderKohLipe();
-      renderEnvies();
+    function openVisitesMode(mode) {
+      if (mode === 'pratique') { renderPratique(); return; }
+      document.getElementById('visites-home').classList.add('hidden');
+      document.getElementById('visites-pratique').classList.add('hidden');
+      document.getElementById('visites-now').classList.remove('hidden');
+      nowScreen = mode === 'now' ? 'home' : mode;
+      renderNow(); window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function renderPratique() {
+      const dest = nowDest();
+      let items = [];
+      if (dest === 'kl') items = KL_ADDRESSES.filter(x => x.cat === 'Pratique');
+      if (dest === 'lipe') items = LIPE_PLACES.filter(x => x.cat === 'Pratique');
+      if (dest === 'langkawi') items = [...LANGKAWI_DATA.visites.filter(x => x.id === 'lgk_cenangmall'), ...LANGKAWI_DATA.restos.filter(x => x.lateNight)];
+      document.getElementById('visites-home').classList.add('hidden');
+      document.getElementById('visites-now').classList.add('hidden');
+      const box = document.getElementById('visites-pratique');
+      box.classList.remove('hidden');
+      box.innerHTML = `<button class="back-btn" onclick="showVisitesHome()">‹ Visites</button>
+        <div class="kicker">Pratique</div><div class="page-title">${NOW_DEST_LABEL[dest]}</div>
+        <div class="page-sub">DAB, laundry, transports et repères utiles, sans fouiller.</div>
+        ${items.map(x => `<button class="menu-big" onclick="openDetailModal('${x.id}','any')">${x.name}<small>${x.price}</small></button>`).join('')}
+        <button class="menu-big menu-accent" onclick="switchTab('reglages')">💱 Convertisseur<small>Taux mis à jour automatiquement chaque jour</small></button>
+        <button class="menu-big" onclick="switchTab('sejour')">✈️ Transports &amp; hôtels<small>Frise logistique du séjour</small></button>`;
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function onSimDateChange() {
+      appData.now.dest = nowDestByDate(); appData.now.currentId = null; saveAppState();
+      renderDashboard(); renderSejour(); renderVisitesHome(); renderNow();
     }
 
     // =========================================================================
@@ -2278,6 +2377,7 @@
     // =========================================================================
     function renderDashboard() {
       const box = document.getElementById('dashboard-section');
+      if (!box) return;
       const sel = document.getElementById('sim-date-select').value;
       const todayStr = sel === 'auto' ? new Date().toISOString().slice(0, 10) : sel;
 
@@ -2287,7 +2387,7 @@
           badge: 'Jour 1 • Départ Genève',
           title: 'Genève (GVA) ➔ Doha (DOH)',
           sub: 'Vol Qatar Airways QR0100 à 15:25 • Escale nuit à Doha',
-          ctaLabel: 'Consulter les vols ➔',
+          ctaLabel: 'Voir le détail ➔',
           ctaAction: "jumpFromDashboard('transports', 't1')",
           alerts: [
             { type: 'warn', text: '🛂 MDAC Malaisie : vérifier que le formulaire numérique Malaysia Digital Arrival Card est bien rempli (valable 3 jours avant arrivée le 15/01).' },
@@ -2299,7 +2399,7 @@
           badge: 'Jour 2 • Arrivée Malaisie',
           title: 'Doha ➔ Kuala Lumpur ➔ Langkawi',
           sub: 'Arrivée KUL 14:40 • Vol MH1450 à 18:25 • Pelangi Beach Resort',
-          ctaLabel: 'Voir les horaires vols ➔',
+          ctaLabel: 'Voir le détail ➔',
           ctaAction: "jumpFromDashboard('transports', 't2')",
           alerts: [
             { type: 'warn', text: '🧳 Escale KUL (3h50) : récupérer les valises après l’immigration Malaisie puis ré-enregistrer chez Malaysia Airlines (vol séparé).' },
@@ -2322,7 +2422,7 @@
           badge: 'Jour 4 • Langkawi (Veille Ferry)',
           title: 'Dernière journée à Langkawi & Préparation Koh Lipe',
           sub: 'Ferry demain à 14:00 vers la Thaïlande, check-in dès 12:00 à Kuah Jetty',
-          ctaLabel: 'Vérifier le ferry de demain ➔',
+          ctaLabel: 'Voir le ferry ➔',
           ctaAction: "jumpFromDashboard('transports', 't4')",
           alerts: [
             { type: 'danger', text: '📱 TDAC Thaïlande : remplir obligatoirement le Thailand Digital Arrival Card en ligne aujourd’hui avant le passage frontière de demain !' },
@@ -2368,7 +2468,7 @@
           badge: 'Jour 8 • Koh Lipe (Veille Retour Malaisie)',
           title: 'Dernier jour sur l’île & Formalités Retour Malaisie',
           sub: 'Ferry retour demain à 10:45 (heure thaïlandaise), check-in 08:45',
-          ctaLabel: 'Vérifier le ferry retour ➔',
+          ctaLabel: 'Voir le ferry ➔',
           ctaAction: "jumpFromDashboard('transports', 't5')",
           alerts: [
             { type: 'danger', text: '🛂 MDAC Malaisie (2e entrée) : remplir à nouveau le formulaire numérique Malaysia Digital Arrival Card aujourd’hui pour votre retour en Malaisie demain !' }
@@ -2402,7 +2502,7 @@
           badge: 'Jour 11 • Kuala Lumpur',
           title: 'Chinatown, Merdeka & Batu Caves',
           sub: 'PARKROYAL COLLECTION • Simulateur de trajets MRT/LRT disponible',
-          ctaLabel: 'Calculer un trajet métro ➔',
+          ctaLabel: 'Et maintenant ? ➔',
           ctaAction: "jumpFromDashboard('visites', 'kl-trajets')",
           alerts: [
             { type: 'ok', text: '🚇 Ligne MRT Verte directe depuis Bukit Bintang vers Merdeka 118 (1 arrêt) et Pasar Seni / Chinatown (2 arrêts).' }
@@ -2437,7 +2537,7 @@
         badge: 'Itinéraire Confirmé • 14 – 26 Janvier 2027',
         title: 'Genève ➔ Langkawi ➔ Koh Lipe ➔ Kuala Lumpur',
         sub: '8 trajets (vols & ferries) • 3 hôtels • Guide complet hors-ligne',
-        ctaLabel: 'Consulter les vols ➔',
+        ctaLabel: 'Voir le détail ➔',
         ctaAction: "jumpFromDashboard('transports', 't1')",
         alerts: [
           { type: 'warn', text: '🛂 Pensez aux formulaires numériques gratuits dans les 3 jours avant chaque entrée : MDAC (Malaisie le 15/01 et le 22/01) et TDAC (Thaïlande le 18/01).' },
@@ -2468,166 +2568,18 @@
     }
 
     function jumpFromDashboard(target, subId) {
-      if (target === 'transports') {
-        const el = document.getElementById('transport-' + subId) || document.getElementById('transports-list');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } else if (target === 'visites') {
-        switchTab('visites');
-        if (subId === 'kl-trajets') {
-          switchDest('kl');
-          switchKLSub('trajets');
-        } else {
-          switchDest(subId);
-        }
-      }
+      if (target === 'transports') openLogistiqueDetail('transport', subId);
+      else if (subId === 'kl-trajets') { setNowDest('kl'); switchTab('visites'); openVisitesMode('now'); }
+      else openDestination(subId);
     }
 
     // =========================================================================
     // 6. RENDU TRANSPORTS & HÔTELS
     // =========================================================================
-    function renderTransports() {
-      const box = document.getElementById('transports-list');
-      box.innerHTML = appData.transports.map(t => `
-        <div class="card" id="transport-${t.id}">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
-            <span class="badge ${t.type === 'flight' ? 'badge-flight' : 'badge-ferry'}">
-              ${t.type === 'flight' ? '✈️ Vol' : t.type === 'transfer' ? '🚗 Transfert' : '🚤 Speedboat'} • ${t.date}
-            </span>
-            <button class="btn btn-sm" onclick="copyText('${t.ref}', 'Référence')">📋 ${t.ref}</button>
-          </div>
-          <div style="font-size:1rem; font-weight:800; margin-bottom:4px;">${t.route}</div>
-          <div style="font-size:0.85rem; font-weight:700; color:var(--primary); margin-bottom:6px;">
-            🕒 Départ ${t.dep} ➔ Arrivée ${t.arr} • ${t.company}
-          </div>
-          <div style="font-size:0.8rem; color:var(--text-muted); background:var(--bg-subtle); padding:8px 10px; border-radius:10px;">
-            ${t.notes}
-          </div>
-        </div>
-      `).join('');
-    }
+    function renderTransports() { renderSejour(); }
+    function renderHebergements() { renderSejour(); }
 
-    function renderHebergements() {
-      const box = document.getElementById('hotels-list');
-      box.innerHTML = appData.hebergements.map(h => `
-        <div class="place-card" style="margin-bottom:14px;">
-          ${renderVisualBanner(h.id, h.board, h.dates)}
-          <div class="place-body">
-            <div>
-              <div class="place-title">${h.name}</div>
-              <div class="place-meta">📍 ${h.address}</div>
-              <div style="font-size:0.8rem; font-weight:700; color:var(--text-main); margin:6px 0;">
-                🔑 Check-in : ${h.checkIn} • Check-out : ${h.checkOut}
-              </div>
-              <div style="font-size:0.81rem; color:var(--text-muted);">${h.notes}</div>
-            </div>
-            <div class="btn-group">
-              <button class="btn btn-sm btn-primary" onclick="openMapsLink('${h.mapQuery.replace(/'/g, "\\'")}')">🗺️ Google Maps</button>
-              <button class="btn btn-sm" onclick="copyText('${h.ref}', 'Dossier')">📋 ${h.ref}</button>
-            </div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // =========================================================================
-    // 7. RENDU KUALA LUMPUR (QUARTIERS, TRAJETS, SHOPPING, SÉLECTION)
-    // =========================================================================
-    function renderKLQuartiers() {
-      const pillsBox = document.getElementById('kl-quartier-pills');
-      pillsBox.innerHTML = KL_QUARTERS.map(q => `
-        <button class="sub-tab ${currentKLQuarter === q.id ? 'active' : ''}" onclick="currentKLQuarter='${q.id}'; renderKLQuartiers();">
-          ${q.label}
-        </button>
-      `).join('');
-
-      const grid = document.getElementById('kl-quartiers-grid');
-      const term = currentKLSearch.trim().toLowerCase();
-      const filtered = KL_ATTRACTIONS.filter(a => {
-        const matchQ = currentKLQuarter === 'all' || a.quarter === currentKLQuarter;
-        const matchS = !term || a.name.toLowerCase().includes(term) || a.desc.toLowerCase().includes(term) || a.quarter.toLowerCase().includes(term);
-        return matchQ && matchS;
-      });
-
-      grid.innerHTML = filtered.length === 0
-        ? `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--text-muted); font-size:0.84rem;">Aucun lieu trouvé pour « ${currentKLSearch} ».</div>`
-        : filtered.map(item => {
-            const isSelected = appData.klSelection.includes(item.id);
-            return `
-              <div class="place-card">
-                <div onclick="openDetailModal('${item.id}', 'kl')">
-                  ${renderVisualBanner(item.id, item.quarter, '⏱️ ' + item.duration)}
-                </div>
-                <div class="place-body">
-                  <div>
-                    <div class="place-title" onclick="openDetailModal('${item.id}', 'kl')">${item.name}</div>
-                    <div class="place-meta">${item.price.split('•')[0]}</div>
-                    <div class="place-desc">${item.desc}</div>
-                  </div>
-                  <div class="btn-group">
-                    <button class="btn btn-sm btn-primary" onclick="openDetailModal('${item.id}', 'kl')">📖 Détails &amp; Tarifs</button>
-                    <button class="btn btn-sm ${isSelected ? 'btn-accent' : ''}" onclick="toggleKLSelection('${item.id}')">
-                      ${isSelected ? '⭐ Sélectionné' : '+ Sélection'}
-                    </button>
-                    <button class="btn btn-sm" onclick="openRouteTo('${item.id}')">🚇 Y aller</button>
-                  </div>
-                </div>
-              </div>
-            `;
-          }).join('');
-
-      document.getElementById('kl-sel-count').textContent = appData.klSelection.length;
-    }
-
-    function renderKLShopping() {
-      const grid = document.getElementById('kl-shopping-grid');
-      grid.innerHTML = KL_SHOPPING.map(item => {
-        const isSelected = appData.klSelection.includes(item.id);
-        return `
-          <div class="place-card">
-            <div onclick="openDetailModal('${item.id}', 'mall')">
-              ${renderVisualBanner(item.id, item.quarter, '🛍️ Mall')}
-            </div>
-            <div class="place-body">
-              <div>
-                <div class="place-title" onclick="openDetailModal('${item.id}', 'mall')">${item.name}</div>
-                <div class="place-meta">${item.price}</div>
-                <div class="place-desc">${item.desc}</div>
-              </div>
-              <div class="btn-group">
-                <button class="btn btn-sm btn-primary" onclick="openDetailModal('${item.id}', 'mall')">📖 Détails</button>
-                <button class="btn btn-sm ${isSelected ? 'btn-accent' : ''}" onclick="toggleKLSelection('${item.id}')">
-                  ${isSelected ? '⭐ Sélectionné' : '+ Sélection'}
-                </button>
-                <button class="btn btn-sm" onclick="openRouteTo('${item.id}')">🚇 Y aller</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderKLAdresses() {
-      const grid = document.getElementById('kl-adresses-grid');
-      if (!grid) return;
-      grid.innerHTML = KL_ADDRESSES.map(item => `
-        <div class="place-card">
-          <div onclick="openDetailModal('${item.id}', 'kladdr')">
-            ${renderVisualBanner(item.id, item.cat, item.quarter)}
-          </div>
-          <div class="place-body">
-            <div>
-              <div class="place-title" onclick="openDetailModal('${item.id}', 'kladdr')">${item.name}</div>
-              <div class="place-meta">${item.price.split('•')[0]}</div>
-              <div class="place-desc">${item.desc}</div>
-            </div>
-            <div class="btn-group">
-              <button class="btn btn-sm btn-primary" onclick="openDetailModal('${item.id}', 'kladdr')">📖 Détails &amp; Tarifs</button>
-              <button class="btn btn-sm" onclick="openMapsLink('${item.mapQuery.replace(/'/g, "\\'")}')">🗺️ Maps</button>
-            </div>
-          </div>
-        </div>`).join('');
-    }
-
+    // Anciens écrans par destination supprimés : fiches dans Envies / Manger / Repos / Pratique.
     function toggleKLSelection(id) {
       const idx = appData.klSelection.indexOf(id);
       if (idx >= 0) {
@@ -2639,132 +2591,18 @@
       }
       syncEnvieWanted(id, appData.klSelection.includes(id));
       saveAppState();
-      renderKLQuartiers();
-      renderKLShopping();
-      renderKLAdresses();
-      renderKLSelection();
+      renderEnvies(); renderSejour();
       renderEnvies();
     }
 
-    function renderKLSelection() {
-      const box = document.getElementById('kl-selection-list');
-      const allKL = [...KL_ATTRACTIONS, ...KL_SHOPPING];
-      const items = appData.klSelection.map(id => allKL.find(x => x.id === id)).filter(Boolean);
-
-      if (items.length === 0) {
-        box.innerHTML = `
-          <div class="card" style="text-align:center; padding:24px;">
-            <div style="font-size:1.5rem; margin-bottom:6px;">⭐</div>
-            <div style="font-weight:800; margin-bottom:4px;">Votre sélection est vide</div>
-            <div style="font-size:0.82rem; color:var(--text-muted);">
-              Parcourez les quartiers ou les 5 malls et appuyez sur « + Sélection » pour composer votre programme sur mesure.
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      box.innerHTML = items.map((item, i) => `
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-            <div>
-              <span class="badge badge-ferry">${i + 1}. ${item.quarter}</span>
-              <div style="font-size:0.95rem; font-weight:800; margin-top:4px;">${item.name}</div>
-              <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">⏱️ ${item.duration} • ${item.price.split('•')[0]}</div>
-            </div>
-            <button class="btn btn-sm" onclick="toggleKLSelection('${item.id}')">✕</button>
-          </div>
-          <div class="btn-group">
-            <button class="btn btn-sm btn-primary" onclick="openDetailModal('${item.id}', '${item.id.startsWith('mall') ? 'mall' : 'kl'}')">📖 Fiche complète</button>
-            <button class="btn btn-sm" onclick="openRouteTo('${item.id}')">🚇 Calculer trajet</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
     function openRouteTo(destId) {
-      switchTab('visites');
-      switchDest('kl');
-      switchKLSub('trajets');
-      const toSel = document.getElementById('kl-route-to');
-      if (toSel) {
-        toSel.value = destId;
-        renderKLRouteOptions();
-      }
+      const place = nowPlace(destId);
+      if (place) { appData.now.dest = place.dest; saveAppState(); }
+      switchTab('visites'); openVisitesMode('now'); nowGo('transport', destId);
     }
-
-    function populateKLRouteSelects() {
-      const fromSel = document.getElementById('kl-route-from');
-      const toSel = document.getElementById('kl-route-to');
-      if (!fromSel || !toSel) return;
-
-      const prevFrom = fromSel.value || 'hotel_parkroyal';
-      const prevTo = toSel.value || 'kl_petronas';
-
-      const quarters = [...new Set(KL_ROUTE_NODES.map(n => n.quarter))];
-      const optionsHTML = quarters.map(q => {
-        const nodes = KL_ROUTE_NODES.filter(n => n.quarter === q);
-        return `<optgroup label="📍 Quartier : ${q}">
-          ${nodes.map(n => `<option value="${n.id}">${n.label}</option>`).join('')}
-        </optgroup>`;
-      }).join('');
-
-      fromSel.innerHTML = optionsHTML;
-      toSel.innerHTML = optionsHTML;
-      fromSel.value = prevFrom;
-      toSel.value = prevTo;
-      renderKLRouteOptions();
-    }
-
-    function swapKLRoute() {
-      const fromSel = document.getElementById('kl-route-from');
-      const toSel = document.getElementById('kl-route-to');
-      const tmp = fromSel.value;
-      fromSel.value = toSel.value;
-      toSel.value = tmp;
-      renderKLRouteOptions();
-    }
-
-    function renderKLRouteOptions() {
-      const fromId = document.getElementById('kl-route-from').value;
-      const toId = document.getElementById('kl-route-to').value;
-      const a = KL_ROUTE_NODES.find(n => n.id === fromId);
-      const b = KL_ROUTE_NODES.find(n => n.id === toId);
-
-      const sameQ = a && b && a.quarter === b.quarter;
-      document.getElementById('kl-from-quarter').textContent = a ? `Quartier : ${a.quarter} • Station : ${a.stationName}` : '';
-      document.getElementById('kl-to-quarter').innerHTML = b
-        ? `Quartier : ${b.quarter} • Station : ${b.stationName} ${sameQ ? '<span class="badge badge-ferry" style="margin-left:6px;">✨ Même quartier</span>' : ''}`
-        : '';
-
-      const plan = computeKLTransitPlan(fromId, toId);
-      const resBox = document.getElementById('kl-route-results');
-      if (!plan) return;
-
-      resBox.innerHTML = `
-        <div class="card" style="border-left:4px solid var(--primary);">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
-            <span style="font-size:0.95rem; font-weight:800; color:var(--primary);">${plan.mode}</span>
-            <span class="badge badge-flight">⏱️ ${plan.duration} • 💳 ${plan.cost}</span>
-          </div>
-          <div style="font-size:0.82rem; font-weight:600; color:var(--text-main); margin-bottom:10px;">
-            ${plan.summary}
-          </div>
-          <div style="display:flex; flex-direction:column; gap:8px;">
-            ${plan.steps.map((s, idx) => `
-              <div style="display:flex; gap:8px; align-items:flex-start; background:var(--bg-subtle); padding:9px 11px; border-radius:10px; font-size:0.81rem;">
-                <span style="background:var(--primary); color:#fff; font-weight:800; font-size:0.7rem; width:20px; height:20px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;">${idx + 1}</span>
-                <span>${s}</span>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    // =========================================================================
-    // 8. RENDU LANGKAWI & KOH LIPE (AVEC CARTE INTERACTIVE & FAVORIS)
-    // =========================================================================
+    function populateKLRouteSelects() {}
+    function swapKLRoute() {}
+    function renderKLRouteOptions() {}
     function toggleFavorite(dest, id) {
       const arr = dest === 'lgk' ? appData.lgkFavorites : appData.lipeFavorites;
       const idx = arr.indexOf(id);
@@ -2777,222 +2615,8 @@
       }
       syncEnvieWanted(id, arr.includes(id));
       saveAppState();
-      if (dest === 'lgk') renderLangkawi();
-      else renderKohLipe();
+      renderEnvies(); renderSejour();
       renderEnvies();
-    }
-
-    function renderLangkawi() {
-      const renderCards = (list, targetElId) => {
-        const el = document.getElementById(targetElId);
-        if (!el) return;
-        if (list.length === 0) {
-          el.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted); font-size:0.84rem;">Aucun favori enregistré à Langkawi pour le moment.</div>`;
-          return;
-        }
-        el.innerHTML = `<div class="visual-grid">` + list.map(item => {
-          const isFav = appData.lgkFavorites.includes(item.id);
-          return `
-            <div class="place-card">
-              <div onclick="openDetailModal('${item.id}', 'lgk')">
-                ${renderVisualBanner(item.id, 'Pantai Cenang', '🚶 ' + item.distance)}
-              </div>
-              <div class="place-body">
-                <div>
-                  <div class="place-title" onclick="openDetailModal('${item.id}', 'lgk')">${item.name}</div>
-                  <div class="place-meta">${item.price.split('•')[0]}</div>
-                  <div class="place-desc">${item.desc}</div>
-                </div>
-                <div class="btn-group">
-                  <button class="btn btn-sm btn-primary" onclick="openDetailModal('${item.id}', 'lgk')">📖 Détails &amp; Tarifs</button>
-                  <button class="btn btn-sm ${isFav ? 'btn-accent' : ''}" onclick="toggleFavorite('lgk', '${item.id}')">
-                    ${isFav ? '⭐ Favori' : '☆ Favori'}
-                  </button>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('') + `</div>`;
-      };
-
-      renderCards([...LANGKAWI_DATA.visites, ...LANGKAWI_DATA.sunset], 'lgk-view-sunset');
-      renderCards(LANGKAWI_DATA.restos, 'lgk-view-restos');
-      renderCards(LANGKAWI_DATA.spas, 'lgk-view-spas');
-
-      const allLGK = [...LANGKAWI_DATA.sunset, ...LANGKAWI_DATA.restos, ...LANGKAWI_DATA.spas, ...LANGKAWI_DATA.visites];
-      const favList = allLGK.filter(x => appData.lgkFavorites.includes(x.id));
-      renderCards(favList, 'lgk-view-favs');
-    }
-
-    function renderKohLipe() {
-      const mapBox = document.getElementById('lipe-view-carte');
-      const selectedPin = LIPE_PLACES.find(p => p.id === selectedLipePinId) || LIPE_PLACES[0];
-      const isFavPin = appData.lipeFavorites.includes(selectedPin.id);
-
-      mapBox.innerHTML = `
-        <div class="card">
-          <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:8px;">
-            Touchez un repère coloré sur l’archipel ou glissez la carte au doigt :
-          </div>
-          <div class="lipe-map-wrapper" id="lipe-map-box">
-            <svg id="lipe-svg" viewBox="0 0 320 300" style="width:100%; height:100%; transform-origin:center center; transform: translate(${lipeMapX}px, ${lipeMapY}px) scale(${lipeMapScale});">
-              <rect x="-100" y="-100" width="520" height="500" fill="#a5f3fc"/>
-              <path d="M18,22 Q48,14 68,35 Q62,56 30,54 Q12,44 18,22 Z" fill="#86efac" stroke="#15803d" stroke-width="1.5"/>
-              <text x="38" y="34" font-size="8" font-weight="700" fill="#14532d" text-anchor="middle">Koh Rawi</text>
-              <circle cx="65" cy="70" r="10" fill="#475569" stroke="#0f172a" stroke-width="1.5"/>
-              <text x="65" y="88" font-size="7.5" font-weight="700" fill="#0f172a" text-anchor="middle">Koh Hin Ngam</text>
-              <path d="M125,30 Q185,15 245,42 Q255,82 215,92 Q165,95 130,78 Q112,55 125,30 Z" fill="#86efac" stroke="#15803d" stroke-width="1.5"/>
-              <text x="185" y="52" font-size="10" font-weight="800" fill="#14532d" text-anchor="middle">KOH ADANG</text>
-              <path d="M115,165 Q165,140 255,112 Q278,135 268,195 Q245,255 165,268 Q112,250 115,165 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
-              <path d="M135,175 Q175,155 240,145 Q248,185 225,225 Q170,238 135,175 Z" fill="#bbf7d0"/>
-              <text x="190" y="195" font-size="11" font-weight="800" fill="#0f172a" text-anchor="middle">KOH LIPE</text>
-
-              ${LIPE_PLACES.map(p => {
-                const active = p.id === selectedPin.id;
-                const color = p.cat === 'Plage' ? '#0284c7' : (p.cat === 'Resto' ? '#d97706' : (p.cat === 'Snorkeling' ? '#0d9488' : '#7c3aed'));
-                return `
-                  <g style="cursor:pointer;" onclick="selectLipePin('${p.id}')">
-                    <circle cx="${p.x}" cy="${p.y}" r="${active ? 10 : 7}" fill="${color}" stroke="#ffffff" stroke-width="2.5"/>
-                  </g>
-                `;
-              }).join('')}
-            </svg>
-            <div class="map-controls">
-              <button class="map-ctrl-btn" onclick="zoomLipeMap(0.25)">+</button>
-              <button class="map-ctrl-btn" onclick="zoomLipeMap(-0.25)">−</button>
-              <button class="map-ctrl-btn" onclick="resetLipeMap()">↺</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="place-card">
-          <div onclick="openDetailModal('${selectedPin.id}', 'lipe')">
-            ${renderVisualBanner(selectedPin.id, selectedPin.cat, 'Koh Lipe')}
-          </div>
-          <div class="place-body">
-            <div>
-              <div class="place-title" onclick="openDetailModal('${selectedPin.id}', 'lipe')">${selectedPin.name}</div>
-              <div class="place-meta">${selectedPin.price.split('•')[0]}</div>
-              <div class="place-desc">${selectedPin.desc}</div>
-            </div>
-            <div class="btn-group">
-              <button class="btn btn-sm btn-primary" onclick="openDetailModal('${selectedPin.id}', 'lipe')">📖 Détails &amp; Tarifs</button>
-              <button class="btn btn-sm ${isFavPin ? 'btn-accent' : ''}" onclick="toggleFavorite('lipe', '${selectedPin.id}')">
-                ${isFavPin ? '⭐ Favori' : '☆ Favori'}
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
-      initLipeMapDrag();
-
-      const renderLipeGrid = (list, elId) => {
-        const el = document.getElementById(elId);
-        if (!el) return;
-        if (list.length === 0) {
-          el.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted); font-size:0.84rem;">Aucun favori enregistré à Koh Lipe pour le moment.</div>`;
-          return;
-        }
-        el.innerHTML = `<div class="visual-grid">` + list.map(item => {
-          const isFav = appData.lipeFavorites.includes(item.id);
-          return `
-            <div class="place-card">
-              <div onclick="openDetailModal('${item.id}', 'lipe')">
-                ${renderVisualBanner(item.id, item.cat, 'Koh Lipe')}
-              </div>
-              <div class="place-body">
-                <div>
-                  <div class="place-title" onclick="openDetailModal('${item.id}', 'lipe')">${item.name}</div>
-                  <div class="place-meta">${item.price.split('•')[0]}</div>
-                  <div class="place-desc">${item.desc}</div>
-                </div>
-                <div class="btn-group">
-                  <button class="btn btn-sm btn-primary" onclick="openDetailModal('${item.id}', 'lipe')">📖 Détails &amp; Tarifs</button>
-                  <button class="btn btn-sm ${isFav ? 'btn-accent' : ''}" onclick="toggleFavorite('lipe', '${item.id}')">
-                    ${isFav ? '⭐ Favori' : '☆ Favori'}
-                  </button>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('') + `</div>`;
-      };
-
-      renderLipeGrid(LIPE_PLACES, 'lipe-view-fiches');
-      renderLipeGrid(LIPE_PLACES.filter(x => appData.lipeFavorites.includes(x.id)), 'lipe-view-favs');
-    }
-
-    function selectLipePin(id) {
-      selectedLipePinId = id;
-      renderKohLipe();
-    }
-
-    function zoomLipeMap(delta) {
-      lipeMapScale = Math.min(2.6, Math.max(0.8, lipeMapScale + delta));
-      applyLipeMapTransform();
-    }
-
-    function resetLipeMap() {
-      lipeMapScale = 1;
-      lipeMapX = 0;
-      lipeMapY = 0;
-      applyLipeMapTransform();
-    }
-
-    function applyLipeMapTransform() {
-      const svg = document.getElementById('lipe-svg');
-      if (svg) svg.style.transform = `translate(${lipeMapX}px, ${lipeMapY}px) scale(${lipeMapScale})`;
-    }
-
-    function initLipeMapDrag() {
-      const box = document.getElementById('lipe-map-box');
-      if (!box) return;
-      let isDragging = false;
-      let hasDragged = false;
-      let startX = 0;
-      let startY = 0;
-
-      box.onmousedown = e => {
-        if (e.target.closest('button')) return;
-        isDragging = true;
-        hasDragged = false;
-        startX = e.clientX - lipeMapX;
-        startY = e.clientY - lipeMapY;
-      };
-      window.onmousemove = e => {
-        if (!isDragging) return;
-        const dx = e.clientX - startX;
-        const dy = e.clientY - startY;
-        if (Math.abs(dx - lipeMapX) > 4 || Math.abs(dy - lipeMapY) > 4) hasDragged = true;
-        lipeMapX = dx;
-        lipeMapY = dy;
-        applyLipeMapTransform();
-      };
-      window.onmouseup = () => { isDragging = false; };
-
-      box.ontouchstart = e => {
-        if (e.target.closest('button') || e.touches.length !== 1) return;
-        isDragging = true;
-        hasDragged = false;
-        startX = e.touches[0].clientX - lipeMapX;
-        startY = e.touches[0].clientY - lipeMapY;
-      };
-      box.ontouchmove = e => {
-        if (!isDragging || e.touches.length !== 1) return;
-        const dx = e.touches[0].clientX - startX;
-        const dy = e.touches[0].clientY - startY;
-        if (Math.abs(dx - lipeMapX) > 4 || Math.abs(dy - lipeMapY) > 4) hasDragged = true;
-        lipeMapX = dx;
-        lipeMapY = dy;
-        applyLipeMapTransform();
-      };
-      box.ontouchend = () => { isDragging = false; };
-      box.onclick = e => {
-        if (hasDragged) {
-          e.stopPropagation();
-          hasDragged = false;
-        }
-      };
     }
 
     // =========================================================================
@@ -3097,7 +2721,7 @@
       showToast(wanted ? '✨ Ajouté à tes envies' : 'Retiré de tes envies');
       saveAppState();
       renderEnvies();
-      renderKLQuartiers(); renderKLShopping(); renderKLAdresses(); renderKLSelection(); renderLangkawi(); renderKohLipe();
+      renderSejour(); renderVisitesHome();
     }
 
     function toggleEnvieDone(id) {
@@ -3105,7 +2729,7 @@
       if (i >= 0) { appData.envies.done.splice(i, 1); showToast('Remis à faire'); }
       else { appData.envies.done.push(id); showToast('✓ Fait, bien joué'); }
       saveAppState();
-      renderEnvies();
+      renderEnvies(); renderSejour();
     }
 
     function setEnviesFilter(dest) { enviesDestFilter = dest; renderEnvies(); }
@@ -3162,12 +2786,12 @@
               <span class="envie-badge">🕐 ${meta[0]}</span>
               <span class="envie-badge">🎟️ ${meta[2]}</span>
             </div>
-            <p class="envie-desc">${item.desc}</p>
-            <p class="envie-secrets">✨ ${item.secrets}</p>
+            <p class="envie-desc">${item.desc || ''}</p>
+            <p class="envie-secrets">✨ ${item.secrets || ''}</p>
             <div class="envie-tips">
               <b>Pratique :</b> ${meta[3]}<br>
-              <b>Tarif repère :</b> ${item.price}<br>
-              <b>Astuce :</b> ${item.tips}
+              <b>Tarif repère :</b> ${item.price || 'À vérifier'}<br>
+              <b>Astuce :</b> ${item.tips || ''}
             </div>
             <div class="envie-actions">
               <button class="envie-btn ${isW ? 'on' : ''}" onclick="toggleEnvie('${item.id}')">${isW ? '✓ Envie cochée' : '＋ Ça me fait envie'}</button>
@@ -3399,7 +3023,7 @@
       saveAppState();
       showToast(`✓ ${to.name} : fait, bien joué`);
       nowScreen = 'home';
-      renderEnvies();
+      renderEnvies(); renderSejour(); renderVisitesHome();
       renderNow();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -3430,7 +3054,7 @@
       if (nowScreen === 'home') {
         const options = nowAllPlaces().filter(x => x.dest === dest)
           .map(x => `<option value="${x.id}" ${x.id === cur.id ? 'selected' : ''}>${x.name}</option>`).join('');
-        root.innerHTML = head('Et maintenant ?', `Tu es : ${cur.name}`,
+        root.innerHTML = `<button class="now-back" onclick="showVisitesHome()">‹ Visites</button>` + head('Et maintenant ?', `Tu es : ${cur.name}`,
           `${NOW_DEST_LABEL[dest]} · ${hour} · ${remaining} envie${remaining > 1 ? 's' : ''} restante${remaining > 1 ? 's' : ''} ici. Choisir la suite :`) + `
           <div class="envies-filters">${ENVIES_DESTS.map(d =>
             `<button class="envies-chip ${dest === d.id ? 'active' : ''}" onclick="setNowDest('${d.id}')">${d.label}</button>`).join('')}</div>
@@ -3516,6 +3140,9 @@
       else if (type === 'lgk') item = [...LANGKAWI_DATA.sunset, ...LANGKAWI_DATA.restos, ...LANGKAWI_DATA.spas, ...LANGKAWI_DATA.visites].find(x => x.id === id);
       else if (type === 'lipe') item = LIPE_PLACES.find(x => x.id === id);
       else if (type === 'kladdr') item = KL_ADDRESSES.find(x => x.id === id);
+      else item = [...KL_ATTRACTIONS, ...KL_SHOPPING, ...KL_ADDRESSES,
+        ...LANGKAWI_DATA.sunset, ...LANGKAWI_DATA.restos, ...LANGKAWI_DATA.spas, ...LANGKAWI_DATA.visites,
+        ...LIPE_PLACES].find(x => x.id === id);
       if (!item) return;
 
       const img = document.getElementById('modal-img');
@@ -3539,26 +3166,26 @@
 
         <div class="info-block">
           <div class="info-block-title">🎟️ Tarif &amp; Accès</div>
-          <div>${item.price}</div>
+          <div>${item.price || 'À vérifier'}</div>
         </div>
 
         <div class="info-block">
           <div class="info-block-title">🧭 Ce qu’il faut voir &amp; Ambiance</div>
-          <div>${item.desc}</div>
+          <div>${item.desc || ''}</div>
         </div>
 
         <div class="info-block" style="background:#fef3c7;">
           <div class="info-block-title" style="color:#92400e;">✨ Pépites, Secrets &amp; À ne pas manquer</div>
-          <div style="color:#78350f;">${item.secrets}</div>
+          <div style="color:#78350f;">${item.secrets || ''}</div>
         </div>
 
         <div class="info-block">
           <div class="info-block-title">💡 Astuces Pratiques</div>
-          <div>${item.tips}</div>
+          <div>${item.tips || ''}</div>
         </div>
 
         <div class="btn-group" style="margin-top:14px;">
-          ${isKL ? `<button class="btn btn-primary" onclick="closeDetailModal(); openRouteTo('${id}')">🚇 Calculer trajet depuis ma position</button>` : ''}
+          ${isKL ? `<button class="btn btn-primary" onclick="closeDetailModal(); openRouteTo('${id}')">🧭 Y aller depuis ma position</button>` : ''}
           <button class="btn" onclick="openMapsLink('${item.mapQuery.replace(/'/g, "\\'")}')">🗺️ Ouvrir dans Google Maps</button>
         </div>
       `;
@@ -3595,36 +3222,93 @@
       showToast(`✅ ${ok} photos sauvegardées hors-ligne`);
     }
 
+    function fmtRate(n) { return Number(n).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:4}); }
+    function rateDateLabel() {
+      const raw = appData.rates.rateDate || appData.rates.updatedAt;
+      if (!raw) return 'date inconnue';
+      const d = new Date(raw);
+      return isNaN(d) ? raw : d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+    }
+    function renderRateStatus(extra) {
+      const el = document.getElementById('rate-status'); if (!el) return;
+      const src = appData.rates.source ? ` · source ${appData.rates.source}` : '';
+      el.innerHTML = `<b>Taux du ${rateDateLabel()}</b>${src}<br>1 € = ${fmtRate(appData.rates.myr)} RM · 1 € = ${fmtRate(appData.rates.thb)} THB${extra ? '<br>' + extra : ''}`;
+    }
+    function applyRates(myr, thb, rateDate, source) {
+      appData.rates = { myr, thb, updatedAt:new Date().toISOString(), rateDate:rateDate || new Date().toISOString(), source };
+      document.getElementById('rate-myr').value = myr;
+      document.getElementById('rate-thb').value = thb;
+      saveAppState(); convertCurrency('eur'); renderRateStatus();
+    }
+    async function refreshExchangeRates(force) {
+      const updated = appData.rates.updatedAt ? new Date(appData.rates.updatedAt).getTime() : 0;
+      if (!force && updated && Date.now() - updated < 24 * 60 * 60 * 1000) { renderRateStatus(); return false; }
+      if (!navigator.onLine) { renderRateStatus('Hors-ligne : dernier taux connu conservé, il se mettra à jour au retour de la connexion.'); return false; }
+      renderRateStatus('Mise à jour automatique en cours…');
+      const fetchJson = async url => {
+        const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 8000);
+        try { const r = await fetch(url, { signal:ctrl.signal, cache:'no-store' }); if (!r.ok) throw new Error(r.status); return await r.json(); }
+        finally { clearTimeout(timer); }
+      };
+      try {
+        const j = await fetchJson('https://open.er-api.com/v6/latest/EUR');
+        if (j && j.rates && j.rates.MYR > 0 && j.rates.THB > 0) {
+          applyRates(j.rates.MYR, j.rates.THB, j.time_last_update_utc ? new Date(j.time_last_update_utc).toISOString() : null, 'open.er-api.com');
+          if (force) showToast('💱 Taux mis à jour');
+          return true;
+        }
+        throw new Error('réponse incomplète');
+      } catch (e1) {
+        try {
+          const j = await fetchJson('https://api.frankfurter.app/latest?from=EUR&to=MYR,THB');
+          if (j && j.rates && j.rates.MYR > 0 && j.rates.THB > 0) {
+            applyRates(j.rates.MYR, j.rates.THB, j.date || null, 'frankfurter.app');
+            if (force) showToast('💱 Taux mis à jour');
+            return true;
+          }
+          throw new Error('réponse incomplète');
+        } catch (e2) {
+          renderRateStatus('Mise à jour impossible pour le moment : dernier taux connu conservé, rien n’est bloqué.');
+          if (force) showToast('Taux conservés, mise à jour impossible');
+          return false;
+        }
+      }
+    }
     function updateExchangeRates() {
       const rMyr = parseFloat(document.getElementById('rate-myr').value);
       const rThb = parseFloat(document.getElementById('rate-thb').value);
       if (rMyr > 0) appData.rates.myr = rMyr;
       if (rThb > 0) appData.rates.thb = rThb;
-      saveAppState();
-      convertCurrency('eur');
+      appData.rates.updatedAt = new Date().toISOString();
+      appData.rates.rateDate = appData.rates.updatedAt;
+      appData.rates.source = 'correction manuelle';
+      saveAppState(); convertCurrency('eur'); renderRateStatus();
     }
-
+    function setQuickAmount(source, amount) {
+      document.getElementById('conv-' + source).value = amount;
+      convertCurrency(source); focusConverter(source);
+    }
+    function focusConverter(source) {
+      const el = document.getElementById('conv-' + source);
+      if (el) { el.focus(); el.select(); }
+    }
     function convertCurrency(source) {
       const eurEl = document.getElementById('conv-eur');
       const myrEl = document.getElementById('conv-myr');
       const thbEl = document.getElementById('conv-thb');
+      if (!eurEl || !myrEl || !thbEl) return;
       const rateMYR = appData.rates.myr || 4.75;
       const rateTHB = appData.rates.thb || 37.00;
-
+      const fmt = (n,d) => Number(n.toFixed(d)).toString();
       if (source === 'eur') {
         const eur = parseFloat(eurEl.value) || 0;
-        myrEl.value = (eur * rateMYR).toFixed(2);
-        thbEl.value = Math.round(eur * rateTHB);
+        myrEl.value = fmt(eur * rateMYR, 2); thbEl.value = Math.round(eur * rateTHB);
       } else if (source === 'myr') {
-        const myr = parseFloat(myrEl.value) || 0;
-        const eur = myr / rateMYR;
-        eurEl.value = eur.toFixed(2);
-        thbEl.value = Math.round(eur * rateTHB);
+        const eur = (parseFloat(myrEl.value) || 0) / rateMYR;
+        eurEl.value = fmt(eur, 2); thbEl.value = Math.round(eur * rateTHB);
       } else if (source === 'thb') {
-        const thb = parseFloat(thbEl.value) || 0;
-        const eur = thb / rateTHB;
-        eurEl.value = eur.toFixed(2);
-        myrEl.value = (eur * rateMYR).toFixed(2);
+        const eur = (parseFloat(thbEl.value) || 0) / rateTHB;
+        eurEl.value = fmt(eur, 2); myrEl.value = fmt(eur * rateMYR, 2);
       }
     }
 
@@ -3653,6 +3337,7 @@
             appData.rates = parsed.rates;
             document.getElementById('rate-myr').value = appData.rates.myr;
             document.getElementById('rate-thb').value = appData.rates.thb;
+            renderRateStatus();
           }
           saveAppState();
           convertCurrency('eur');
@@ -3671,7 +3356,7 @@
         if (badge) {
           badge.style.background = 'var(--danger-light)';
           badge.style.color = '#7f1d1d';
-          badge.textContent = '🔴 Ouvrez le lien https://...netlify.app dans Chrome pour activer le mode avion.';
+          badge.textContent = '🔴 Ouvre l’adresse GitHub de l’appli dans Chrome pour activer le mode avion.';
         }
         return;
       }
@@ -3680,7 +3365,7 @@
         const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
         await navigator.serviceWorker.ready;
         if ('caches' in window) {
-          const cache = await caches.open('voyage-2027-offline-v2');
+          const cache = await caches.open('voyage-2027-offline-v10');
           const resp = await fetch(location.href, { cache: 'no-store' });
           if (resp.ok) {
             await cache.put(location.href, resp.clone());
@@ -3697,21 +3382,17 @@
         if (badge) {
           badge.style.background = 'var(--danger-light)';
           badge.style.color = '#7f1d1d';
-          badge.textContent = '🔴 Fichier sw.js absent sur Netlify : glissez tout le dossier (avec sw.js) sur Netlify !';
+          badge.textContent = '🔴 Mode hors-ligne non activé : recharge la page une fois connecté.';
         }
       }
     }
 
     function renderAllViews() {
       renderDashboard();
-      renderTransports();
-      renderHebergements();
-      renderKLQuartiers();
-      renderKLShopping();
-      renderKLAdresses();
-      renderKLSelection();
-      renderLangkawi();
-      renderKohLipe();
+      renderSejour();
+      renderVisitesHome();
+      renderEnvies();
+      renderNow();
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
@@ -3720,15 +3401,14 @@
       document.getElementById('rate-thb').value = appData.rates.thb;
       registerOfflineServiceWorker();
       convertCurrency('eur');
-      populateKLRouteSelects();
+      renderRateStatus();
+      refreshExchangeRates(false);
       const restoredCount = await loadCachedPhotosFromIndexedDB();
       if (restoredCount > 0) {
         const st = document.getElementById('offline-cache-status');
         if (st) st.textContent = `✅ ${restoredCount} photos déjà en mémoire hors-ligne sur ce téléphone.`;
       }
       renderAllViews();
-      renderEnvies();
-      renderNow();
     });
   </script>
 </body>
