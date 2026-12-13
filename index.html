@@ -513,6 +513,24 @@
     .envie-btn.done-on { background:#2f7d5b; border-color:transparent; color:#fff; }
     .envie-links { display:flex; gap:8px; }
     .envie-link { flex:1; text-align:center; padding:9px; border-radius:12px; border:1px solid rgba(255,255,255,.16); color:#f5f1ea; text-decoration:none; font-size:.8rem; font-weight:700; background:rgba(255,255,255,.04); }
+
+    .envie-positioning { background:linear-gradient(135deg,rgba(232,192,122,.22),rgba(255,255,255,.06)); border:1px solid rgba(232,192,122,.4); border-radius:14px; padding:11px 12px; font-size:.86rem; line-height:1.55; margin-bottom:10px; }
+    .envie-positioning b { color:#e8c07a; }
+    .choose-box { display:grid; gap:8px; margin-bottom:10px; }
+    .choose-yes,.choose-no { border-radius:14px; padding:11px 12px; font-size:.83rem; line-height:1.55; }
+    .choose-yes { background:rgba(47,125,91,.28); border:1px solid rgba(110,231,183,.35); }
+    .choose-no { background:rgba(153,27,27,.22); border:1px solid rgba(252,165,165,.28); }
+    .choose-yes b{color:#a7f3d0}.choose-no b{color:#fecaca}
+    .mall-compare { background:rgba(255,255,255,.07); border:1px solid rgba(232,192,122,.38); border-radius:18px; padding:14px; margin-bottom:14px; }
+    .mall-compare h3 { font-size:1.05rem; margin-bottom:4px; }
+    .mall-compare .sub { font-size:.8rem; color:rgba(245,241,234,.66); line-height:1.5; margin-bottom:10px; }
+    .mall-row { display:flex; gap:10px; align-items:center; width:100%; text-align:left; font-family:inherit; color:#f5f1ea; background:rgba(13,43,46,.42); border:1px solid rgba(255,255,255,.1); border-radius:14px; padding:11px 12px; margin-bottom:8px; cursor:pointer; transition:transform .15s ease; }
+    .mall-row:active{transform:scale(.985)}
+    .mall-row .ico{font-size:1.25rem;flex:0 0 auto}
+    .mall-row b{display:block;font-size:.88rem}
+    .mall-row span{display:block;font-size:.78rem;color:rgba(245,241,234,.68);line-height:1.45;margin-top:2px}
+    .mall-row .chev{margin-left:auto;color:#e8c07a;font-size:1.2rem}
+    .distinct-line{font-size:.84rem;line-height:1.55;color:#f3d9a4;background:rgba(232,192,122,.1);border-left:3px solid #e8c07a;border-radius:0 12px 12px 0;padding:9px 11px;margin-bottom:10px}
     .envies-empty { text-align:center; padding:26px 16px; color:rgba(245,241,234,.7); font-size:.86rem; line-height:1.6; }
 
     /* ===== Et maintenant ? (refonte visites, morceau 2) ===== */
@@ -1136,10 +1154,16 @@
         quarter: 'Chinatown & Merdeka',
         name: 'Central Market (Pasar Seni) & Kasturi Walk',
         duration: '1h00',
-        price: 'Gratuit',
+        price: 'Gratuit • Tous les jours 10h–22h • MRT/LRT Pasar Seni',
         desc: 'Halle Art Déco climatisée de 1888 dédiée à l’artisanat malaisien (batik, étain, épices, souvenirs de qualité).',
         secrets: 'À l’étage, plusieurs petites galeries d’art et un food-court local très abordable.',
         tips: 'Juste devant la station MRT/LRT Pasar Seni.',
+        positioning: 'Le marché artisanal climatisé pour souvenirs en un arrêt, à coupler avec Chinatown : batik, étain, bois, art. Plus touristique et négociable que Kompleks Kraf.',
+        priceLevel: '€ à €€ — petits souvenirs dès ~25-30 RM, comparer les stands, négocier poliment si prix non affiché',
+        chooseIf: 'tu es à Chinatown/Pasar Seni et veux souvenirs sympas pas chers au frais, atelier batik DIY, Royal Selangor au rez-de-chaussée, sans aller jusqu’à Kompleks Kraf.',
+        avoidIf: 'tu veux l’artisanat le plus authentique/certifié au prix fixe : Kompleks Kraf gagne, à ~1 km de l’hôtel. Éviter les imprimés batik à moins de 30 RM présentés comme faits main.',
+        brands: 'Batik Emporium (vêtements dès ~29 RM, sacs ~29 RM), Royal Selangor, songket, cerfs-volants wau, marionnettes wayang kulit, galeries d’art, Kasturi Walk dehors.',
+        food: 'Makan Hall / food halls Pasar Besar et stands Kasturi Walk : repas local abordable, vérifier les prix affichés.',
         mapQuery: 'Central Market Kuala Lumpur'
       },
       {
@@ -1335,6 +1359,12 @@
         desc: 'Le temple du shopping chic de Bukit Bintang avec sa célèbre fontaine en cristal à l’entrée et ses 700 boutiques.',
         secrets: 'Au niveau 6, "Tokyo Street" reconstitue une rue japonaise traditionnelle avec lanternes et restaurants ramen/sushi.',
         tips: 'Point de départ direct de la passerelle climatisée vers KLCC.',
+        positioning: 'Le mall complet à pied de l’hôtel : luxe, beauté, mode milieu de gamme et restos, 700+ boutiques. Le choix par défaut si tu ne veux en faire qu’un.',
+        priceLevel: '€€ à €€€ — luxe niveaux 2-3, milieu de gamme au-dessus, pas de discount',
+        chooseIf: 'tu veux tout au même endroit sans transport : beauté/skincare large, alimentation à ramener, pause clim, dîner. Carte Tourist Privilege gratuite avec passeport (conciergeries niv. 2-3).',
+        avoidIf: 'tu cherches souvenirs artisanaux pas chers ou vêtements vraiment bon marché : va à Kompleks Kraf / Berjaya.',
+        brands: 'Chanel, Hermès, Cartier, Louis Vuitton ; beauté SK-II, Sulwhasoo, La Prairie, diptyque, Aesop, Kiehl’s + Watsons/Guardian/SASA abordables ; Zara, Uniqlo, Parkson Elite ; Tokyo Street niv. 6, BookXcess niv. 6, Daiso.',
+        food: 'Food Republic niv. 1 (street-food climatisée prix doux), Dining Loft niv. 7, supermarché The Food Merchant niv. 1 (produits malaisiens à offrir, Beryl’s).',
         mapQuery: 'Pavilion Kuala Lumpur'
       },
       {
@@ -1346,6 +1376,12 @@
         desc: 'Le nouveau centre commercial ultra-moderne de Kuala Lumpur surmonté d’un immense parc botanique sur le toit.',
         secrets: 'Montez au niveau 3 pour accéder au "TRX City Park" : jardins suspendus gratuits avec vue directe sur les gratte-ciels.',
         tips: 'Superbe promenade en fin d’après-midi sur le rooftop.',
+        positioning: 'Le mall le plus nouveau et lifestyle, avec parc sur le toit : luxe pointu en haut, enseignes abordables regroupées au Concourse. Le plus pratique des premium en mode bons plans.',
+        priceLevel: '€€ à €€€ — luxe rez-de-chaussée, Uniqlo/H&M/Padini au Concourse',
+        chooseIf: 'tu veux du neuf : Apple Store officiel, Seibu japonais, beauté pointue, vêtements abordables au Concourse, puis coucher de soleil au TRX City Park gratuit (7h–23h). 1 station MRT ou ~15 min à pied.',
+        avoidIf: 'tu cherches artisanat malaisien ou souvenirs pas chers, ou l’ambiance rue commerçante de Bukit Bintang.',
+        brands: 'Premier Apple Store de Malaisie, Seibu (grand magasin japonais), Sephora, Drunk Elephant, Gentle Monster, Maison Kitsuné, Alo Yoga ; au Concourse Uniqlo 3 niveaux, H&M, LC Waikiki, Padini, Muji.',
+        food: 'Food Exchange au Concourse (hawker revisité), Dining Terrace jusqu’à 1h, supermarché Mercato + food hall japonais Seibu.',
         mapQuery: 'The Exchange TRX Kuala Lumpur'
       },
       {
@@ -1357,6 +1393,12 @@
         desc: 'Centre commercial haut de gamme situé directement à la base des Tours Jumelles Petronas et ouvert sur KLCC Park.',
         secrets: 'Le food-court "Signatures" au niveau 2 offre une vue sur le parc et propose toutes les cuisines asiatiques à prix doux.',
         tips: 'C’est ici que se trouve la billetterie officielle des Tours Petronas.',
+        positioning: 'Le mall iconique au pied des Petronas : shopping premium à combiner avec les tours et KLCC Park, pas une destination bons plans en soi.',
+        priceLevel: '€€ à €€€ — luxe et milieu de gamme, prix internationaux, pas de détaxe',
+        chooseIf: 'tu es déjà aux Petronas : Kinokuniya niv. 4, alimentation à ramener chez Cold Storage + Isetan Foodmarket, food court avec vue parc, fontaines le soir.',
+        avoidIf: 'tu veux le plus grand choix (Pavilion) ou les enseignes abordables regroupées (TRX Concourse) ; foule touristique.',
+        brands: 'Chanel, Louis Vuitton, Dior, Prada, Rolex ; Sephora, Aesop, Isetan ; Uniqlo, Zara, COS ; Books Kinokuniya niv. 4, Kapten Batik chez Isetan.',
+        food: 'Signatures Food Court niv. 2 côté fenêtres (vue parc), Cold Storage dès ~7h et Isetan Foodmarket pour café/thé/snacks à ramener. Ancien Rasa Food Arena fermé, ne pas le chercher.',
         mapQuery: 'Suria KLCC'
       },
       {
@@ -1364,10 +1406,16 @@
         quarter: 'Bukit Bintang',
         name: 'Berjaya Times Square',
         duration: '1h30',
-        price: 'Accès libre • À 7 min à pied de l’hôtel',
+        price: 'Accès libre 10h–22h • ~7–10 min à pied / monorail Imbi',
         desc: 'Gigantesque complexe abritant plus de 1 000 boutiques abordables et un parc d’attractions intérieur avec grand huit !',
         secrets: 'Les étages supérieurs regorgent de petites boutiques indépendantes à prix très compétitifs.',
         tips: 'Relié directement à la station Monorail Imbi.',
+        positioning: 'Le mall bons plans du centre : 1 000+ petites boutiques mode/accessoires/gadgets pas chères + parc d’attractions intérieur. L’inverse du luxe de Pavilion.',
+        priceLevel: '€ à €€ — le moins cher des grands malls du centre, qualité variable, comparer',
+        chooseIf: 'tu veux vêtements/accessoires pas chers, gadgets, souvenirs ludiques, ou une pause cinéma/bowling/parc intérieur un jour de pluie. ~7-10 min à pied, monorail Imbi.',
+        avoidIf: 'tu cherches marques premium, skincare pointue ou artisanat authentique ; immense et fatigant, cibler les étages bas/moyens.',
+        brands: 'Petites boutiques locales mode, Panda Eyes, NSK Grocer et Malaysian Artisan Grocer au sous-sol, MR.DIY, Miniso ; parc d’attractions intérieur niv. 5-7 (adulte non-malaisien ~95 RM), cinéma, bowling.',
+        food: 'Food courts et restos de mall à prix doux au sous-sol ; pour un vrai repas local, Jalan Alor est à quelques minutes.',
         mapQuery: 'Berjaya Times Square Kuala Lumpur'
       },
       {
@@ -1375,10 +1423,16 @@
         quarter: 'Bukit Bintang',
         name: 'Lot 10 & Fahrenheit88 (Bukit Bintang)',
         duration: '1h30',
-        price: 'Accès libre • À 4 min à pied de l’hôtel',
+        price: 'Accès libre 10h–22h • Don Don Donki jusqu’à 2h • À 4 min à pied',
         desc: 'Deux centres commerciaux emblématiques situés juste au carrefour animé de Bukit Bintang en face de Pavilion.',
         secrets: 'Au sous-sol de Lot 10, le "Lot 10 Hutong" rassemble les meilleurs stands historiques de street-food chinoise de Malaisie sous climatisation.',
         tips: 'Incontournable pour goûter le Hokkien Mee ou le Beef Noodles sans chaleur.',
+        positioning: 'Le duo japonais/skincare/alimentation à 4 min à pied : Lot 10 = Isetan + Don Don Donki jusqu’à 2h, Fahrenheit88 en face = Uniqlo/Sephora/BookXcess plus calme que Pavilion.',
+        priceLevel: '€ à €€€ selon rayon — Donki et Fahrenheit88 abordables, Isetan premium',
+        chooseIf: 'skincare japonaise/coréenne, snacks et alimentation à ramener, Beryl’s, H&M/Uniqlo, Sephora Fahrenheit88, ou Hutong au frais. Don Don Donki ouvert jusqu’à 2h : parfait après une soirée.',
+        avoidIf: 'tu veux luxe européen (Pavilion/Suria) ou artisanat malaisien (Kompleks Kraf/Central Market).',
+        brands: 'Lot 10 : Isetan The Japan Store (marché japonais au sous-sol, wellness/hammam niv. 2), JONETZ by Don Don Donki 3 niveaux jusqu’à 2h, H&M, Beryl’s, CeX tech occasion. Fahrenheit88 : Uniqlo, Sephora, BookXcess niv. 2, Brands Outlet.',
+        food: 'Lot 10 Hutong au sous-sol : stands historiques chinois-malaisiens climatisés, un peu touristique et plus cher que la rue ; Isetan The Table niv. 4 pour japonais soigné.',
         mapQuery: 'Lot 10 Kuala Lumpur'
       }
       ,{
@@ -1388,6 +1442,12 @@
         desc: 'Recommandation n°1 artisanat : complexe de l’artisanat malaisien à ~1 km de l’hôtel, produits authentiques certifiés à prix fixes, ateliers batik dès 15 RM. Le vrai souvenir, pas la contrefaçon.',
         secrets: 'Batik authentique = motif visible des deux côtés du tissu. Royal Selangor est le seul étain fiable (dès 40–120 RM). Pièges : imprimés à moins de 30 RM, pewter sans marque.',
         tips: 'À pied depuis le PARKROYAL. Souvenirs supermarché aussi : white coffee Ipoh 12–25 RM, thé BOH 8–20 RM, dodol, sambal en soute, chocolat Beryl’s. Photo d’ambiance.',
+        positioning: 'La référence artisanat authentique près de l’hôtel : complexe public, produits certifiés prix fixes, ateliers. Le meilleur choix souvenirs sympas, avant Central Market.',
+        priceLevel: '€ à €€ — ateliers dès ~10-15 RM, batik ~40-300 RM selon pièce, entrée gratuite 9h-18h',
+        chooseIf: 'souvenirs malaisiens qui ont du sens : batik vrai (motif des deux côtés), songket, bois, céramique, étain, et faire ton propre batik en atelier sans réserver.',
+        avoidIf: 'tu veux marques internationales, skincare ou alimentation : ce n’est pas un mall. Ferme à 18h, donc journée, pas soirée.',
+        brands: 'Karyaneka Gift Shop et boutique textile, village artisanal (batik, céramique, métal, étain), musée de l’artisanat gratuit. ~550 m de Pavilion, MRT Conlay sortie B, ~1 km du PARKROYAL.',
+        food: 'Petit restaurant sur place ; mieux : combiner avec Pavilion/Food Republic ou Jalan Alor ensuite.',
         mapQuery: 'Kompleks Kraf Kuala Lumpur Jalan Conlay'
       },
       {
@@ -1397,6 +1457,12 @@
         desc: 'Outlet de 200+ boutiques près de l’aéroport. Scénario 26/01 : Grab 11h–11h30, shopping 12h30–16h, navette gratuite, arrivée T1 ~16h40 pour le vol de 19h55. Oui seulement avec une liste de marques précise (sport, bagagerie, marques US), sinon matinée tranquille.',
         secrets: 'Consigne gratuite, Tourist Pass avec passeport. Pas d’aller-retour un autre jour. Duty-free Eraman à KLIA : alcool intéressant (1 L/pers, scellé pour la correspondance Doha), pas de détaxe shopping en Malaisie.',
         tips: 'Décider la veille selon l’énergie et la liste. Photo d’ambiance.',
+        positioning: 'L’outlet marques près de l’aéroport, pas un mall de ville : sport, bagagerie et marques US à -30 à -70 % affichés, seulement rentable avec une liste précise le jour du départ.',
+        priceLevel: '€€ outlet — comparer au prix français réel, remises affichées jusqu’à 70 %, Tourist Privilege Pass gratuit avec passeport',
+        chooseIf: 'le 26, liste précise en tête : Nike/Adidas/Puma très grands, Coach, Michael Kors, Polo Ralph Lauren, Levi’s, Samsonite, Victoria’s Secret. Navette gratuite vers KLIA, consigne gratuite.',
+        avoidIf: 'pas de liste, envie de souvenirs locaux, ou journée tranquille préférée : l’aller-retour un autre jour ne vaut pas le trajet depuis Bukit Bintang.',
+        brands: '200+ boutiques 10h-22h : Nike, Adidas, Puma, Asics, Coach, Michael Kors, Polo Ralph Lauren, Calvin Klein, Levi’s, Samsonite, Bath & Body Works, Beryl’s.',
+        food: 'Food court et restos de mall sur place ; garder la marge navette + aéroport, vol 19h55.',
         mapQuery: 'Mitsui Outlet Park KLIA Sepang'
       }
 
@@ -2738,7 +2804,7 @@
       kl_aquaria: ['Après-midi (au frais)', 'Recommandé', 'Créneau horaire en ligne conseillé', 'Vérifié 12/2026 : 82 RM en semaine, 85 RM le week-end (adulte non-malaisien). Tous les jours 10h–20h, dernière entrée 19h, entrées par créneaux horaires.'],
       kl_petaling: ['Fin d’après-midi / soirée', 'Incontournable', 'Sans réservation', 'Gratuit, marché et ruelles en accès libre. Horaires des stands variables : à vérifier sur place.'],
       kl_srimaha: ['Journée', 'Recommandé', 'Sans réservation', 'Gratuit (petite consigne chaussures). Horaires de visite : à vérifier sur place, éviter les offices.'],
-      kl_central: ['Journée', 'Recommandé', 'Sans réservation', 'Gratuit, halle climatisée. Horaires précis : à vérifier (généralement journée et début de soirée).'],
+      kl_central: ['Journée', 'Recommandé', 'Sans réservation', 'Vérifié 12/2026 : gratuit, tous les jours 10h–22h, halle climatisée. Souvenirs à coupler avec Chinatown ; Kompleks Kraf plus authentique.'],
       kl_merdeka: ['Matin ou fin d’après-midi', 'Recommandé', 'Sans réservation', 'Gratuit, esplanade en accès libre.'],
       kl_riverlife: ['Soirée', 'Optionnel', 'Sans réservation', 'Gratuit. Brume et lumières bleues le soir, dès ~19h30 selon les sources : à vérifier sur place.'],
       kl_merdeka118: ['Journée / soirée', 'Optionnel', 'Billet observatoire', 'The View at 118 ouvert le 15/12/2026 : 150/160 RM. Une seule montée payante suffit : Petronas d’abord, Merdeka 118 seulement à la place si nouveauté prime.'],
@@ -2751,8 +2817,8 @@
       mall_pavilion: ['Journée / soirée', 'Recommandé', 'Sans réservation', 'Vérifié 12/2026 : accès libre, tous les jours 10h–22h.'],
       mall_trx: ['Fin d’après-midi', 'Recommandé', 'Sans réservation', 'Vérifié 12/2026 : accès libre, mall 10h–22h tous les jours, parc sur le toit 7h–23h.'],
       mall_suria: ['Journée / soirée', 'Recommandé', 'Sans réservation', 'Vérifié 12/2026 : accès libre, tous les jours 10h–22h. Billetterie Petronas au sous-sol.'],
-      mall_berjaya: ['Journée', 'Optionnel', 'Sans réservation', 'Accès libre. Horaires : généralement 10h–22h, à vérifier.'],
-      mall_bukit: ['Journée / soirée', 'Optionnel', 'Sans réservation', 'Accès libre. Horaires : généralement 10h–22h, à vérifier. Food-court Lot 10 Hutong au sous-sol.'],
+      mall_berjaya: ['Journée / pluie', 'Optionnel', 'Sans réservation', 'Vérifié 12/2026 : accès libre, tous les jours 10h–22h. Parc intérieur lun–ven 12h–21h, week-end 11h–21h. Bons plans mode/gadgets.'],
+      mall_bukit: ['Journée / soirée tard', 'Recommandé', 'Sans réservation', 'Vérifié 12/2026 : Lot 10 et Fahrenheit88 10h–22h, Don Don Donki jusqu’à 2h. Skincare, snacks, Hutong au sous-sol.'],
       lgk_cenang: ['Matin tôt / coucher de soleil', 'Incontournable', 'Sans réservation', 'Gratuit, devant l’hôtel, extrémité nord la plus calme. Coucher de soleil vers 19h20 en janvier, spectacles de feu des bars ensuite. ⚠️ Prudence méduses : piscines du resort, mer seulement après info du jour sur place, pas de baignade au crépuscule ni en eau trouble.', '1h à la journée'],
       lgk_underwater: ['Fin de matinée / début d’après-midi', 'Recommandé', 'Sans réservation (en ligne -3 RM)', 'Vérifié 12/2026 : 62 RM au guichet, 59 RM en ligne (adulte non-malaisien). Tous les jours 10h–18h. Nourrissages : manchots 14h45, tunnel 15h30, loutres 16h15.', '1h30–2h'],
       lgk_tengah: ['Coucher de soleil', 'Optionnel', 'Sans réservation', 'Gratuit. ~20–25 min à pied par la route. Baignade déconseillée (méduses) : balade et sunset seulement, lampe pour le retour.', '1h30'],
@@ -2855,6 +2921,50 @@
       if (c.includes('plage') || c.includes('snorkeling') || c.includes('excursion')) return 'nature';
       return 'visites';
     }
+
+
+    // Ce qui distingue chaque fiche dans son groupe (musées, temples, bars,
+    // spas, grandes tables) : une phrase pour décider sans tout relire.
+    const DISTINCT_BY_ID = {
+      kl_islamic:'🏛️ Le musée à faire si tu n’en fais qu’un : le plus beau et le plus riche, maquettes de mosquées du monde entier.',
+      kl_muzium:'🏛️ Le musée pour comprendre le pays en 1h30, à faire tôt dans le séjour ; moins spectaculaire que les Arts islamiques.',
+      kl_banknegara:'🏛️ Le musée gratuit et ludique, profil gestion/économie ; fermé lundi, parfait le mardi 26 au matin.',
+      kl_ilham:'🏛️ La pause art contemporain gratuite au pied des tours, 45 min au frais ; fermée lundi.',
+      kl_textile:'🏛️ Le mini-musée de 30 min pour apprendre à reconnaître un vrai batik avant d’acheter.',
+      kl_srimaha:'🛕 Le temple hindou le plus décoré, en plein Chinatown ; visite courte, le matin.',
+      kl_masjid:'🕌 La mosquée nationale moderne, accueil visiteurs organisé ; à coupler avec le musée des Arts islamiques juste en face.',
+      kl_theanhou:'🏮 Le temple chinois carte postale sur la colline, lanternes et vue skyline au coucher du soleil.',
+      kl_batu:'🪜 Le sanctuaire hindou spectaculaire hors centre ; lundi 25 avant 8h30 seulement, à cause de Thaipusam.',
+      kl_riverlife:'🕌 Masjid Jamek se voit surtout de l’extérieur, le soir, avec la brume bleue de River of Life.',
+      kl_penrose:'🍹 Le bar de référence du pays, à réserver le samedi ; fermé lundi-mardi.',
+      kl_ps150:'🍹 Le speakeasy expérience, ouvert tous les soirs : le plan B quand Penrose est fermé ou complet.',
+      kl_coley:'🍹 Le bar koktel local et doux en prix, à Bangsar, à coupler avec le pasar malam du dimanche.',
+      kl_vcr:'☕ La pause café de spécialité près de l’hôtel, pas un bar du soir.',
+      kl_hammam:'🧖 Le spa expérience haut de gamme en duo, à pied ; les autres massages du voyage sont plus simples et moins chers.',
+      lgk_alun:'🧖 Le spa soigné de Cenang, cadre jardin ; plus cher que les massages de rue, plus calme.',
+      lgk_yuan:'🧖 Le massage simple et efficace près de l’hôtel, sans le décor spa de luxe.',
+      lgk_pelangispa:'🧖 Le spa dans l’hôtel : zéro déplacement, prix resort.',
+      lp_s1:'🧖 À Koh Lipe, le massage thaï 300–500 THB/h est le meilleur rapport détente/prix du voyage.',
+      kl_sabayon:'🍽️ La grande table avec vue Petronas dans le budget, 3 plats 358 RM.',
+      kl_studio:'🍽️ La table créative fruits de mer et vins nature, 6 plats 390 RM, sans vue carte postale.',
+      kl_entier:'🍽️ Le français-japonais en hauteur à Bangsar, ~350 RM, à coupler avec Brickfields.',
+      kl_chim:'🍽️ L’étoilé thaï à faire le midi, 188 RM ; le soir hors budget.',
+      kl_molina:'🍽️ L’étoilé créatif à faire le midi, 298 RM ; le soir hors budget.',
+      kl_bidou:'🍽️ L’hommage Bocuse par le chef de Dewakan, le plus « français » des choix, Grab nécessaire.'
+    };
+    function distinctOf(item){ return item.positioning || DISTINCT_BY_ID[item.id] || ''; }
+
+    // Vue comparative « Quel mall pour quelle envie ? » (thème Shopping).
+    const MALL_COMPARE = [
+      { ico:'🎁', envie:'Souvenirs sympas pas chers', id:'kl_kraf', name:'Kompleks Kraf', note:'Artisanat authentique certifié, prix fixes, ateliers batik dès 15 RM. Central Market en plan B plus touristique.' },
+      { ico:'🧴', envie:'Skincare & beauté asiatique', id:'mall_bukit', name:'Lot 10 & Fahrenheit88', note:'Don Don Donki, Isetan et enseignes japonaises/coréennes ; Pavilion pour les grandes marques beauté.' },
+      { ico:'🍜', envie:'Alimentation à ramener', id:'mall_bukit', name:'Lot 10 (Don Don Donki) + supermarchés', note:'Snacks japonais, white coffee, thé BOH, sambal en soute. Suria/Pavilion pour les épiceries fines.' },
+      { ico:'👕', envie:'Bons plans vêtements', id:'mall_berjaya', name:'Berjaya Times Square', note:'Petites boutiques locales pas chères ; Mitsui Outlet le 26 si liste de marques précise.' },
+      { ico:'💎', envie:'Luxe & vitrines', id:'mall_pavilion', name:'Pavilion / Suria KLCC / TRX', note:'Pavilion le plus complet à pied, Suria au pied des tours, TRX le plus nouveau avec parc sur le toit.' },
+      { ico:'📱', envie:'Tech & gadgets', id:'mall_berjaya', name:'Berjaya / Lot 10', note:'Accessoires et petites boutiques ; comparer les prix, garantie locale seulement.' },
+      { ico:'🌿', envie:'Pause clim + parc', id:'mall_trx', name:'The Exchange TRX', note:'Mall récent + TRX City Park gratuit sur le toit, 1 station de MRT.' },
+      { ico:'🏷️', envie:'Marques à prix outlet', id:'kl_mitsui', name:'Mitsui Outlet KLIA', note:'Le 26 seulement, sur le chemin de l’aéroport, avec une liste précise.' }
+    ];
 
     // Catalogue unique de l'onglet Envies : fiches visites + adresses
     // manger/boire/spa + pratique, dédupliqué par identifiant. Les écrans
@@ -2985,7 +3095,10 @@
         return;
       }
 
-      list.innerHTML = shown.map(item => {
+      const compareBox = (enviesThemeFilter === 'shopping' && enviesDestFilter !== 'langkawi' && enviesDestFilter !== 'lipe')
+        ? `<div class="mall-compare"><h3>🛍️ Quel mall pour quelle envie ?</h3><div class="sub">Kuala Lumpur depuis le PARKROYAL, Bukit Bintang. Clique une ligne pour ouvrir la fiche. Prix : € = pas cher, €€ = milieu, €€€ = luxe.</div>${MALL_COMPARE.map(r => `<button class="mall-row" onclick="openDetailModal('${r.id}','any')"><span class="ico">${r.ico}</span><span><b>${r.envie} → ${r.name}</b><span>${r.note}</span></span><span class="chev">›</span></button>`).join('')}</div>`
+        : '';
+      list.innerHTML = compareBox + shown.map(item => {
         const meta = envieMetaOf(item);
         const duration = item.duration || meta[4] || ({ manger:'Le temps d’un repas', boire:'Le temps d’un verre', spa:'1h à 2h45', pratique:'Quelques minutes' })[item.theme] || 'À vérifier';
         const isW = wanted(item.id), isD = done(item.id);
@@ -3006,12 +3119,14 @@
               <span class="envie-badge">🕐 ${meta[0]}</span>
               <span class="envie-badge">🎟️ ${meta[2]}</span>
             </div>
+            ${item.positioning ? `<div class="envie-positioning"><b>Positionnement :</b> ${item.positioning}${item.priceLevel ? `<br><b>Niveau de prix :</b> ${item.priceLevel}` : ''}</div>` : (distinctOf(item) ? `<div class="distinct-line">${distinctOf(item)}</div>` : '')}
+            ${(item.chooseIf || item.avoidIf) ? `<div class="choose-box">${item.chooseIf ? `<div class="choose-yes"><b>✅ Choisis-le si…</b> ${item.chooseIf}</div>` : ''}${item.avoidIf ? `<div class="choose-no"><b>🚫 Évite-le si…</b> ${item.avoidIf}</div>` : ''}</div>` : ''}
             <p class="envie-desc">${item.desc || ''}</p>
             <p class="envie-secrets">✨ ${item.secrets || ''}</p>
             <div class="envie-tips">
               <b>Pratique :</b> ${meta[3]}<br>
               <b>Tarif repère :</b> ${item.price || 'À vérifier'}<br>
-              <b>Astuce :</b> ${item.tips || ''}
+              ${item.brands ? `<b>Enseignes :</b> ${item.brands}<br>` : ''}${item.food ? `<b>Manger :</b> ${item.food}<br>` : ''}<b>Astuce :</b> ${item.tips || ''}
             </div>
             ${item.selectable ? `<div class="envie-actions">
               <button class="envie-btn ${isW ? 'on' : ''}" onclick="toggleEnvie('${item.id}')">${isW ? '✓ Envie cochée' : '＋ Ça me fait envie'}</button>
@@ -3416,6 +3531,11 @@
           <div>${item.price || 'À vérifier'}</div>
         </div>
 
+        ${item.positioning ? `<div class="info-block"><div class="info-block-title">🛍️ Positionnement</div><div>${item.positioning}${item.priceLevel ? `<br><b>Niveau de prix :</b> ${item.priceLevel}` : ''}</div></div>` : (typeof DISTINCT_BY_ID !== 'undefined' && DISTINCT_BY_ID[id] ? `<div class="info-block"><div class="info-block-title">✨ Ce qui le distingue</div><div>${DISTINCT_BY_ID[id]}</div></div>` : '')}
+        ${(item.chooseIf || item.avoidIf) ? `<div class="choose-box">${item.chooseIf ? `<div class="choose-yes"><b>✅ Choisis-le si…</b> ${item.chooseIf}</div>` : ''}${item.avoidIf ? `<div class="choose-no"><b>🚫 Évite-le si…</b> ${item.avoidIf}</div>` : ''}</div>` : ''}
+        ${item.brands ? `<div class="info-block"><div class="info-block-title">🏷️ Enseignes &amp; rayons notables</div><div>${item.brands}</div></div>` : ''}
+        ${item.food ? `<div class="info-block"><div class="info-block-title">🍜 Manger sur place</div><div>${item.food}</div></div>` : ''}
+
         <div class="info-block">
           <div class="info-block-title">🧭 Ce qu’il faut voir &amp; Ambiance</div>
           <div>${item.desc || ''}</div>
@@ -3617,7 +3737,7 @@
         const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
         await navigator.serviceWorker.ready;
         if ('caches' in window) {
-          const cache = await caches.open('voyage-2027-offline-v12');
+          const cache = await caches.open('voyage-2027-offline-v13');
           const resp = await fetch(location.href, { cache: 'no-store' });
           if (resp.ok) {
             await cache.put(location.href, resp.clone());
