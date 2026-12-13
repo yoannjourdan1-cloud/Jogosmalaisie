@@ -609,6 +609,7 @@
           <button class="sub-tab active" id="kl-sub-quartiers" onclick="switchKLSub('quartiers')">🗺️ Lieux par Quartier</button>
           <button class="sub-tab" id="kl-sub-trajets" onclick="switchKLSub('trajets')">🚇 Trajet « Je suis à ➔ Je vais à »</button>
           <button class="sub-tab" id="kl-sub-shopping" onclick="switchKLSub('shopping')">🛍️ 5 Malls</button>
+          <button class="sub-tab" id="kl-sub-adresses" onclick="switchKLSub('adresses')">🍽️ Adresses &amp; Pratique</button>
           <button class="sub-tab" id="kl-sub-selection" onclick="switchKLSub('selection')">⭐ Ma Sélection (<span id="kl-sel-count">0</span>)</button>
         </div>
 
@@ -644,6 +645,10 @@
 
         <div id="kl-view-shopping" class="hidden">
           <div id="kl-shopping-grid" class="visual-grid"></div>
+        </div>
+
+        <div id="kl-view-adresses" class="hidden">
+          <div id="kl-adresses-grid" class="visual-grid"></div>
         </div>
 
         <div id="kl-view-selection" class="hidden">
@@ -843,7 +848,42 @@
       lp_tasneem: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
       lp_kwyteiyw: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
       lp_yoohoo: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
-      lp_maya: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80'
+      lp_maya: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
+      kl_chinatown: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+      kl_kampungbaru: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
+      kl_chowkit: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+      kl_muzium: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
+      kl_banknegara: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+      kl_ilham: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
+      kl_pasarmalam: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+      kl_textile: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
+      kl_cooking: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+      kl_kraf: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
+      kl_mitsui: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+      kl_sabayon: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
+      kl_studio: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+      kl_entier: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
+      kl_chim: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+      kl_molina: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
+      kl_bidou: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+      kl_majestictea: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
+      kl_hammam: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+      kl_wanjo: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
+      kl_hokow: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+      kl_iccpudu: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
+      kl_suraya: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+      kl_vishal: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
+      kl_laifoong: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+      kl_nzcurry: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
+      kl_sekyuen: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+      kl_penrose: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
+      kl_ps150: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+      kl_coley: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
+      kl_vcr: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+      kl_chocha: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
+      kl_atm: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+      kl_laundry: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
+      kl_pratique: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80'
     };
 
     const cachedBlobs = {};
@@ -1026,8 +1066,8 @@
         name: 'Jalan Alor (Rue Gastronomique Nocturne)',
         duration: '1h30',
         price: 'Gratuit • Plats street-food : 10 à 35 RM (~2 à 7,50 €)',
-        desc: 'L’artère street-food la plus célèbre de Kuala Lumpur, transformée chaque soir en immense restaurant à ciel ouvert.',
-        secrets: 'Goûtez les ailes de poulet grillées chez "Wong Ah Wah" (tout au bout de la rue), les brochettes Satay et le Char Kway Teow sauté au wok.',
+        desc: 'Rue street-food très touristique, le soir uniquement, surtout le week-end de Thaipusam. À trier : ailes grillées, satay, char kuey teow. Pas un dîner de référence.',
+        secrets: '⚠️ Piège : seafood au poids sans prix affiché et rabatteurs. Wong Ah Wah : avis récents critiques. Vendredi 22 soir d’arrivée en triant, 80–140 RM pour deux.',
         tips: 'À 5 min à pied de l’hôtel PARKROYAL. Idéal dès 19h30.',
         mapQuery: 'Jalan Alor Kuala Lumpur'
       },
@@ -1036,9 +1076,9 @@
         quarter: 'Bukit Bintang',
         name: 'Menara KL Tower (Observation & Sky Deck)',
         duration: '1h30',
-        price: 'Observation Deck : ~60 RM (12,50 €) • Sky Deck : ~110 RM (23 €)',
+        price: 'Observation Deck 80 RM • Sky Terrace 140 RM • Combiné 180 RM • 9h–22h',
         desc: 'Tour de télécommunication perchée sur la colline de Bukit Nanas offrant une vue à 360° incluant les Tours Petronas.',
-        secrets: 'Contrairement aux Tours Petronas, la Menara KL permet de photographier les Petronas dans le panorama !',
+        secrets: 'Une seule montée payante suffit : les Petronas. La KL Tower ne sert qu’à photographier les Petronas dans le panorama.',
         tips: 'Y monter 45 min avant le coucher du soleil (vers 18h30) pour voir la ville de jour puis illuminée.',
         mapQuery: 'Menara Kuala Lumpur'
       },
@@ -1058,10 +1098,10 @@
         quarter: 'KLCC',
         name: 'Tours Jumelles Petronas (Skybridge & Pont 86e)',
         duration: '1h30',
-        price: 'Billet adulte : ~98 RM (~20,50 €) • Réservation en ligne conseillée',
+        price: '127 RM semaine / 137 RM week-end • Créneau obligatoire, réserver dès maintenant',
         desc: 'Les tours jumelles emblématiques de 452 mètres de haut, reliées par le célèbre pont suspendu au 41e étage.',
         secrets: 'L’entrée de la visite se fait au sous-sol (Concourse Level) de Suria KLCC. Le soir, l’esplanade extérieure offre le meilleur angle grand-angle.',
-        tips: 'Créneau recommandé à 17h30 ou 18h00 pour la lumière dorée.',
+        tips: 'Lundi 25 fin d’après-midi idéal : ouvert ce lundi-là (4e lundi), tarif semaine 127 RM. Réserver dès maintenant, au plus tard 12–15 janvier, créneaux sunset en premier.',
         mapQuery: 'Petronas Twin Towers Kuala Lumpur'
       },
       {
@@ -1091,7 +1131,7 @@
         quarter: 'KLCC',
         name: 'Aquaria KLCC (Tunnel Sous-Marin)',
         duration: '1h30',
-        price: 'Billet adulte : ~75 RM (~15,80 €)',
+        price: '82 RM semaine / 85 RM week-end • Klook ~65 RM, acheter la veille',
         desc: 'Grand aquarium moderne situé sous le centre de congrès KLCC, doté d’un tunnel vitré de 90 mètres avec tapis roulant.',
         secrets: 'Requins-taureaux, raies géantes et tortues vertes nagent juste au-dessus de votre tête.',
         tips: 'Idéal en cas de forte pluie tropicale l’après-midi.',
@@ -1136,7 +1176,7 @@
         name: 'Merdeka Square & Palais Sultan Abdul Samad',
         duration: '45 min',
         price: 'Gratuit',
-        desc: 'L’esplanade historique où fut proclamée l’indépendance de la Malaisie en 1957, bordée par l’architecture mauresque du palais.',
+        desc: 'Esplanade de l’indépendance (1957) et Sultan Abdul Samad Building rouvert en 2026 : on y entre, cafés, arcades et Royal Selangor Gallery gratuits 8h–22h, KL City Gallery 40 RM.',
         secrets: 'Le contraste entre les coupoles en cuivre du XIXe siècle et la tour géante Merdeka 118 juste derrière est saisissant.',
         tips: 'À 6 min à pied de Central Market.',
         mapQuery: 'Merdeka Square Kuala Lumpur'
@@ -1157,9 +1197,9 @@
         quarter: 'Chinatown & Merdeka',
         name: 'Tour Merdeka 118 (2e plus haute tour du monde)',
         duration: '45 min',
-        price: 'Gratuit depuis l’extérieur • Station directe MRT Merdeka',
+        price: 'Observatoire The View at 118 ouvert 15/12/2026 : 150/160 RM • Extérieur gratuit',
         desc: 'Gratte-ciel vertigineux de 678,9 mètres dominant toute la skyline de Kuala Lumpur avec sa flèche facettée.',
-        secrets: 'Visible depuis presque toute la ville, elle s’admire particulièrement bien depuis le Stadium Merdeka ou Chinatown.',
+        secrets: 'The View at 118 a ouvert le 15 décembre 2026 (~500 m, 150/160 RM). Arbitrage : une seule montée payante suffit, les Petronas ; Merdeka 118 à la place si la nouveauté prime.',
         tips: 'Accès direct en 1 arrêt de métro MRT depuis Bukit Bintang.',
         mapQuery: 'Merdeka 118 Kuala Lumpur'
       },
@@ -1190,7 +1230,7 @@
         quarter: 'Lake Gardens',
         name: 'Perdana Botanical Gardens & KL Bird Park',
         duration: '2h00',
-        price: 'Jardin Botanique : Gratuit • KL Bird Park : ~85 RM (~18 €)',
+        price: 'Jardin Botanique gratuit 5h30–22h • KL Bird Park 90 RM, spectacle 12h30',
         desc: 'Immense poumon vert au cœur de Kuala Lumpur abritant des jardins d’hibiscus et d’orchidées ainsi que la plus grande volière en liberté au monde.',
         secrets: 'Dans la zone 1 et 2 du Bird Park, paons, ibis et calaos évoluent en totale liberté autour des visiteurs.',
         tips: 'Préférer le matin avant la chaleur de midi.',
@@ -1226,9 +1266,91 @@
         price: 'Grotte Principale : Gratuit • Ramayana Cave : 5 RM (~1 €)',
         desc: 'Sanctuaire hindou spectaculaire dans une falaise calcaire dominé par une statue dorée de 42,7 m et 272 marches multicolores.',
         secrets: 'Juste à gauche de l’entrée principale, ne manquez pas "Ramayana Cave" illuminée de scènes mythologiques colorées.',
-        tips: 'Y aller dès 08h30 pour éviter la foule et la chaleur. Épaules et genoux couverts obligatoires (sarong louable sur place 15 RM).',
+        tips: '⚠️ Thaipusam vendredi 22 janvier, long week-end : éviter samedi 23 et dimanche 24, viser lundi 25 avant 8h30. Grab 20–35 RM ou KTM ~3 RM. Épaules et genoux couverts, sarong louable ~15 RM, singes : ne rien laisser traîner.',
         mapQuery: 'Batu Caves Selangor'
       }
+      ,{
+        id: 'kl_chinatown', quarter: 'Chinatown & Merdeka',
+        name: 'Chinatown approfondi (temples, REXKL, Kwai Chai Hong) ⭐',
+        duration: 'Demi-journée', price: 'Gratuit • Cafés et stands 10–40 RM',
+        desc: 'Le Chinatown complet, le matin : temples Sri Mahamariamman, Guan Di et Sin Sze Si Ya, ruelle Kwai Chai Hong, REXKL et sa librairie BookXcess, cafés de Jalan Tun HS Lee. MRT Pasar Seni direct depuis Bukit Bintang.',
+        secrets: 'Décorations du Nouvel An chinois dès mi-janvier (fête le 6 février) : lanternes partout, sans fermetures. Éviter les achats au marché couvert Petaling : contrefaçons.',
+        tips: 'Matin pour les temples et la fraîcheur. Photo d’ambiance.',
+        mapQuery: 'REXKL Chinatown Kuala Lumpur'
+      },
+      {
+        id: 'kl_kampungbaru', quarter: 'KLCC',
+        name: 'Kampung Baru le soir + retour Saloma Link ⭐',
+        duration: 'Soirée', price: 'Gratuit • Stands dès 17h, repas 30–80 RM pour deux',
+        desc: 'Le village malais historique au pied des tours : stands de Jalan Raja Muda Musa dès 17h, nasi lemak, cendol durian, puis retour à pied par le Saloma Link illuminé vers KLCC. Samedi 23 soir idéal.',
+        secrets: 'Contraste saisissant : maisons en bois sur pilotis face aux Petronas. Soirée locale complète avec Suraya Seafood et le cendol.',
+        tips: 'LRT Kampung Baru ou Saloma Link depuis KLCC. Photo d’ambiance.',
+        mapQuery: 'Kampung Baru Kuala Lumpur Jalan Raja Muda Musa'
+      },
+      {
+        id: 'kl_chowkit', quarter: 'Chinatown & Merdeka',
+        name: 'Marché de Chow Kit (le matin)',
+        duration: '1h30', price: 'Gratuit • Épices et fruits à petit prix',
+        desc: 'Le grand marché local de KL, le matin 7h–9h : épices, fruits tropicaux, produits du quotidien. Monorail direct. Quartier rugueux le soir : diurne uniquement.',
+        secrets: 'Le vrai marché des habitants, loin des malls. Chaussures fermées, sol mouillé.',
+        tips: 'Combiner avec un petit-déjeuner kopitiam. Photo d’ambiance.',
+        mapQuery: 'Chow Kit Market Kuala Lumpur'
+      },
+      {
+        id: 'kl_muzium', quarter: 'Lake Gardens',
+        name: 'Muzium Negara (musée national)',
+        duration: '1h30', price: '5 RM • 9h–17h • MRT direct',
+        desc: 'Le musée national, à faire tôt dans le séjour pour comprendre la ville et le pays : histoire, cultures, indépendance. Petit prix, grande utilité.',
+        secrets: 'À coupler avec les Lake Gardens juste à côté.',
+        tips: 'Matin, au frais. Photo d’ambiance.',
+        mapQuery: 'Muzium Negara Kuala Lumpur'
+      },
+      {
+        id: 'kl_banknegara', quarter: 'Lake Gardens',
+        name: 'Bank Negara Museum & Art Gallery (gratuit)',
+        duration: '1h00', price: 'Gratuit • Mar–dim 10h–17h, fermé lundi',
+        desc: 'Musée de la banque centrale : monnaie, économie, galerie d’art, ludique et gratuit. Pour les profils gestion/économie, une vraie pépite. À caser mardi 26 matin (fermé lundi).',
+        secrets: 'Tunnel de billets et expositions interactives, peu de touristes.',
+        tips: 'Mardi 26 matin avant le départ, ou samedi/dimanche. Photo d’ambiance.',
+        mapQuery: 'Bank Negara Museum and Art Gallery Kuala Lumpur'
+      },
+      {
+        id: 'kl_ilham', quarter: 'KLCC',
+        name: 'ILHAM Gallery (art contemporain, gratuit)',
+        duration: '45 min', price: 'Gratuit • Mar–sam 11h–19h, fermé lundi',
+        desc: 'Galerie d’art contemporain au pied des tours, expositions Chia-Wei Hsu et migrations pendant le séjour. Pause culture au frais, à caser mardi 26 matin.',
+        secrets: 'Gratuit et calme, à deux pas de KLCC.',
+        tips: 'Fermé lundi : samedi, dimanche ou mardi 26. Photo d’ambiance.',
+        mapQuery: 'ILHAM Gallery Kuala Lumpur'
+      },
+      {
+        id: 'kl_pasarmalam', quarter: 'Chinatown & Merdeka',
+        name: 'Pasar malam (marchés de nuit selon le jour)',
+        duration: 'Soirée', price: 'Picorage 40–80 RM pour deux',
+        desc: 'Marchés de nuit hebdomadaires : samedi 23 Jalan TAR dès 17h30, dimanche 24 TTDI (MRT direct) et/ou Bangsar Baru 16h30–21h. Street-food, fruits, ambiance locale.',
+        secrets: 'Taman Connaught, le plus grand, a lieu le mercredi : hors séjour. TTDI dimanche est le meilleur choix du séjour.',
+        tips: 'Espèces en petites coupures. Photo d’ambiance.',
+        mapQuery: 'TTDI Pasar Malam Kuala Lumpur'
+      },
+      {
+        id: 'kl_textile', quarter: 'Chinatown & Merdeka',
+        name: 'National Textile Museum (pause clim)',
+        duration: '30 min', price: '5 RM',
+        desc: 'Petit musée du textile face à Merdeka Square : batik, songket, costumes. Pause climatisation de 30 minutes entre deux visites de Chinatown/Merdeka.',
+        secrets: 'Aide à reconnaître un vrai batik (motif des deux côtés) avant d’acheter.',
+        tips: 'Optionnel, au frais. Photo d’ambiance.',
+        mapQuery: 'National Textile Museum Kuala Lumpur'
+      },
+      {
+        id: 'kl_cooking', quarter: 'TRX',
+        name: 'Cours de cuisine LaZat (TTDI, si envie forte)',
+        duration: 'Demi-journée', price: '~130–152 USD/pers • Marché + cuisine 9h45–13h30',
+        desc: 'Cours de cuisine malaisienne avec visite de marché, à TTDI. Seulement si envie forte : demi-journée et budget conséquent. Samedi 23 ou mardi 26, réserver en avance.',
+        secrets: 'Expérience locale complète, on repart avec les recettes.',
+        tips: 'Optionnel. MRT TTDI direct. Photo d’ambiance.',
+        mapQuery: 'LaZat Cooking School TTDI Kuala Lumpur'
+      }
+
     ];
 
     const KL_SHOPPING = [
@@ -1287,6 +1409,25 @@
         tips: 'Incontournable pour goûter le Hokkien Mee ou le Beef Noodles sans chaleur.',
         mapQuery: 'Lot 10 Kuala Lumpur'
       }
+      ,{
+        id: 'kl_kraf', quarter: 'Bukit Bintang',
+        name: 'Kompleks Kraf (artisanat authentique) ⭐',
+        duration: '1h00', price: 'Gratuit • 9h–18h • Ateliers batik dès 15 RM',
+        desc: 'Recommandation n°1 artisanat : complexe de l’artisanat malaisien à ~1 km de l’hôtel, produits authentiques certifiés à prix fixes, ateliers batik dès 15 RM. Le vrai souvenir, pas la contrefaçon.',
+        secrets: 'Batik authentique = motif visible des deux côtés du tissu. Royal Selangor est le seul étain fiable (dès 40–120 RM). Pièges : imprimés à moins de 30 RM, pewter sans marque.',
+        tips: 'À pied depuis le PARKROYAL. Souvenirs supermarché aussi : white coffee Ipoh 12–25 RM, thé BOH 8–20 RM, dodol, sambal en soute, chocolat Beryl’s. Photo d’ambiance.',
+        mapQuery: 'Kompleks Kraf Kuala Lumpur Jalan Conlay'
+      },
+      {
+        id: 'kl_mitsui', quarter: 'TRX',
+        name: 'Mitsui Outlet KLIA (le 26, seulement avec liste précise)',
+        duration: 'Demi-journée', price: 'Grab hôtel→Mitsui 75–110 RM • Navette gratuite vers T1',
+        desc: 'Outlet de 200+ boutiques près de l’aéroport. Scénario 26/01 : Grab 11h–11h30, shopping 12h30–16h, navette gratuite, arrivée T1 ~16h40 pour le vol de 19h55. Oui seulement avec une liste de marques précise (sport, bagagerie, marques US), sinon matinée tranquille.',
+        secrets: 'Consigne gratuite, Tourist Pass avec passeport. Pas d’aller-retour un autre jour. Duty-free Eraman à KLIA : alcool intéressant (1 L/pers, scellé pour la correspondance Doha), pas de détaxe shopping en Malaisie.',
+        tips: 'Décider la veille selon l’énergie et la liste. Photo d’ambiance.',
+        mapQuery: 'Mitsui Outlet Park KLIA Sepang'
+      }
+
     ];
 
     const LANGKAWI_DATA = {
@@ -1641,6 +1782,133 @@
         mapQuery:'laundry Walking Street Koh Lipe' }
     ];
 
+
+    const KL_ADDRESSES = [
+      { id:'kl_sabayon', cat:'Haut de gamme (budget validé)', quarter:'Bukit Bintang', name:'Sabayon, EQ 51e étage ⭐ (vue Petronas)',
+        price:'Menu 3 plats 358 RM/pers (~73 €) • 5 plats 558 RM • Réserver table fenêtre',
+        desc:'Dégustation européenne contemporaine au 51e étage de l’EQ, baies vitrées face aux tours Petronas. Le meilleur rapport vue, cuisine, prix dans le budget 70–80 €/personne validé.',
+        secrets:'Menu 3 plats à 358 RM : la grande expérience sans exploser le budget. Table fenêtre au coucher du soleil.',
+        tips:'À pied depuis le PARKROYAL (Jalan Sultan Ismail). Réserver en avance. Photo d’ambiance.', mapQuery:'Sabayon EQ Kuala Lumpur' },
+      { id:'kl_studio', cat:'Haut de gamme (budget validé)', quarter:'Bukit Bintang', name:'Studio Restaurant (6 plats, vins nature)',
+        price:'Menu 6 plats 390 RM/pers (~80 €) • 8 plats 570 RM • +10 % service +6 % SST',
+        desc:'Cuisine créative fruits de mer et vins nature, menu 6 plats à 390 RM : dans le haut du budget validé, expérience de chef.',
+        secrets:'Thon, ormeau, homard : le menu 6 plats suffit largement.',
+        tips:'Réserver en avance. Photo d’ambiance.', mapQuery:'Studio Restaurant Kuala Lumpur' },
+      { id:'kl_entier', cat:'Haut de gamme (budget validé)', quarter:'Brickfields', name:'Entier French Dining (Alila Bangsar, 41e)',
+        price:'~350 RM/pers (~71 €) • Michelin Selected',
+        desc:'Français avec touches japonaises au 41e étage de l’Alila Bangsar, vue sur la ville, bœuf maturé maison. Dans le budget validé.',
+        secrets:'Combiner avec Brickfields ou Bangsar le dimanche.',
+        tips:'Grab ou LRT Bangsar. Réserver. Photo d’ambiance.', mapQuery:'Entier French Dining Alila Bangsar' },
+      { id:'kl_chim', cat:'Haut de gamme (budget validé)', quarter:'KLCC', name:'Chim by Chef Noom ⭐ 1 étoile (déjeuner)',
+        price:'Déjeuner 4 plats 188 RM/pers (~38 €) mer–sam • Soir 550–650 RM : hors budget, le midi seulement',
+        desc:'Thaï moderne 1 étoile Michelin : le menu déjeuner « A Taste of Chim » à 188 RM est la porte d’entrée étoilée la moins chère avec Molina. Fermé lundi.',
+        secrets:'Services déjeuner 11h30–13h. Le soir dépasse le budget validé : ne pas y aller le soir.',
+        tips:'Réserver le déjeuner. Photo d’ambiance.', mapQuery:'Chim by Chef Noom Kuala Lumpur' },
+      { id:'kl_molina', cat:'Haut de gamme (budget validé)', quarter:'KLCC', name:'Molina ⭐ 1 étoile (déjeuner)',
+        price:'Déjeuner 298 RM/pers (~61 €) • Dîner 1 088 RM : hors budget, le midi seulement',
+        desc:'Cuisine créative 1 étoile : le déjeuner à 298 RM est l’entrée la moins chère dans un étoilé de Kuala Lumpur.',
+        secrets:'Comme Chim : l’étoilé se fait le midi, pas le soir, dans ce budget.',
+        tips:'Réserver le déjeuner. Photo d’ambiance.', mapQuery:'Molina Restaurant Kuala Lumpur' },
+      { id:'kl_bidou', cat:'Haut de gamme (budget validé)', quarter:'Brickfields', name:'Bidou (hommage Bocuse/Guérard)',
+        price:'~120–185 € pour deux • Bukit Damansara, Grab 20–30 min',
+        desc:'Par Darren Teoh (Dewakan), hommage à Bocuse et Guérard : la curiosité belle table dans le budget, 120–185 € pour deux.',
+        secrets:'Dewakan (870 RM/pers) et Beta (630 RM/pers) sont hors budget validé : Bidou est l’alternative du même chef.',
+        tips:'Réserver, Grab aller-retour. Photo d’ambiance.', mapQuery:'Bidou Restaurant Bukit Damansara Kuala Lumpur' },
+      { id:'kl_majestictea', cat:'Haut de gamme (budget validé)', quarter:'Brickfields', name:'Afternoon tea Majestic, Orchid Conservatory',
+        price:'~120 RM++/pers, ~57 € pour deux • Réserver ~1 mois avant',
+        desc:'Hôtel colonial de 1932, serre aux orchidées d’environ 15 places : l’afternoon tea le plus charmant de la ville, lundi 25 après-midi idéal.',
+        secrets:'Réserver environ un mois avant, places très limitées.',
+        tips:'Grab depuis Bukit Bintang. Photo d’ambiance.', mapQuery:'The Majestic Hotel Kuala Lumpur Orchid Conservatory' },
+      { id:'kl_hammam', cat:'Repos haut de gamme', quarter:'Bukit Bintang', name:'Hammam, Isetan Lot 10 (duo)',
+        price:'Royal Couple 2h45 : 898 RM pour deux (~183 €) • Princess 1h45 : 308 RM/pers',
+        desc:'Hammam de luxe à 10 minutes à pied de l’hôtel : duo 2h45 à 898 RM pour deux, contre 430–620 € un duo palace à Paris. La super expérience repos du séjour.',
+        secrets:'Réserver quelques jours avant, cabine couple. Thai Odyssey en plan B : 60 min 156,90 RM.',
+        tips:'À pied. Idéal lundi 25 ou jour de pluie. Photo d’ambiance.', mapQuery:'Hammam Isetan Lot 10 Kuala Lumpur' },
+      { id:'kl_wanjo', cat:'Local authentique', quarter:'KLCC', name:'Nasi Lemak Wanjo, Kampung Baru ⭐ (depuis 1963)',
+        price:'Pour deux 30–50 RM • ~6h–minuit',
+        desc:'Le nasi lemak de référence depuis 1963, à Kampung Baru. Petit-déjeuner ou souper, retour par le Saloma Link illuminé. N°1 local.',
+        secrets:'Tanglin (1948) a le sambal de référence mais un poulet décevant ; Village Park est surcoté et loin : Wanjo gagne.',
+        tips:'Espèces. Photo d’ambiance.', mapQuery:'Nasi Lemak Wanjo Kampung Baru' },
+      { id:'kl_hokow', cat:'Local authentique', quarter:'Chinatown & Merdeka', name:'Ho Kow Hainam Kopitiam (1956)',
+        price:'Pour deux 40–70 RM • Matin',
+        desc:'Kopitiam historique de Chinatown : kaya toast, œufs mollets, café. File le week-end, viser un matin de semaine (lundi 25 ou mardi 26).',
+        secrets:'Yut Kee (1928, Chow Kit, fermé lundi) en alternative.',
+        tips:'MRT Pasar Seni. Photo d’ambiance.', mapQuery:'Ho Kow Hainam Kopitiam Kuala Lumpur' },
+      { id:'kl_iccpudu', cat:'Local authentique', quarter:'Bukit Bintang', name:'ICC Pudu (hawker, petit-déjeuner)',
+        price:'Picorage 40–80 RM pour deux • Mar–dim 6h–14h, fermé lundi',
+        desc:'Grand hawker centre : picorer 3–4 stands entre 8h et 10h, nouilles, dim sum, café. L’expérience petit-déjeuner locale.',
+        secrets:'Fermé lundi : samedi 23, dimanche 24 ou mardi 26 matin.',
+        tips:'Espèces. Photo d’ambiance.', mapQuery:'ICC Pudu Kuala Lumpur' },
+      { id:'kl_suraya', cat:'Local authentique', quarter:'KLCC', name:'Suraya Seafood, Kampung Baru (+ cendol)',
+        price:'Pour deux 80–150 RM • Dès 17h',
+        desc:'Seafood local à Kampung Baru dès 17h, puis cendol durian (~20 RM) et retour Saloma Link : la soirée locale complète, samedi 23 idéal.',
+        secrets:'Confirmer le prix au poids avant cuisson, comme partout.',
+        tips:'Espèces. Photo d’ambiance.', mapQuery:'Suraya Seafood Kampung Baru Kuala Lumpur' },
+      { id:'kl_vishal', cat:'Local authentique', quarter:'Brickfields', name:'Vishal, Brickfields (banana leaf)',
+        price:'Pour deux 40–70 RM • Déjeuner',
+        desc:'Banana leaf chettinad à Brickfields : riz et currys servis sur feuille de bananier. Goût supérieur au confort, avis service/hygiène inégaux.',
+        secrets:'Combiner avec la balade Little India et le temple Sri Kandaswamy.',
+        tips:'Monorail KL Sentral. Photo d’ambiance.', mapQuery:'Vishal Food and Catering Brickfields' },
+      { id:'kl_laifoong', cat:'Local authentique', quarter:'Chinatown & Merdeka', name:'Lai Foong lala noodles + Kim Soya Bean',
+        price:'Lai Foong pour deux 30–50 RM • Tau fu fah Kim 2,40 RM',
+        desc:'Nouilles aux palourdes Bib Gourmand à Chinatown, puis tau fu fah chez Kim Soya Bean : le duo de stands historiques.',
+        secrets:'Éviter les achats au marché couvert Petaling (contrefaçons), manger dans la rue oui.',
+        tips:'MRT Pasar Seni. Photo d’ambiance.', mapQuery:'Lai Foong Lala Noodles Kuala Lumpur' },
+      { id:'kl_nzcurry', cat:'Local authentique', quarter:'KLCC', name:'NZ Curry House (24h/24, face Petronas)',
+        price:'Pour deux 40–70 RM • Ouvert 24h/24',
+        desc:'Mamak 24h/24 Jalan Ampang face aux tours : roti tisu, teh tarik, rituel de minuit après les fontaines. Pelita est surcoté, NZ gagne.',
+        secrets:'Plan de secours du soir d’arrivée, vendredi 22, ou après une soirée tardive.',
+        tips:'À pied depuis KLCC. Photo d’ambiance.', mapQuery:'NZ Curry House Jalan Ampang Kuala Lumpur' },
+      { id:'kl_sekyuen', cat:'Local authentique', quarter:'Bukit Bintang', name:'Sek Yuen (cantonais Bib Gourmand, 1948)',
+        price:'Pour deux 120–200 RM • Fermé lundi, réserver le week-end',
+        desc:'Cantonais historique Bib Gourmand : canard pipa, plats de banquet. Précommander le canard aux huit trésors. Déjeuner du mardi 26 possible.',
+        secrets:'Fermé lundi : samedi, dimanche ou mardi midi.',
+        tips:'Réserver le week-end. Photo d’ambiance.', mapQuery:'Sek Yuen Restaurant Kuala Lumpur' },
+      { id:'kl_penrose', cat:'Pépites boire', quarter:'Chinatown & Merdeka', name:'Penrose ⭐ (meilleur bar du pays)',
+        price:'Cocktails 55–80 RM • Mer–dim 19h–1h, fermé lun–mar • Réserver 1 semaine avant',
+        desc:'N°10 Asia’s 50 Best Bars 2025, meilleur bar de Malaisie, à Chinatown. Réserver le samedi 23, fermé lundi et mardi.',
+        secrets:'Réservation une semaine avant pour le samedi.',
+        tips:'MRT Pasar Seni. Photo d’ambiance.', mapQuery:'Penrose Bar Kuala Lumpur' },
+      { id:'kl_ps150', cat:'Pépites boire', quarter:'Chinatown & Merdeka', name:'PS150 (speakeasy)',
+        price:'Cocktails 50–60 RM • Tous les jours 18h–2h',
+        desc:'Speakeasy derrière un magasin de jouets à Chinatown : l’expérience vaut autant que le verre. Plan B si Penrose est complet ou fermé (lundi/mardi).',
+        secrets:'Entrée discrète, demander sur place.',
+        tips:'Photo d’ambiance.', mapQuery:'PS150 Bar Kuala Lumpur' },
+      { id:'kl_coley', cat:'Pépites boire', quarter:'Brickfields', name:'Coley, Bangsar (koktel locaux)',
+        price:'Cocktails 38–60 RM • Lun–sam 17h–1h',
+        desc:'Bar à koktel aux ingrédients locaux à Bangsar, prix doux. À combiner avec le pasar malam de Bangsar dimanche 24.',
+        secrets:'Bar Trigona (Four Seasons) en alternative palace.',
+        tips:'Grab. Photo d’ambiance.', mapQuery:'Coley Bangsar Kuala Lumpur' },
+      { id:'kl_vcr', cat:'Pépites boire', quarter:'Bukit Bintang', name:'VCR (café de spécialité) & cendol durian',
+        price:'Café de spécialité • Cendol durian Kampung Baru ~20 RM',
+        desc:'VCR, café de spécialité à 12 minutes à pied de l’hôtel, pour la pause café sérieuse. Et le cendol durian de Kampung Baru en dessert de soirée locale.',
+        secrets:'Vues gratuites en pépites : Saloma Link, River of Life brume bleue, Kwai Chai Hong le matin.',
+        tips:'Photo d’ambiance.', mapQuery:'VCR Cafe Bukit Bintang Kuala Lumpur' },
+      { id:'kl_chocha', cat:'Pépites boire', quarter:'Chinatown & Merdeka', name:'Chocha Foodstore (petites assiettes)',
+        price:'Pour deux 300–450 RM',
+        desc:'Petites assiettes contemporaines à Chinatown, cadre shophouse. Entre local et haut de gamme, selon l’humeur.',
+        secrets:'À éviter dans le quartier : Atmosphere 360 (buffet tournant cher), Madam Kwan’s surcoté, Jalan Alor seafood sans prix affiché.',
+        tips:'Photo d’ambiance.', mapQuery:'Chocha Foodstore Kuala Lumpur' },
+      { id:'kl_atm', cat:'Pratique', quarter:'Bukit Bintang', name:'🏧 DAB / change Bukit Bintang',
+        price:'DAB Maybank/CIMB/Public/RHB sans frais locaux en général • Plafond 1 500–3 000 RM/retrait',
+        desc:'Distributeurs partout à Bukit Bintang. Refuser la conversion en euros à l’écran, toujours choisir MYR. Éviter les Euronet violets. Change Bukit Bintang excellent (spread ~1 %) : comparer 2–3 bureaux, licence et reçu.',
+        secrets:'Cash 100–200 RM/jour pour marchés et street-food. Tourism Tax 10 RM/chambre/nuit, soit 40 RM le séjour : vérifier qu’elle n’est pas facturée en double à l’hôtel.',
+        tips:'Infos vérifiées 12/2026.' + '<br><a href="https://www.google.com/maps/search/?api=1&query=Maybank+ATM+Bukit+Bintang+Kuala+Lumpur" target="_blank" rel="noopener">🗺️ DAB Maybank Bukit Bintang</a><br><a href="https://www.google.com/maps/search/?api=1&query=money+changer+Bukit+Bintang+Kuala+Lumpur" target="_blank" rel="noopener">🗺️ Bureaux de change Bukit Bintang</a>',
+        mapQuery:'Maybank ATM Bukit Bintang Kuala Lumpur' },
+      { id:'kl_laundry', cat:'Pratique', quarter:'Bukit Bintang', name:'🧺 Laundry Bukit Bintang',
+        price:'~5–10 RM/kg • Déposer dimanche 24, récupérer lundi 25 • 5 kg = 25–50 RM',
+        desc:'Express Laundry Lorong Walter Grenier ~10 RM/kg jour même (WhatsApp) ; Happy Laundromat Jalan Nagasari 24h/24 retour 6–8h ; I Clean Jalan Alor libre-service dès 35 RM dépôt ; DoorBee collecte à l’hôtel 5 RM/kg 24h.',
+        secrets:'Confirmer prix et délai avant de déposer. Déposer dimanche, récupérer lundi : linge propre pour le retour.',
+        tips:'Infos vérifiées 12/2026.' + '<br><a href="https://www.google.com/maps/search/?api=1&query=laundry+Bukit+Bintang+Kuala+Lumpur" target="_blank" rel="noopener">🗺️ Laveries Bukit Bintang</a><br><a href="https://www.google.com/maps/search/?api=1&query=Happy+Laundromat+Jalan+Nagasari+Kuala+Lumpur" target="_blank" rel="noopener">🗺️ Happy Laundromat 24h/24</a>',
+        mapQuery:'laundry Bukit Bintang Kuala Lumpur' },
+      { id:'kl_pratique', cat:'Pratique', quarter:'Bukit Bintang', name:'🚇 Transports, réservations & dates limites',
+        price:'Grab : KLCC 8–15 RM • Central Market 10–18 RM • Batu Caves 20–35 RM • KLIA 75–120 RM',
+        desc:'Métro : carte bancaire sans contact refusée aux portillons Rapid KL, Touch ’n Go nécessaire (~10 RM + recharge, solde ≥5 RM). Pass illimité non rentable pour ce programme. KTM Batu Caves et KLIA Ekspres acceptent le sans contact. Grab : surge ×1,5–3 aux pointes 7h30–9h30 et 17h–19h30 et sous la pluie, le MRT gagne sur les courts trajets. Taxis hélés sans compteur : éviter.',
+        secrets:'26/01 vol 19h55 : Grab direct départ 15h45 recommandé (75–120 RM pour deux avec bagages) ; KLIA Ekspres 65 RM/pers + trajet KL Sentral, plus cher mais anti-bouchons, départ hôtel 15h30. Dates limites : Petronas réserver dès maintenant, au plus tard 12–15 janvier ; Majestic tea ~1 mois avant ; Penrose 1 semaine avant ; spa couple 2–3 jours avant ; Aquaria Klook la veille ; Grab aéroport Advance le 25 janvier.',
+        tips:'SIM locale si forfait insuffisant : U Mobile 100 Go/7j 15 RM, passeport original ; eSIM avant départ évite la file. Eau en bouteille, pourboires non attendus (service déjà « ++ » +16–17 %), prises type G, adaptateur. Extérieur le matin, clim 14h–18h, averses fin d’après-midi : parapluie compact.',
+        mapQuery:'MRT Bukit Bintang Station Kuala Lumpur' }
+    ];
+
     // =========================================================================
     // 3. MOTEUR DE TRAJETS KUALA LUMPUR (PAR QUARTIER, LIGNES, TERMINUS)
     // =========================================================================
@@ -1979,7 +2247,7 @@
 
     function switchKLSub(sub) {
       currentKLSub = sub;
-      ['quartiers', 'trajets', 'shopping', 'selection'].forEach(s => {
+      ['quartiers', 'trajets', 'shopping', 'adresses', 'selection'].forEach(s => {
         document.getElementById('kl-view-' + s).classList.toggle('hidden', s !== sub);
         document.getElementById('kl-sub-' + s).classList.toggle('active', s === sub);
       });
@@ -2338,6 +2606,28 @@
       }).join('');
     }
 
+    function renderKLAdresses() {
+      const grid = document.getElementById('kl-adresses-grid');
+      if (!grid) return;
+      grid.innerHTML = KL_ADDRESSES.map(item => `
+        <div class="place-card">
+          <div onclick="openDetailModal('${item.id}', 'kladdr')">
+            ${renderVisualBanner(item.id, item.cat, item.quarter)}
+          </div>
+          <div class="place-body">
+            <div>
+              <div class="place-title" onclick="openDetailModal('${item.id}', 'kladdr')">${item.name}</div>
+              <div class="place-meta">${item.price.split('•')[0]}</div>
+              <div class="place-desc">${item.desc}</div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-sm btn-primary" onclick="openDetailModal('${item.id}', 'kladdr')">📖 Détails &amp; Tarifs</button>
+              <button class="btn btn-sm" onclick="openMapsLink('${item.mapQuery.replace(/'/g, "\\'")}')">🗺️ Maps</button>
+            </div>
+          </div>
+        </div>`).join('');
+    }
+
     function toggleKLSelection(id) {
       const idx = appData.klSelection.indexOf(id);
       if (idx >= 0) {
@@ -2351,6 +2641,7 @@
       saveAppState();
       renderKLQuartiers();
       renderKLShopping();
+      renderKLAdresses();
       renderKLSelection();
       renderEnvies();
     }
@@ -2715,7 +3006,7 @@
       kl_jalanalor: ['Soir', 'Recommandé', 'Sans réservation', 'Rue piétonne le soir dès ~19h30. Plats 10–35 RM. Horaires exacts des stands : à vérifier sur place.'],
       kl_kltower: ['Fin d’après-midi / soirée', 'Recommandé', 'Billet en ligne conseillé (file au guichet le week-end)', 'Vérifié 12/2026 : Observation Deck 80 RM, Sky Terrace (plein air) 140 RM, combiné 180 RM (adulte non-malaisien). Tous les jours 9h–22h, dernière entrée ~21h30. Sky Terrace fermée si pluie/orage.'],
       kl_ecopark: ['Matin', 'Optionnel', 'Sans réservation, espèces à l’entrée', 'Vérifié 12/2026 : 40 RM adulte non-malaisien, espèces uniquement. ~8h–16h30, fermé le vendredi et par forte pluie (horaires variables selon les sources : à vérifier la veille).'],
-      kl_petronas: ['Fin d’après-midi / soirée', 'Incontournable', 'Réservation en ligne indispensable, créneau horaire', 'Vérifié 12/2026 : 127 RM en semaine, 137 RM le week-end (adulte non-malaisien, Skybridge + 86e étage). Mar–dim 9h–22h30, dernière entrée 21h30 ; fermé certains lundis. Arriver 15 min avant le créneau.'],
+      kl_petronas: ['Fin d’après-midi / soirée', 'Incontournable', 'Réserver dès maintenant, au plus tard 12–15 janvier', 'Vérifié 12/2026 : 127 RM semaine, 137 RM week-end. Lundi 25 janvier ouvert (4e lundi), tarif semaine : viser fin d’après-midi. Créneau obligatoire, arriver 15 min avant. Thaipusam vendredi 22 : ville pleine le week-end.'],
       kl_klccpark: ['Soirée', 'Incontournable', 'Sans réservation', 'Vérifié 12/2026 : gratuit. Spectacles Lake Symphony tous les soirs : lumière et son à 20h, 20h30, 21h, 21h30 (long) et 22h ; lumière seule 19h30, 20h30, 21h30.'],
       kl_saloma: ['Soirée', 'Recommandé', 'Sans réservation', 'Vérifié 12/2026 : gratuit, illuminé le soir (~19h–minuit), fermé la nuit (~1h–5h).'],
       kl_aquaria: ['Après-midi (au frais)', 'Recommandé', 'Créneau horaire en ligne conseillé', 'Vérifié 12/2026 : 82 RM en semaine, 85 RM le week-end (adulte non-malaisien). Tous les jours 10h–20h, dernière entrée 19h, entrées par créneaux horaires.'],
@@ -2724,13 +3015,13 @@
       kl_central: ['Journée', 'Recommandé', 'Sans réservation', 'Gratuit, halle climatisée. Horaires précis : à vérifier (généralement journée et début de soirée).'],
       kl_merdeka: ['Matin ou fin d’après-midi', 'Recommandé', 'Sans réservation', 'Gratuit, esplanade en accès libre.'],
       kl_riverlife: ['Soirée', 'Optionnel', 'Sans réservation', 'Gratuit. Brume et lumières bleues le soir, dès ~19h30 selon les sources : à vérifier sur place.'],
-      kl_merdeka118: ['Journée / soirée', 'Optionnel', 'Sans réservation (extérieur)', 'Gratuit depuis l’extérieur. Accès public au sommet : à vérifier, ne pas compter dessus.'],
+      kl_merdeka118: ['Journée / soirée', 'Optionnel', 'Billet observatoire', 'The View at 118 ouvert le 15/12/2026 : 150/160 RM. Une seule montée payante suffit : Petronas d’abord, Merdeka 118 seulement à la place si nouveauté prime.'],
       kl_islamic: ['Journée (au frais)', 'Recommandé', 'Sans réservation, billet au comptoir', 'Vérifié 12/2026 : 20 RM adulte. Tous les jours 9h30–18h, dernière entrée 17h30 (fermé les deux fêtes de l’Aïd).'],
       kl_masjid: ['Créneaux visiteurs', 'Optionnel', 'Sans réservation, robes prêtées', 'Vérifié 12/2026 : gratuit. Visiteurs non-musulmans sam–jeu 9h–12h, 15h–16h, 17h30–18h30 ; vendredi 15h–16h et 17h30–18h30. Arriver au début d’un créneau.'],
       kl_birdpark: ['Matin', 'Optionnel', 'Sans réservation (en ligne -10 % si 24 h avant)', 'Vérifié 12/2026 : Bird Park 90 RM adulte non-malaisien, tous les jours 9h–17h30, spectacle d’oiseaux 12h30 et 15h30 inclus. Jardin botanique gratuit.'],
       kl_theanhou: ['Fin d’après-midi', 'Recommandé', 'Sans réservation', 'Vérifié 12/2026 : gratuit. Tous les jours ~8h–20h (certaines sources disent 22h : viser avant 20h). Lanternes allumées en soirée.'],
       kl_brickfields: ['Journée', 'Optionnel', 'Sans réservation', 'Gratuit, quartier en accès libre. Repas feuille de bananier ~12–20 RM.'],
-      kl_batu: ['Matin tôt', 'Incontournable', 'Sans réservation, espèces', 'Vérifié 12/2026 : grotte principale gratuite, ~6h–21h. Ramayana Cave 5 RM (9h–18h). Épaules et genoux couverts, sarong louable ~15 RM, espèces uniquement.'],
+      kl_batu: ['Matin tôt, lundi 25 avant 8h30', 'Incontournable', 'Sans réservation, espèces', 'Thaipusam vendredi 22/01, long week-end : éviter sam. 23 et dim. 24, viser lundi 25 avant 8h30. Grotte principale gratuite, Ramayana Cave 5 RM. Grab 20–35 RM ou KTM ~3 RM. Tenue couvrante, singes.'],
       mall_pavilion: ['Journée / soirée', 'Recommandé', 'Sans réservation', 'Vérifié 12/2026 : accès libre, tous les jours 10h–22h.'],
       mall_trx: ['Fin d’après-midi', 'Recommandé', 'Sans réservation', 'Vérifié 12/2026 : accès libre, mall 10h–22h tous les jours, parc sur le toit 7h–23h.'],
       mall_suria: ['Journée / soirée', 'Recommandé', 'Sans réservation', 'Vérifié 12/2026 : accès libre, tous les jours 10h–22h. Billetterie Petronas au sous-sol.'],
@@ -2756,7 +3047,18 @@
       lp_village: ['Journée', 'Optionnel', 'Sans réservation, respect des lieux', 'Gratuit. Lieu de vie urak lawoi : tenue couvrante, photos sur demande. Temple : chaussures retirées.', '1h'],
       lp_i3: ['Journée (tour bateau)', 'Recommandé', 'Étape du bateau intérieur', 'Ne pas emporter ni empiler les galets noirs. Taxe parc 200 THB valable 5 jours.', 'Étape bateau'],
       lp_i4: ['Matin tôt (tour bateau)', 'Incontournable', 'Étape du bateau intérieur, priorité n°1', 'Coraux mous sept couleurs, courant possible : capitaine décide, tôt avant les groupes. Gilet et palmes.', 'Étape bateau'],
-      lp_i5: ['Journée (tour bateau)', 'Recommandé', 'Étape du bateau intérieur', 'Déjeuner plage déserte. Ticket parc marin contrôlé, à garder sur soi.', 'Étape bateau']
+      lp_i5: ['Journée (tour bateau)', 'Recommandé', 'Étape du bateau intérieur', 'Déjeuner plage déserte. Ticket parc marin contrôlé, à garder sur soi.', 'Étape bateau'],
+      kl_chinatown: ['Matin', 'Incontournable', 'Sans réservation', 'Temples le matin, REXKL/BookXcess, Kwai Chai Hong. MRT Pasar Seni direct. Décorations Nouvel An chinois dès mi-janvier. Éviter achats marché Petaling (contrefaçons).', 'Demi-journée'],
+      kl_kampungbaru: ['Soirée', 'Incontournable', 'Sans réservation', 'Stands dès 17h, retour Saloma Link illuminé. Samedi 23 soir idéal. Nasi Lemak Wanjo et Suraya dans les adresses.', 'Soirée'],
+      kl_chowkit: ['Matin tôt', 'Recommandé', 'Sans réservation, espèces', 'Marché 7h–9h, monorail direct, chaussures fermées. Diurne uniquement.', '1h30'],
+      kl_muzium: ['Matin', 'Recommandé', 'Billet au comptoir', '5 RM, 9h–17h, MRT direct. Tôt dans le séjour pour comprendre la ville.', '1h30'],
+      kl_banknegara: ['Journée (au frais)', 'Recommandé', 'Sans réservation', 'Gratuit, mar–dim 10h–17h, fermé lundi : caser mardi 26 matin.', '1h'],
+      kl_ilham: ['Journée (au frais)', 'Recommandé', 'Sans réservation', 'Gratuit, mar–sam 11h–19h, fermé lundi : caser mardi 26 matin ou week-end.', '45 min'],
+      kl_pasarmalam: ['Soirée', 'Recommandé', 'Sans réservation, espèces', 'Samedi 23 Jalan TAR 17h30 ; dimanche 24 TTDI (MRT direct) et Bangsar Baru 16h30–21h.', 'Soirée'],
+      kl_textile: ['Journée (au frais)', 'Optionnel', 'Billet au comptoir', '5 RM, pause clim 30 min face à Merdeka Square.', '30 min'],
+      kl_cooking: ['Matin', 'Optionnel', 'Réserver en avance', '~130–152 USD/pers, marché + cuisine 9h45–13h30, TTDI. Seulement si envie forte.', 'Demi-journée'],
+      kl_kraf: ['Journée', 'Recommandé', 'Sans réservation', 'Gratuit 9h–18h, ~1 km à pied, artisanat certifié prix fixes, ateliers batik dès 15 RM.', '1h'],
+      kl_mitsui: ['Journée du 26 seulement', 'Optionnel', 'Liste de marques précise requise', 'Grab 11h, shopping 12h30–16h, navette gratuite T1 ~16h40, vol 19h55. Seulement avec liste précise, sinon matinée tranquille.', 'Demi-journée']
     };
 
     const ENVIES_DESTS = [
@@ -2795,7 +3097,7 @@
       showToast(wanted ? '✨ Ajouté à tes envies' : 'Retiré de tes envies');
       saveAppState();
       renderEnvies();
-      renderKLQuartiers(); renderKLShopping(); renderKLSelection(); renderLangkawi(); renderKohLipe();
+      renderKLQuartiers(); renderKLShopping(); renderKLAdresses(); renderKLSelection(); renderLangkawi(); renderKohLipe();
     }
 
     function toggleEnvieDone(id) {
@@ -2904,6 +3206,19 @@
       kl_merdeka118:[3.1412,101.7007], kl_islamic:[3.1417,101.6919], kl_masjid:[3.1419,101.6913],
       kl_birdpark:[3.1432,101.6883], kl_theanhou:[3.1217,101.6878], kl_brickfields:[3.1300,101.6869],
       kl_batu:[3.2379,101.6840],
+
+      kl_chinatown:[3.1440,101.6975], kl_kampungbaru:[3.1600,101.7050], kl_chowkit:[3.1630,101.6990],
+      kl_muzium:[3.1378,101.6870], kl_banknegara:[3.1580,101.6910], kl_ilham:[3.1590,101.7100],
+      kl_pasarmalam:[3.1400,101.6300], kl_textile:[3.1485,101.6935], kl_cooking:[3.1400,101.6300],
+      kl_kraf:[3.1510,101.7030], kl_mitsui:[2.8300,101.7100],
+      kl_sabayon:[3.1525,101.7135], kl_studio:[3.1450,101.7050], kl_entier:[3.1280,101.6780],
+      kl_chim:[3.1580,101.7100], kl_molina:[3.1580,101.7120], kl_bidou:[3.1500,101.6600],
+      kl_majestictea:[3.1350,101.6900], kl_hammam:[3.1463,101.7113], kl_wanjo:[3.1605,101.7055],
+      kl_hokow:[3.1435,101.6965], kl_iccpudu:[3.1380,101.7130], kl_suraya:[3.1595,101.7060],
+      kl_vishal:[3.1310,101.6875], kl_laifoong:[3.1430,101.6960], kl_nzcurry:[3.1585,101.7095],
+      kl_sekyuen:[3.1400,101.7050], kl_penrose:[3.1438,101.6970], kl_ps150:[3.1442,101.6968],
+      kl_coley:[3.1280,101.6700], kl_vcr:[3.1450,101.7030], kl_chocha:[3.1445,101.6972],
+      kl_atm:[3.1466,101.7108], kl_laundry:[3.1460,101.7080], kl_pratique:[3.1466,101.7108],
       hotel_pelangi:[6.2975,99.7225], lgk_cenang:[6.2965,99.7215], lgk_yellow:[6.2925,99.7248],
       lgk_kalut:[6.2890,99.7240], lgk_orkid:[6.2750,99.7260], lgk_yasmin:[6.2920,99.7260],
       lgk_spice:[6.2830,99.7285], lgk_alun:[6.2935,99.7265], lgk_yuan:[6.2940,99.7270],
@@ -2929,8 +3244,9 @@
         ...LANGKAWI_DATA.sunset, ...LANGKAWI_DATA.restos, ...LANGKAWI_DATA.spas, ...LANGKAWI_DATA.visites
       ].map(x => ({ ...x, dest: 'langkawi', quartier: x.id === 'lgk_tengah' || x.id === 'lgk_orkid' ? 'Pantai Tengah' : 'Pantai Cenang' }));
       const lipeExtra = LIPE_PLACES.map(x => ({ ...x, dest: 'lipe', quartier: x.cat }));
+      const klExtra = KL_ADDRESSES.map(x => ({ ...x, dest: 'kl' }));
       const byId = {};
-      [...Object.values(NOW_HOTELS), ...envies, ...extra, ...lipeExtra].forEach(x => { if (!byId[x.id]) byId[x.id] = x; });
+      [...Object.values(NOW_HOTELS), ...envies, ...extra, ...lipeExtra, ...klExtra].forEach(x => { if (!byId[x.id]) byId[x.id] = x; });
       return Object.values(byId);
     }
     function nowPlace(id) { return nowAllPlaces().find(x => x.id === id) || null; }
@@ -3014,7 +3330,7 @@
     function nowFoodPlaces() {
       const dest = nowDest(), cur = nowCurrent();
       let list = [];
-      if (dest === 'kl') list = [nowPlace('kl_jalanalor'), nowPlace('mall_bukit'), nowPlace('mall_suria'), nowPlace('mall_pavilion')];
+      if (dest === 'kl') list = [nowPlace('kl_jalanalor'), ...KL_ADDRESSES.filter(x => /Haut de gamme|Local|Pépites/.test(x.cat)).map(x => nowPlace(x.id))];
       if (dest === 'langkawi') list = [...LANGKAWI_DATA.restos, ...LANGKAWI_DATA.sunset.filter(x => x.id !== 'lgk_cenang')]
         .map(x => nowPlace(x.id));
       if (dest === 'lipe') list = LIPE_PLACES.filter(x => x.cat === 'Resto').map(x => nowPlace(x.id));
@@ -3025,7 +3341,7 @@
     function nowRestPlaces() {
       const dest = nowDest(), cur = nowCurrent();
       let ids = [];
-      if (dest === 'kl') ids = ['kl_klccpark', 'kl_ecopark', 'mall_suria', 'mall_trx', 'kl_birdpark'];
+      if (dest === 'kl') ids = ['kl_klccpark', 'kl_ecopark', 'mall_suria', 'mall_trx', 'kl_birdpark', 'kl_hammam', 'kl_majestictea', 'kl_vcr'];
       if (dest === 'langkawi') ids = ['lgk_cenang', 'lgk_yellow', 'lgk_kalut', 'lgk_alun', 'lgk_pelangispa', 'lgk_buffalo', 'lgk_yuan'];
       if (dest === 'lipe') ids = ['lp_b1', 'lp_sanom', 'lp_b3', 'lp_cafelipe', 'lp_r3', 'lp_s1', 'lp_maya', 'lp_northpoint'];
       return ids.map(nowPlace).filter(Boolean).filter(x => x.id !== cur.id)
@@ -3199,6 +3515,7 @@
       else if (type === 'mall') item = KL_SHOPPING.find(x => x.id === id);
       else if (type === 'lgk') item = [...LANGKAWI_DATA.sunset, ...LANGKAWI_DATA.restos, ...LANGKAWI_DATA.spas, ...LANGKAWI_DATA.visites].find(x => x.id === id);
       else if (type === 'lipe') item = LIPE_PLACES.find(x => x.id === id);
+      else if (type === 'kladdr') item = KL_ADDRESSES.find(x => x.id === id);
       if (!item) return;
 
       const img = document.getElementById('modal-img');
@@ -3210,11 +3527,11 @@
         img.style.display = 'none';
       }
 
-      const isKL = (type === 'kl' || type === 'mall');
+      const isKL = (type === 'kl' || type === 'mall') && KL_ROUTE_NODES.some(n => n.id === id);
       document.getElementById('modal-body').innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:10px;">
           <div>
-            <span class="badge badge-ferry">${item.quarter || item.cat || 'Langkawi'}</span>
+            <span class="badge badge-ferry">${item.cat ? item.cat + ' · ' + (item.quarter || '') : (item.quarter || 'Langkawi')}</span>
             <h2 style="font-size:1.15rem; font-weight:800; margin-top:4px;">${item.name}</h2>
           </div>
           <button class="btn btn-sm" onclick="openCustomPhotoPicker('${id}')">📷 Changer la photo</button>
@@ -3391,6 +3708,7 @@
       renderHebergements();
       renderKLQuartiers();
       renderKLShopping();
+      renderKLAdresses();
       renderKLSelection();
       renderLangkawi();
       renderKohLipe();
