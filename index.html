@@ -994,7 +994,7 @@
     // =========================================================================
     const DEFAULT_DATA = {
       transports: [
-        { id: 't1', type: 'flight', date: 'Jeu 14 Jan 2027', route: 'Genève (GVA) ➔ Doha (DOH)', dep: '15:25', arr: '23:25', company: 'Qatar Airways', ref: 'QR0100', notes: 'Escale Doha : 2h40. Bagages enregistrés jusqu’à KUL.' },
+        { id: 't1', type: 'flight', date: 'Jeu 14 Jan 2027', route: 'Genève (GVA) ➔ Doha (DOH)', dep: '15:25', arr: '23:25', company: 'Qatar Airways', ref: 'QR100', notes: 'Escale Doha : 2h55. Bagages enregistrés jusqu’à KUL.' },
         { id: 't2', type: 'flight', date: 'Ven 15 Jan 2027', route: 'Doha (DOH) ➔ Kuala Lumpur (KUL)', dep: '02:20', arr: '14:40', company: 'Qatar Airways', ref: 'QR852', notes: 'Escale Doha : 2h55. Récupérer les bagages à KUL et passer l’immigration Malaisie (MDAC).' },
         { id: 't3', type: 'flight', date: 'Ven 15 Jan 2027', route: 'Kuala Lumpur (KUL) ➔ Langkawi (LGK)', dep: '18:25', arr: '19:30', company: 'Malaysia Airlines', ref: 'MH1450', notes: 'Billet séparé : 3h45 de marge à KUL. Horaire modifié par Malaysia Airlines en septembre 2026, accepté. Transfert privé réservé (MRR Holidays CT-000071, payé 80 RM) : chauffeur à l’aéroport de Langkawi à 20:00, arrivée hôtel vers 20:15.' },
         { id: 't3b', type: 'transfer', date: 'Ven 15 Jan 2027', route: 'Aéroport Langkawi (LGK) ➔ Pelangi Beach Resort', dep: '20:00', arr: '~20:15', company: 'MRR Holidays', ref: 'CT-000071', notes: 'Transfert privé confirmé et payé (80 RM, supplément nuit inclus). Chauffeur à assigner, être prêt 30 min avant. Annulation gratuite jusqu’au 14 janvier 20:00. Attention : la facture indique le vol MH1448, votre vol réel est MH1450 arrivée 19:30.' },
@@ -1002,8 +1002,8 @@
         { id: 't4b', type: 'transfer', date: 'Lun 18 Jan 2027', route: 'Pelangi Beach Resort ➔ Kuah Jetty', dep: '11:30', arr: '~12:00', company: 'MRR Holidays', ref: 'CT-000072', notes: 'Transfert privé confirmé et payé (60 RM). Être prêt 30 min avant, soit 11:00. Arrivée Kuah Jetty pour le check-in ferry entre 12:00 et 12:30. Annulation gratuite jusqu’au 17 janvier 11:30.' },
         { id: 't5', type: 'ferry', date: 'Ven 22 Jan 2027', route: 'Koh Lipe (Pattaya Beach) ➔ Langkawi', dep: '10:45 (TH)', arr: '13:15 (MY)', company: 'Bundhaya Speed Boat (12GO)', ref: 'AAUA1481', notes: 'Check-in immigration Thaïlande 2h avant, soit à 08:45 sur Pattaya Beach. Décalage +1h au retour.' },
         { id: 't6', type: 'flight', date: 'Ven 22 Jan 2027', route: 'Langkawi (LGK) ➔ Kuala Lumpur (KUL)', dep: '18:25', arr: '19:45', company: 'Malaysia Airlines', ref: 'MH1455', notes: 'Large marge après le ferry (arrivée Kuah Jetty 13:15). Grab vers aéroport LGK (25 min), puis Grab vers Bukit Bintang (50 min), arrivée hôtel vers 21:00.' },
-        { id: 't7', type: 'flight', date: 'Mar 26 Jan 2027', route: 'Kuala Lumpur (KUL) ➔ Doha (DOH)', dep: '19:55', arr: '22:40', company: 'Qatar Airways', ref: 'QR853', notes: 'Journée libre à Kuala Lumpur, check-out 12:00, valises à la conciergerie. Départ de l’hôtel PARKROYAL vers 16:30.' },
-        { id: 't8', type: 'flight', date: 'Mer 27 Jan 2027', route: 'Doha (DOH) ➔ Genève (GVA)', dep: '01:30', arr: '06:15', company: 'Qatar Airways', ref: 'QR101', notes: 'Escale Doha : 2h50. Arrivée finale à Genève le 27 janvier à 06:15.' }
+        { id: 't7', type: 'flight', date: 'Mar 26 Jan 2027', route: 'Kuala Lumpur (KUL) ➔ Doha (DOH)', dep: '19:55', arr: '22:40', company: 'Qatar Airways', ref: 'QR853', notes: 'Journée libre à Kuala Lumpur, check-out 12:00, valises à la conciergerie. Départ de l’hôtel PARKROYAL à 15:45 en Grab direct (réserver Grab Advance le 25 janvier).' },
+        { id: 't8', type: 'flight', date: 'Mer 27 Jan 2027', route: 'Doha (DOH) ➔ Genève (GVA)', dep: '01:45', arr: '06:15', company: 'Qatar Airways', ref: 'QR101', notes: 'Escale Doha : 3h05. Arrivée finale à Genève le 27 janvier à 06:15.' }
       ],
       hebergements: [
         {
@@ -1014,8 +1014,8 @@
           ref: 'Expedia #72074455419149',
           address: 'Pantai Cenang, 07000 Langkawi, Kedah, Malaisie',
           checkIn: '15:00',
-          checkOut: '12:00 (Départ 07:00 le 18/01)',
-          notes: 'Chambre terrasse côté jardin, petit-déjeuner inclus. Payé 645,27 € via Expedia, ~6,53 € de frais à régler sur place. Annulation gratuite jusqu’au 5 janvier 2027.',
+          checkOut: '12:00 (transfert Pelangi → Kuah Jetty à 11:30 le 18/01, prêt à 11:00)',
+          notes: 'Chambre terrasse côté jardin, petit-déjeuner inclus. Payé 645,27 € via Expedia, ~6,53 € de frais à régler sur place. Annulation gratuite jusqu’au 5 janvier 2027. 💵 Bahts Koh Lipe : le 16 ou 17 janvier, à pied à Cenang, changer 5 000 THB (~137 €) chez Maybank Money Exchange (16 Jalan Pantai Cenang) ou SMJ Money Exchange (Jalan Pantai Cenang, 10h–22h) — euros ou ringgits espèces → bahts, petites coupures, comparer les 2, éviter Euronet. Taxe parc à Pattaya Beach : 200 THB x 2 en espèces.',
           mapQuery: 'Pelangi Beach Resort & Spa Langkawi'
         },
         {
@@ -1038,7 +1038,7 @@
           ref: 'Via agence • Bukit Bintang',
           address: 'Jalan Sultan Ismail, Bukit Bintang, 50250 Kuala Lumpur',
           checkIn: '15:00',
-          checkOut: '12:00 le 26/01 (départ aéroport vers 16:30, vol 19:55)',
+          checkOut: '12:00 le 26/01 (départ hôtel 15:45 en Grab, vol 19:55)',
           notes: 'Emplacement central idéal à 4 min à pied du métro MRT Bukit Bintang et de Pavilion KL. Réservation via une agence, détails non transmis à Yoann (confirmé le 13/12/2026) : penser à récupérer le voucher avant le départ.',
           mapQuery: 'PARKROYAL COLLECTION Kuala Lumpur'
         }
@@ -1824,7 +1824,7 @@
         price:'Frais carte étrangère ~220–250 THB/retrait (jusqu’à 350 THB Mastercard selon banque) • Plafond ~20 000 THB/retrait',
         desc:'Plusieurs distributeurs Krungsri le long de Walking Street : un à l’extrémité Pattaya Beach (le premier en montant de la plage, près de l’Ananya), un au milieu près du 7-Eleven, un à l’extrémité Sunrise près du second 7-Eleven, et un devant Harmony.',
         secrets:'Retirer gros et rarement pour amortir les frais. Toujours choisir « baht » à l’écran et refuser la conversion en euros (conversion dynamique très défavorable).',
-        tips:'⚠️ Haute saison : machines parfois vides, ne pas attendre d’être à sec. Arriver avec 5 000–10 000 THB en espèces. Change : Bundhaya Resort aurait les meilleurs taux de l’île (euros/ringgit), taux de toute façon moins bon qu’en ville. Infos vérifiées le 13/12/2026.' + '<br><a href="https://www.google.com/maps/search/?api=1&query=Krungsri%20ATM%20Walking%20Street%20Pattaya%20Beach%20Koh%20Lipe" target="_blank" rel="noopener">🗺️ DAB extrémité Pattaya (près Ananya)</a><br><a href="https://www.google.com/maps/search/?api=1&query=Krungsri%20ATM%207-Eleven%20Walking%20Street%20Koh%20Lipe" target="_blank" rel="noopener">🗺️ DAB milieu, près du 7-Eleven</a><br><a href="https://www.google.com/maps/search/?api=1&query=Krungsri%20ATM%20Walking%20Street%20Sunrise%20Beach%20Koh%20Lipe" target="_blank" rel="noopener">🗺️ DAB extrémité Sunrise, près du 2e 7-Eleven</a><br><a href="https://www.google.com/maps/search/?api=1&query=ATM%20Harmony%20Koh%20Lipe" target="_blank" rel="noopener">🗺️ DAB devant Harmony</a><br><a href="https://www.google.com/maps/search/?api=1&query=Bundhaya%20Resort%20Koh%20Lipe%20money%20exchange" target="_blank" rel="noopener">🗺️ Change Bundhaya Resort</a>',
+        tips:'⚠️ Haute saison : machines parfois vides, ne pas attendre d’être à sec. Arriver avec 5 000 THB (~137 €) en espèces, changés à pied à Cenang (Maybank 16 Jalan Pantai Cenang ou SMJ 10h–22h) le 16 ou 17 janvier. Change : Bundhaya Resort aurait les meilleurs taux de l’île (euros/ringgit), taux de toute façon moins bon qu’en ville. Infos vérifiées le 13/12/2026.' + '<br><a href="https://www.google.com/maps/search/?api=1&query=Krungsri%20ATM%20Walking%20Street%20Pattaya%20Beach%20Koh%20Lipe" target="_blank" rel="noopener">🗺️ DAB extrémité Pattaya (près Ananya)</a><br><a href="https://www.google.com/maps/search/?api=1&query=Krungsri%20ATM%207-Eleven%20Walking%20Street%20Koh%20Lipe" target="_blank" rel="noopener">🗺️ DAB milieu, près du 7-Eleven</a><br><a href="https://www.google.com/maps/search/?api=1&query=Krungsri%20ATM%20Walking%20Street%20Sunrise%20Beach%20Koh%20Lipe" target="_blank" rel="noopener">🗺️ DAB extrémité Sunrise, près du 2e 7-Eleven</a><br><a href="https://www.google.com/maps/search/?api=1&query=ATM%20Harmony%20Koh%20Lipe" target="_blank" rel="noopener">🗺️ DAB devant Harmony</a><br><a href="https://www.google.com/maps/search/?api=1&query=Bundhaya%20Resort%20Koh%20Lipe%20money%20exchange" target="_blank" rel="noopener">🗺️ Change Bundhaya Resort</a>',
         mapQuery:'Krungsri ATM Walking Street Koh Lipe' },
       { id:'lp_laundry', cat:'Pratique', x:220, y:244, name:'🧺 Laundry Koh Lipe (laveries Walking Street)',
         price:'~40–70 THB/kg lavé-séché-plié • Mountain Resort : 70 THB/kg, retour 24h • Compter 24h',
@@ -2390,7 +2390,7 @@
       ['transport','t6','✈️ Langkawi → Kuala Lumpur','22 janv. · MH1455 · 18h25 → 19h45'],
       ['hotel','h3','🏨 PARKROYAL COLLECTION','22 → 26 janv. · 4 nuits · Bukit Bintang'],
       ['transport','t7','✈️ Kuala Lumpur → Doha','26 janv. · QR853 · 19h55 → 22h40'],
-      ['transport','t8','✈️ Doha → Genève','27 janv. · QR101 · 01h30 → 06h15']
+      ['transport','t8','✈️ Doha → Genève','27 janv. · QR101 · 01h45 → 06h15']
     ];
     const LOGISTIQUE_EXTRA = {
       t1:['Billet Qatar Airways, réservation 8VG68H','Selon conditions du billet Qatar Airways'],
@@ -2621,7 +2621,7 @@
           step: 0,
           badge: 'Jour 1 • Départ Genève',
           title: 'Genève (GVA) ➔ Doha (DOH)',
-          sub: 'Vol Qatar Airways QR0100 à 15:25 • Escale nuit à Doha',
+          sub: 'Vol Qatar Airways QR100 à 15:25 • Escale nuit à Doha',
           ctaLabel: 'Voir le détail ➔',
           ctaAction: "jumpFromDashboard('transports', 't1')",
           alerts: [
@@ -2649,7 +2649,8 @@
           ctaLabel: 'Explorer Pantai Cenang ➔',
           ctaAction: "jumpFromDashboard('visites', 'langkawi')",
           alerts: [
-            { type: 'ok', text: '🌅 Coucher de soleil vers 19:20 devant l’hôtel ou au Yellow Beach Cafe (6 min à pied sur le sable).' }
+            { type: 'ok', text: '🌅 Coucher de soleil vers 19:20 devant l’hôtel ou au Yellow Beach Cafe (6 min à pied sur le sable).' },
+            { type: 'warn', text: '💵 Bahts pour Koh Lipe : changer 5 000 THB (~137 €) aujourd’hui ou demain à pied à Cenang — Maybank Money Exchange, 16 Jalan Pantai Cenang, ou SMJ Money Exchange, Jalan Pantai Cenang (10h–22h). Euros ou ringgits espèces → bahts, demander de petites coupures, comparer les 2 bureaux. Éviter les distributeurs Euronet violets.' }
           ]
         },
         '2027-01-17': {
@@ -2661,7 +2662,7 @@
           ctaAction: "jumpFromDashboard('transports', 't4')",
           alerts: [
             { type: 'danger', text: '📱 TDAC Thaïlande : remplir obligatoirement le Thailand Digital Arrival Card en ligne aujourd’hui avant le passage frontière de demain !' },
-            { type: 'warn', text: '💵 Retirer des Bahts thaïlandais (THB) à Pantai Cenang avant demain matin (taxe Parc Marin 200 THB + longtail + dépenses).' }
+            { type: 'danger', text: '💵 ALERTE BAHTS ce soir : avoir 5 000 THB (~137 €) en espèces avant le ferry de demain. À pied depuis le Pelangi : Maybank Money Exchange, 16 Jalan Pantai Cenang, ou SMJ Money Exchange, Jalan Pantai Cenang (10h–22h). Euros ou ringgits espèces → bahts, petites coupures, comparer les 2 bureaux. Éviter Euronet. Demain à Pattaya Beach : taxe parc Tarutao 200 THB x 2 en espèces, après l’immigration.' }
           ]
         },
         '2027-01-18': {
@@ -2673,7 +2674,7 @@
           ctaAction: "jumpFromDashboard('transports', 't4')",
           alerts: [
             { type: 'danger', text: '⏰ Transfert privé réservé et payé (CT-000072) : départ du Pelangi à 11:30 vers Kuah Jetty, check-in ferry entre 12:00 et 12:30. Être prêt à 11:00.' },
-            { type: 'warn', text: '🎟️ Prévoir 200 THB/pers en espèces à l’arrivée sur Pattaya Beach pour le ticket du Parc Marin Tarutao.' }
+            { type: 'warn', text: '🎟️ À Pattaya Beach après l’immigration : taxe parc Tarutao 200 THB x 2 = 400 THB en espèces (petites coupures des 5 000 THB changés à Cenang). Garder le reçu.' }
           ]
         },
         '2027-01-19': {
@@ -3806,7 +3807,7 @@
         const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
         await navigator.serviceWorker.ready;
         if ('caches' in window) {
-          const cache = await caches.open('voyage-2027-offline-v16');
+          const cache = await caches.open('voyage-2027-offline-v18');
           const resp = await fetch(location.href, { cache: 'no-store' });
           if (resp.ok) {
             await cache.put(location.href, resp.clone());
