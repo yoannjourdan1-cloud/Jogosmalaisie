@@ -758,7 +758,7 @@
     <button class="nav-btn active" id="nav-sejour" onclick="switchTab('sejour')"><span class="nav-ico">⌂</span><span>Séjour</span></button>
     <button class="nav-btn" id="nav-visites" onclick="switchTab('visites')"><span class="nav-ico">🧭</span><span>Visites</span></button>
     <button class="nav-btn" id="nav-envies" onclick="switchTab('envies')"><span class="nav-ico">✨</span><span>Envies</span></button>
-    <a class="nav-btn" href="documents.html" style="text-decoration:none"><span class="nav-ico">📄</span><span>Documents</span></a>
+    <button type="button" class="nav-btn" id="nav-documents" onclick="window.location.href='./documents.html'"><span class="nav-ico">📄</span><span>Documents</span></button>
     <button class="nav-btn" id="nav-reglages" onclick="switchTab('reglages')"><span class="nav-ico">⚙️</span><span>Réglages</span></button>
   </nav>
 
@@ -3808,12 +3808,14 @@
         const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
         await navigator.serviceWorker.ready;
         if ('caches' in window) {
-          const cache = await caches.open('voyage-2027-offline-v20');
+          const cache = await caches.open('voyage-2027-offline-v21');
           const resp = await fetch(location.href, { cache: 'no-store' });
           if (resp.ok) {
             await cache.put(location.href, resp.clone());
             await cache.put('./', resp.clone());
             await cache.put('./index.html', resp);
+            const dresp = await fetch('./documents.html', { cache: 'no-store' });
+            if (dresp.ok) await cache.put('./documents.html', dresp);
           }
         }
         if (badge) {
