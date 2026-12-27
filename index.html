@@ -997,8 +997,8 @@
       transports: [
         { id: 't1', type: 'flight', date: 'Jeu 14 Jan 2027', route: 'Genève (GVA) ➔ Doha (DOH)', dep: '15:25', arr: '23:25', company: 'Qatar Airways', ref: 'QR100', notes: 'Escale Doha : 2h55. Bagages enregistrés jusqu’à KUL.' },
         { id: 't2', type: 'flight', date: 'Ven 15 Jan 2027', route: 'Doha (DOH) ➔ Kuala Lumpur (KUL)', dep: '02:20', arr: '14:40', company: 'Qatar Airways', ref: 'QR852', notes: 'Escale Doha : 2h55. Récupérer les bagages à KUL et passer l’immigration Malaisie (MDAC).' },
-        { id: 't3', type: 'flight', date: 'Ven 15 Jan 2027', route: 'Kuala Lumpur (KUL) ➔ Langkawi (LGK)', dep: '18:55', arr: '20:00', company: 'Malaysia Airlines', ref: 'MH1450', notes: 'Billet séparé : 4h15 de marge à KUL. Horaire du billet : 18h55–20h00, réservation D76PCM, bagage 20 kg. Transfert privé réservé (MRR Holidays CT-000071, payé 80 RM) : horaire du chauffeur à reconfirmer, le vol arrive à 20:00.' },
-        { id: 't3b', type: 'transfer', date: 'Ven 15 Jan 2027', route: 'Aéroport Langkawi (LGK) ➔ Pelangi Beach Resort', dep: '20:00', arr: '~20:15', company: 'MRR Holidays', ref: 'CT-000071', notes: 'Transfert privé confirmé et payé (80 RM, supplément nuit inclus). Chauffeur à assigner, être prêt 30 min avant. Annulation gratuite jusqu’au 14 janvier 20:00. Attention : la facture indique le vol MH1448, votre vol réel est MH1450 arrivée 20:00, horaire du chauffeur à reconfirmer.' },
+        { id: 't3', type: 'flight', date: 'Ven 15 Jan 2027', route: 'Kuala Lumpur (KUL) ➔ Langkawi (LGK)', dep: '18:25', arr: '19:30', company: 'Malaysia Airlines', ref: 'MH1450', notes: 'Billet séparé : 3h45 de marge à KUL. Horaire actuel : 18h25–19h30 (horaire avancé par rapport au billet initial 18h55–20h00, à reconfirmer auprès de Malaysia Airlines), réservation D76PCM, bagage 20 kg. Transfert privé réservé (MRR Holidays CT-000071, payé 80 RM) : horaire du chauffeur à reconfirmer, le vol arrive à 19:30.' },
+        { id: 't3b', type: 'transfer', date: 'Ven 15 Jan 2027', route: 'Aéroport Langkawi (LGK) ➔ Pelangi Beach Resort', dep: '20:00', arr: '~20:15', company: 'MRR Holidays', ref: 'CT-000071', notes: 'Transfert privé confirmé et payé (80 RM, supplément nuit inclus). Chauffeur à assigner, être prêt 30 min avant. Annulation gratuite jusqu’au 14 janvier 20:00. Attention : la facture indique le vol MH1448, votre vol réel est MH1450 arrivée 19:30 (horaire avancé, billet initial 18h55–20h00, à reconfirmer auprès de Malaysia Airlines), horaire du chauffeur à reconfirmer.' },
         { id: 't4', type: 'ferry', date: 'Lun 18 Jan 2027', route: 'Langkawi (Kuah Jetty) ➔ Koh Lipe', dep: '14:00', arr: '14:30 (TH)', company: 'Bundhaya Speed Boat (12GO)', ref: 'AAUA1480', notes: 'Check-in impératif 1h30 à 2h avant, soit entre 12:00 et 12:30 au guichet immigration de Kuah Jetty (entrée à côté du Starbucks, 2e étage). Décalage horaire -1h à Koh Lipe.' },
         { id: 't4b', type: 'transfer', date: 'Lun 18 Jan 2027', route: 'Pelangi Beach Resort ➔ Kuah Jetty', dep: '11:30', arr: '~12:00', company: 'MRR Holidays', ref: 'CT-000072', notes: 'Transfert privé confirmé et payé (60 RM). Être prêt 30 min avant, soit 11:00. Arrivée Kuah Jetty pour le check-in ferry entre 12:00 et 12:30. Annulation gratuite jusqu’au 17 janvier 11:30.' },
         { id: 't5', type: 'ferry', date: 'Ven 22 Jan 2027', route: 'Koh Lipe (Pattaya Beach) ➔ Langkawi', dep: '10:45 (TH)', arr: '13:15 (MY)', company: 'Bundhaya Speed Boat (12GO)', ref: 'AAUA1481', notes: 'Check-in immigration Thaïlande 2h avant, soit à 08:45 sur Pattaya Beach. Décalage +1h au retour.' },
@@ -2381,7 +2381,7 @@
     const LOGISTIQUE = [
       ['transport','t1','✈️ Genève → Doha','14 janv. · QR100 · 15h25 → 23h25'],
       ['transport','t2','✈️ Doha → Kuala Lumpur','15 janv. · QR852 · 02h20 → 14h40'],
-      ['transport','t3','✈️ Kuala Lumpur → Langkawi','15 janv. · MH1450 · 18h55 → 20h00'],
+      ['transport','t3','✈️ Kuala Lumpur → Langkawi','15 janv. · MH1450 · 18h25 → 19h30'],
       ['transport','t3b','🚗 Aéroport → Pelangi Beach Resort','15 janv. · 20h00 · CT-000071'],
       ['hotel','h1','🏨 Pelangi Beach Resort','15 → 18 janv. · 3 nuits · Pantai Cenang'],
       ['transport','t4b','🚗 Pelangi → Kuah Jetty','18 janv. · 11h30 · CT-000072'],
@@ -2634,12 +2634,12 @@
           step: 1,
           badge: 'Jour 2 • Arrivée Malaisie',
           title: 'Doha ➔ Kuala Lumpur ➔ Langkawi',
-          sub: 'Arrivée KUL 14:40 • Vol MH1450 à 18:55 • Pelangi Beach Resort',
+          sub: 'Arrivée KUL 14:40 • Vol MH1450 à 18:25 • Pelangi Beach Resort',
           ctaLabel: 'Voir le détail ➔',
           ctaAction: "jumpFromDashboard('transports', 't2')",
           alerts: [
             { type: 'warn', text: '🧳 Escale KUL (4h15) : récupérer les valises après l’immigration Malaisie puis ré-enregistrer chez Malaysia Airlines (vol séparé).' },
-            { type: 'ok', text: '🚗 Transfert privé réservé et payé (CT-000071) : vol MH1450 arrivée 20:00, horaire du chauffeur à reconfirmer pour Pelangi Beach Resort.' }
+            { type: 'ok', text: '🚗 Transfert privé réservé et payé (CT-000071) : vol MH1450 arrivée 19:30 (horaire avancé, billet initial 18h55–20h00, à reconfirmer auprès de Malaysia Airlines), horaire du chauffeur à reconfirmer pour Pelangi Beach Resort.' }
           ]
         },
         '2027-01-16': {
@@ -3808,7 +3808,7 @@
         const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
         await navigator.serviceWorker.ready;
         if ('caches' in window) {
-          const cache = await caches.open('voyage-2027-offline-v18');
+          const cache = await caches.open('voyage-2027-offline-v20');
           const resp = await fetch(location.href, { cache: 'no-store' });
           if (resp.ok) {
             await cache.put(location.href, resp.clone());
