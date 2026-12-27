@@ -1,10 +1,10 @@
-const CACHE_NAME = 'voyage-2027-offline-v18';
+const CACHE_NAME = 'voyage-2027-offline-v19';
 
 // Installation : mise en cache immédiate de toutes les variantes de l'accueil
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async cache => {
-      const urls = ['./', './index.html', './manifest.json'];
+      const urls = ['./', './index.html', './documents.html', './manifest.json'];
       for (const u of urls) {
         try {
           const resp = await fetch(u, { cache: 'reload' });
